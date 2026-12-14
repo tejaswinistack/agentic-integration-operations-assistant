@@ -28,6 +28,9 @@ dist/
 # Logs
 *.log
 
+# Allow synthetic AIOA operational data
+!data/**/*.log
+
 # IDE and OS files
 .DS_Store
 .idea/

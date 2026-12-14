@@ -1,0 +1,100 @@
+2026-12-14 10:31:03,562  INFO [PubSub-Monitor] c.w.connector.pubsub.PubSubPublisher - GCP Pub/Sub gRPC channel active on is-int-01.internal (pendingAcks=7)
+2026-12-14 10:31:37,385  WARN [JDBC-Pool-Monitor] c.w.adapter.jdbc.JDBCConnectionManager - Pool 'RetailOMSDBPool' on is-int-01.internal elevated utilization (active=45/50, threshold=80%)
+2026-12-14 10:32:07,473  WARN [JDBC-Pool-Monitor] c.w.adapter.jdbc.JDBCConnectionManager - Pool 'RetailOMSDBPool' on is-int-01.internal elevated utilization (active=42/50, threshold=80%)
+2026-12-14 10:32:07,812  INFO [JDBC-Pool-Monitor] c.w.adapter.jdbc.JDBCConnectionManager - Pool 'RetailOMSDBPool' on is-int-01.internal healthy (active=15/50, idle=35)
+2026-12-14 10:32:26,353  WARN [JVM-GC-Watcher] c.w.app.b2b.server.MemoryManager - Heap memory on is-int-01.internal at 82% (5.05GB/6.00GB); G1 Young GC pause 254ms
+2026-12-14 10:32:46,642  WARN [JVM-GC-Watcher] c.w.app.b2b.server.MemoryManager - Heap memory on is-int-01.internal at 79% (5.05GB/6.00GB); G1 Young GC pause 242ms
+2026-12-14 10:32:49,095  INFO [JDBC-Pool-Monitor] c.w.adapter.jdbc.JDBCConnectionManager - Pool 'RetailOMSDBPool' on is-int-01.internal healthy (active=9/50, idle=41)
+2026-12-14 10:32:58,973  WARN [WMQ-Pool-Monitor] c.w.adapter.wmq.WMQConnectionManager - Queue 'DEV.WMS.ALLOC.REQ' depth high on 'QM_RETAIL_PROD' (depth=4564/5000, threshold=80%)
+2026-12-14 10:33:02,248  INFO [Disk-Watcher] c.w.app.b2b.server.StorageMonitor - Audit partition /opt/wm utilization on is-int-02.internal normal at 62%
+2026-12-14 10:33:32,499  WARN [JVM-GC-Watcher] c.w.app.b2b.server.MemoryManager - Heap memory on is-int-01.internal at 85% (5.05GB/6.00GB); G1 Young GC pause 243ms
+2026-12-14 10:33:46,223  INFO [PubSub-Monitor] c.w.connector.pubsub.PubSubPublisher - GCP Pub/Sub gRPC channel active on is-int-02.internal (pendingAcks=9)
+2026-12-14 10:33:50,980  INFO [PubSub-Monitor] c.w.connector.pubsub.PubSubPublisher - GCP Pub/Sub gRPC channel active on is-int-01.internal (pendingAcks=13)
+2026-12-14 10:34:16,955  INFO [JDBC-Pool-Monitor] c.w.adapter.jdbc.JDBCConnectionManager - Pool 'RetailOMSDBPool' on is-int-02.internal healthy (active=19/50, idle=31)
+2026-12-14 10:34:21,180  INFO [Disk-Watcher] c.w.app.b2b.server.StorageMonitor - Audit partition /opt/wm utilization on is-int-02.internal normal at 65%
+2026-12-14 10:34:59,534  INFO [Disk-Watcher] c.w.app.b2b.server.StorageMonitor - Audit partition /opt/wm utilization on is-int-02.internal normal at 69%
+2026-12-14 10:35:02,792  WARN [JDBC-Pool-Monitor] c.w.adapter.jdbc.JDBCConnectionManager - Pool 'RetailOMSDBPool' on is-int-01.internal elevated utilization (active=41/50, threshold=80%)
+2026-12-14 10:35:16,900  INFO [SAP-JCo-Monitor] c.w.adapter.sap.SAPConnectionManager - SAP JCo connection pool 'S4HANA_PROD_POOL' on is-int-01.internal healthy (active=15/40, idle=25)
+2026-12-14 10:36:04,422  INFO [PubSub-Monitor] c.w.connector.pubsub.PubSubPublisher - GCP Pub/Sub gRPC channel active on is-int-02.internal (pendingAcks=13)
+2026-12-14 10:36:37,018  INFO [JDBC-Pool-Monitor] c.w.adapter.jdbc.JDBCConnectionManager - Pool 'RetailOMSDBPool' on is-int-02.internal healthy (active=12/50, idle=38)
+2026-12-14 10:37:03,541  INFO [SAP-JCo-Monitor] c.w.adapter.sap.SAPConnectionManager - SAP JCo connection pool 'S4HANA_PROD_POOL' on is-int-02.internal healthy (active=18/40, idle=22)
+2026-12-14 10:37:33,671  WARN [WMQ-Pool-Monitor] c.w.adapter.wmq.WMQConnectionManager - Queue 'DEV.WMS.ALLOC.REQ' depth high on 'QM_RETAIL_PROD' (depth=4776/5000, threshold=80%)
+2026-12-14 10:37:42,034  INFO [SAP-JCo-Monitor] c.w.adapter.sap.SAPConnectionManager - SAP JCo connection pool 'S4HANA_PROD_POOL' on is-int-02.internal healthy (active=18/40, idle=22)
+2026-12-14 10:38:03,239  INFO [SAP-JCo-Monitor] c.w.adapter.sap.SAPConnectionManager - SAP JCo connection pool 'S4HANA_PROD_POOL' on is-int-02.internal healthy (active=15/40, idle=25)
+2026-12-14 10:38:39,860  WARN [WMQ-Pool-Monitor] c.w.adapter.wmq.WMQConnectionManager - Queue 'DEV.WMS.ALLOC.REQ' depth high on 'QM_RETAIL_PROD' (depth=4552/5000, threshold=80%)
+2026-12-14 10:38:59,414  INFO [Disk-Watcher] c.w.app.b2b.server.StorageMonitor - Audit partition /opt/wm utilization on is-int-02.internal normal at 65%
+2026-12-14 10:39:45,630  INFO [SAP-JCo-Monitor] c.w.adapter.sap.SAPConnectionManager - SAP JCo connection pool 'S4HANA_PROD_POOL' on is-int-02.internal healthy (active=9/40, idle=31)
+2026-12-14 10:39:53,121  WARN [WMQ-Pool-Monitor] c.w.adapter.wmq.WMQConnectionManager - Queue 'DEV.WMS.ALLOC.REQ' depth high on 'QM_RETAIL_PROD' (depth=4383/5000, threshold=80%)
+2026-12-14 10:40:52,585  INFO [Disk-Watcher] c.w.app.b2b.server.StorageMonitor - Audit partition /opt/wm utilization on is-int-02.internal normal at 70%
+2026-12-14 10:41:09,110  WARN [JVM-GC-Watcher] c.w.app.b2b.server.MemoryManager - Heap memory on is-int-01.internal at 81% (5.05GB/6.00GB); G1 Young GC pause 272ms
+2026-12-14 10:41:15,965  WARN [WMQ-Pool-Monitor] c.w.adapter.wmq.WMQConnectionManager - Queue 'DEV.WMS.ALLOC.REQ' depth high on 'QM_RETAIL_PROD' (depth=4643/5000, threshold=80%)
+2026-12-14 10:41:23,669 ERROR [ServiceThread-20] c.w.app.b2b.server.FlowService - Flow execution failed in 'sap.idoc:createSalesOrder' [msg_id=rrt-091a8f2c-1039, business_ref=SAP-308]: DataMappingException in sap.idoc:mapOrders05Segment - Unmapped ISO unit-of-measure code 'BOX_12' for material MAT-8821
+2026-12-14 10:41:27,035  INFO [PubSub-Monitor] c.w.connector.pubsub.PubSubPublisher - GCP Pub/Sub gRPC channel active on is-int-01.internal (pendingAcks=10)
+2026-12-14 10:41:38,242 ERROR [ServiceThread-17] c.w.app.b2b.server.FlowService - Flow execution failed in 'sap.idoc:createSalesOrder' [msg_id=rrt-091a8f2c-1040, business_ref=SAP-309]: DataMappingException in sap.idoc:mapOrders05Segment - Unmapped ISO unit-of-measure code 'BOX_12' for material MAT-8821
+2026-12-14 10:41:56,118 ERROR [ServiceThread-17] c.w.app.b2b.server.FlowService - Flow execution failed in 'sap.idoc:createSalesOrder' [msg_id=rrt-091a8f2c-1041, business_ref=SAP-310]: DataMappingException in sap.idoc:mapOrders05Segment - Unmapped ISO unit-of-measure code 'BOX_12' for material MAT-8821
+2026-12-14 10:41:57,669  INFO [JDBC-Pool-Monitor] c.w.adapter.jdbc.JDBCConnectionManager - Pool 'RetailOMSDBPool' on is-int-01.internal healthy (active=22/50, idle=28)
+2026-12-14 10:42:22,572  WARN [WMQ-Pool-Monitor] c.w.adapter.wmq.WMQConnectionManager - Queue 'DEV.WMS.ALLOC.REQ' depth high on 'QM_RETAIL_PROD' (depth=4279/5000, threshold=80%)
+2026-12-14 10:42:38,519  INFO [WMQ-Pool-Monitor] c.w.adapter.wmq.WMQConnectionManager - IBM MQ queue manager 'QM_RETAIL_PROD' heartbeat OK on is-int-01.internal (channel=SYSTEM.DEF.SVRCONN, rtt=19ms)
+2026-12-14 10:43:01,808  INFO [WMQ-Pool-Monitor] c.w.adapter.wmq.WMQConnectionManager - IBM MQ queue manager 'QM_RETAIL_PROD' heartbeat OK on is-int-01.internal (channel=SYSTEM.DEF.SVRCONN, rtt=18ms)
+2026-12-14 10:43:09,227  INFO [Disk-Watcher] c.w.app.b2b.server.StorageMonitor - Audit partition /opt/wm utilization on is-int-02.internal normal at 58%
+2026-12-14 10:43:14,073  INFO [PubSub-Monitor] c.w.connector.pubsub.PubSubPublisher - GCP Pub/Sub gRPC channel active on is-int-01.internal (pendingAcks=1)
+2026-12-14 10:43:21,005  INFO [JDBC-Pool-Monitor] c.w.adapter.jdbc.JDBCConnectionManager - Pool 'RetailOMSDBPool' on is-int-02.internal healthy (active=11/50, idle=39)
+2026-12-14 10:43:27,412  INFO [PubSub-Monitor] c.w.connector.pubsub.PubSubPublisher - GCP Pub/Sub gRPC channel active on is-int-01.internal (pendingAcks=7)
+2026-12-14 10:43:39,138  INFO [PubSub-Monitor] c.w.connector.pubsub.PubSubPublisher - GCP Pub/Sub gRPC channel active on is-int-02.internal (pendingAcks=5)
+2026-12-14 10:43:42,736  WARN [JDBC-Pool-Monitor] c.w.adapter.jdbc.JDBCConnectionManager - Pool 'RetailOMSDBPool' on is-int-01.internal elevated utilization (active=47/50, threshold=80%)
+2026-12-14 10:43:50,991  INFO [WMQ-Pool-Monitor] c.w.adapter.wmq.WMQConnectionManager - IBM MQ queue manager 'QM_RETAIL_PROD' heartbeat OK on is-int-01.internal (channel=SYSTEM.DEF.SVRCONN, rtt=19ms)
+2026-12-14 10:43:51,937  INFO [SAP-JCo-Monitor] c.w.adapter.sap.SAPConnectionManager - SAP JCo connection pool 'S4HANA_PROD_POOL' on is-int-01.internal healthy (active=12/40, idle=28)
+2026-12-14 10:44:11,627  WARN [JVM-GC-Watcher] c.w.app.b2b.server.MemoryManager - Heap memory on is-int-02.internal at 85% (5.05GB/6.00GB); G1 Young GC pause 307ms
+2026-12-14 10:44:23,561 ERROR [WMQ-Adapter-Pool-2] c.w.adapter.wmq.WMQConnectionManager - [ADA.600.1055] IBM MQ PUT failed on 'QM_RETAIL_PROD' (MQRC_Q_FULL=2053, depth=5000/5000) [msg_id=rrt-091a8f2c-1049, business_ref=WMS-404]
+2026-12-14 10:44:42,268 ERROR [WMQ-Adapter-Pool-5] c.w.adapter.wmq.WMQConnectionManager - [ADA.600.1055] IBM MQ PUT failed on 'QM_RETAIL_PROD' (MQRC_Q_FULL=2053, depth=5000/5000) [msg_id=rrt-091a8f2c-1050, business_ref=WMS-405]
+2026-12-14 10:44:58,799 ERROR [WMQ-Adapter-Pool-1] c.w.adapter.wmq.WMQConnectionManager - [ADA.600.1055] IBM MQ PUT failed on 'QM_RETAIL_PROD' (MQRC_Q_FULL=2053, depth=5000/5000) [msg_id=rrt-091a8f2c-1051, business_ref=WMS-406]
+2026-12-14 10:45:06,871  INFO [SAP-JCo-Monitor] c.w.adapter.sap.SAPConnectionManager - SAP JCo connection pool 'S4HANA_PROD_POOL' on is-int-02.internal healthy (active=11/40, idle=29)
+2026-12-14 10:45:24,431 ERROR [ServiceThread-25] c.w.adapter.jdbc.JDBCConnectionManager - [ART.114.302] IS JDBC Pool 'RetailOMSDBPool' exhausted on is-int-01.internal (active=50/50, queued=18) [msg_id=rrt-091a8f2c-1052, business_ref=ORD-210]
+2026-12-14 10:45:38,862 ERROR [ServiceThread-22] c.w.adapter.jdbc.JDBCConnectionManager - [ART.114.302] IS JDBC Pool 'RetailOMSDBPool' exhausted on is-int-01.internal (active=50/50, queued=18) [msg_id=rrt-091a8f2c-1053, business_ref=ORD-211]
+2026-12-14 10:45:50,031 ERROR [HTTP-Listener-8443] c.w.app.b2b.server.ThreadManager - [ISS.0014.0054] ServerThreadPool exhausted on is-int-01.internal (active=250/250, maxThreads=250); rejecting incoming request [msg_id=rrt-091a8f2c-1054, business_ref=ORD-212]
+2026-12-14 10:46:09,059  INFO [PubSub-Monitor] c.w.connector.pubsub.PubSubPublisher - GCP Pub/Sub gRPC channel active on is-int-02.internal (pendingAcks=8)
+2026-12-14 10:46:10,282  WARN [Admin-Port-Control] c.w.app.b2b.server.HTTPSListener - Primary listener HTTPSListener@8443 on is-int-02.internal is DISABLED (quiesce_mode=true); refusing new connections
+2026-12-14 10:46:27,256  WARN [ServiceThread-22] c.w.app.b2b.server.ACLManager - [ISS.0084.9001] Access Denied: User 'svc_apigee_gw' is not in Execute ACL 'SAPOrdersWriteACL' for service 'sap.idoc:createSalesOrder' [msg_id=rrt-091a8f2c-1056, business_ref=SAP-312]
+2026-12-14 10:46:31,001  WARN [JVM-GC-Watcher] c.w.app.b2b.server.MemoryManager - Heap memory on is-int-01.internal at 78% (5.05GB/6.00GB); G1 Young GC pause 134ms
+2026-12-14 10:46:31,764  WARN [JVM-GC-Watcher] c.w.app.b2b.server.MemoryManager - Heap memory on is-int-01.internal at 84% (5.05GB/6.00GB); G1 Young GC pause 235ms
+2026-12-14 10:46:48,723 ERROR [HTTP-Outbound-Worker-4] c.w.security.ssl.ISSSLContext - SSLPeerUnverifiedException: Outbound mTLS client certificate alias 'is-pg-mtls-client' expired (notAfter=2026-12-13T23:59:59Z) calling pg-acquirer.internal:8443 [msg_id=rrt-091a8f2c-1057, business_ref=PAY-708]
+2026-12-14 10:46:48,730 ERROR [Audit-Logger-Thread] c.w.app.b2b.server.audit.AuditLogManager - Failed to flush service audit record to /opt/wm/IntegrationServer/logs/audit: java.io.IOException: No space left on device (disk usage 98.4% on /opt/wm) [msg_id=rrt-091a8f2c-1057, business_ref=PAY-708]
+2026-12-14 10:47:08,741  WARN [JDBC-Pool-Monitor] c.w.adapter.jdbc.JDBCConnectionManager - Pool 'RetailOMSDBPool' on is-int-02.internal elevated utilization (active=41/50, threshold=80%)
+2026-12-14 10:48:17,047  INFO [WMQ-Pool-Monitor] c.w.adapter.wmq.WMQConnectionManager - IBM MQ queue manager 'QM_RETAIL_PROD' heartbeat OK on is-int-02.internal (channel=SYSTEM.DEF.SVRCONN, rtt=13ms)
+2026-12-14 10:48:46,970  INFO [Disk-Watcher] c.w.app.b2b.server.StorageMonitor - Audit partition /opt/wm utilization on is-int-02.internal normal at 67%
+2026-12-14 10:48:49,564  INFO [SAP-JCo-Monitor] c.w.adapter.sap.SAPConnectionManager - SAP JCo connection pool 'S4HANA_PROD_POOL' on is-int-02.internal healthy (active=16/40, idle=24)
+2026-12-14 10:49:16,579  INFO [SAP-JCo-Monitor] c.w.adapter.sap.SAPConnectionManager - SAP JCo connection pool 'S4HANA_PROD_POOL' on is-int-01.internal healthy (active=11/40, idle=29)
+2026-12-14 10:49:20,967 ERROR [SAP-JCo-Worker-5] c.w.adapter.sap.SAPConnectionManager - SAP JCo RFC call timed out (5000ms) on 's4hana-prod.internal:3300' [msg_id=rrt-091a8f2c-1065, business_ref=SAP-314]
+2026-12-14 10:49:27,138  INFO [WMQ-Pool-Monitor] c.w.adapter.wmq.WMQConnectionManager - IBM MQ queue manager 'QM_RETAIL_PROD' heartbeat OK on is-int-01.internal (channel=SYSTEM.DEF.SVRCONN, rtt=5ms)
+2026-12-14 10:49:28,207  INFO [PubSub-Monitor] c.w.connector.pubsub.PubSubPublisher - GCP Pub/Sub gRPC channel active on is-int-02.internal (pendingAcks=5)
+2026-12-14 10:49:32,058 ERROR [SAP-JCo-Worker-6] c.w.adapter.sap.SAPConnectionManager - SAP JCo RFC call timed out (5000ms) on 's4hana-prod.internal:3300' [msg_id=rrt-091a8f2c-1066, business_ref=SAP-315]
+2026-12-14 10:50:25,825  WARN [HTTP-Outbound-Worker-2] c.w.app.b2b.server.HTTPClient - Downstream TMS dependency returned HTTP 500 [msg_id=rrt-091a8f2c-1069, business_ref=TMS-511]
+2026-12-14 10:50:45,854  WARN [HTTP-Outbound-Worker-2] c.w.app.b2b.server.HTTPClient - Downstream TMS dependency returned HTTP 500 [msg_id=rrt-091a8f2c-1070, business_ref=TMS-512]
+2026-12-14 10:51:03,461  WARN [PubSub-Publisher-Pool-2] c.w.connector.pubsub.PubSubPublisher - GCP Pub/Sub broker returned UNAVAILABLE for topic 'order-lifecycle-events' [msg_id=rrt-091a8f2c-1071, business_ref=EVT-611]
+2026-12-14 10:51:21,269  WARN [PubSub-Publisher-Pool-4] c.w.connector.pubsub.PubSubPublisher - GCP Pub/Sub broker returned UNAVAILABLE for topic 'order-lifecycle-events' [msg_id=rrt-091a8f2c-1072, business_ref=EVT-612]
+2026-12-14 10:51:35,539  WARN [PubSub-Publisher-Pool-4] c.w.connector.pubsub.PubSubPublisher - GCP Pub/Sub broker returned UNAVAILABLE for topic 'order-lifecycle-events' [msg_id=rrt-091a8f2c-1073, business_ref=EVT-613]
+2026-12-14 10:51:38,174  WARN [JVM-GC-Watcher] c.w.app.b2b.server.MemoryManager - Heap memory on is-int-01.internal at 76% (5.05GB/6.00GB); G1 Young GC pause 225ms
+2026-12-14 10:52:20,863  WARN [WMQ-Pool-Monitor] c.w.adapter.wmq.WMQConnectionManager - Queue 'DEV.WMS.ALLOC.REQ' depth high on 'QM_RETAIL_PROD' (depth=4382/5000, threshold=80%)
+2026-12-14 10:52:50,542  WARN [JVM-GC-Watcher] c.w.app.b2b.server.MemoryManager - Heap memory on is-int-02.internal at 80% (5.05GB/6.00GB); G1 Young GC pause 153ms
+2026-12-14 10:53:08,088  WARN [JVM-GC-Watcher] c.w.app.b2b.server.MemoryManager - Heap memory on is-int-02.internal at 87% (5.05GB/6.00GB); G1 Young GC pause 234ms
+2026-12-14 10:53:23,930  WARN [JDBC-Pool-Monitor] c.w.adapter.jdbc.JDBCConnectionManager - Pool 'RetailOMSDBPool' on is-int-02.internal elevated utilization (active=47/50, threshold=80%)
+2026-12-14 10:53:33,362  INFO [JDBC-Pool-Monitor] c.w.adapter.jdbc.JDBCConnectionManager - Pool 'RetailOMSDBPool' on is-int-01.internal healthy (active=14/50, idle=36)
+2026-12-14 10:53:39,072  INFO [JDBC-Pool-Monitor] c.w.adapter.jdbc.JDBCConnectionManager - Pool 'RetailOMSDBPool' on is-int-02.internal healthy (active=8/50, idle=42)
+2026-12-14 10:54:34,138  WARN [WMQ-Pool-Monitor] c.w.adapter.wmq.WMQConnectionManager - Queue 'DEV.WMS.ALLOC.REQ' depth high on 'QM_RETAIL_PROD' (depth=4137/5000, threshold=80%)
+2026-12-14 10:54:59,155  INFO [Disk-Watcher] c.w.app.b2b.server.StorageMonitor - Audit partition /opt/wm utilization on is-int-02.internal normal at 65%
+2026-12-14 10:55:17,620  INFO [WMQ-Pool-Monitor] c.w.adapter.wmq.WMQConnectionManager - IBM MQ queue manager 'QM_RETAIL_PROD' heartbeat OK on is-int-02.internal (channel=SYSTEM.DEF.SVRCONN, rtt=4ms)
+2026-12-14 10:55:32,470  INFO [WMQ-Pool-Monitor] c.w.adapter.wmq.WMQConnectionManager - IBM MQ queue manager 'QM_RETAIL_PROD' heartbeat OK on is-int-01.internal (channel=SYSTEM.DEF.SVRCONN, rtt=16ms)
+2026-12-14 10:55:37,263  WARN [JVM-GC-Watcher] c.w.app.b2b.server.MemoryManager - Heap memory on is-int-01.internal at 80% (5.05GB/6.00GB); G1 Young GC pause 295ms
+2026-12-14 10:55:41,546  WARN [WMQ-Pool-Monitor] c.w.adapter.wmq.WMQConnectionManager - Queue 'DEV.WMS.ALLOC.REQ' depth high on 'QM_RETAIL_PROD' (depth=4653/5000, threshold=80%)
+2026-12-14 10:55:53,470  INFO [SAP-JCo-Monitor] c.w.adapter.sap.SAPConnectionManager - SAP JCo connection pool 'S4HANA_PROD_POOL' on is-int-02.internal healthy (active=17/40, idle=23)
+2026-12-14 10:55:55,941  WARN [WMQ-Pool-Monitor] c.w.adapter.wmq.WMQConnectionManager - Queue 'DEV.WMS.ALLOC.REQ' depth high on 'QM_RETAIL_PROD' (depth=4466/5000, threshold=80%)
+2026-12-14 10:56:03,010  INFO [WMQ-Pool-Monitor] c.w.adapter.wmq.WMQConnectionManager - IBM MQ queue manager 'QM_RETAIL_PROD' heartbeat OK on is-int-02.internal (channel=SYSTEM.DEF.SVRCONN, rtt=6ms)
+2026-12-14 10:57:03,437  WARN [JDBC-Pool-Monitor] c.w.adapter.jdbc.JDBCConnectionManager - Pool 'RetailOMSDBPool' on is-int-01.internal elevated utilization (active=46/50, threshold=80%)
+2026-12-14 10:57:13,233  INFO [PubSub-Monitor] c.w.connector.pubsub.PubSubPublisher - GCP Pub/Sub gRPC channel active on is-int-02.internal (pendingAcks=2)
+2026-12-14 10:57:54,448  WARN [JDBC-Pool-Monitor] c.w.adapter.jdbc.JDBCConnectionManager - Pool 'RetailOMSDBPool' on is-int-02.internal elevated utilization (active=47/50, threshold=80%)
+2026-12-14 10:58:16,971  WARN [JDBC-Pool-Monitor] c.w.adapter.jdbc.JDBCConnectionManager - Pool 'RetailOMSDBPool' on is-int-02.internal elevated utilization (active=45/50, threshold=80%)
+2026-12-14 10:58:18,808  WARN [JDBC-Pool-Monitor] c.w.adapter.jdbc.JDBCConnectionManager - Pool 'RetailOMSDBPool' on is-int-02.internal elevated utilization (active=42/50, threshold=80%)
+2026-12-14 10:59:06,932  INFO [JDBC-Pool-Monitor] c.w.adapter.jdbc.JDBCConnectionManager - Pool 'RetailOMSDBPool' on is-int-01.internal healthy (active=17/50, idle=33)
+2026-12-14 10:59:15,520  WARN [JVM-GC-Watcher] c.w.app.b2b.server.MemoryManager - Heap memory on is-int-02.internal at 75% (5.05GB/6.00GB); G1 Young GC pause 249ms
+2026-12-14 10:59:20,586  INFO [JDBC-Pool-Monitor] c.w.adapter.jdbc.JDBCConnectionManager - Pool 'RetailOMSDBPool' on is-int-02.internal healthy (active=15/50, idle=35)
+2026-12-14 10:59:20,860  INFO [PubSub-Monitor] c.w.connector.pubsub.PubSubPublisher - GCP Pub/Sub gRPC channel active on is-int-02.internal (pendingAcks=0)

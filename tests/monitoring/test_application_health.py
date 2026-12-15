@@ -1,13 +1,11 @@
-
 from datetime import UTC, datetime
 
 import pytest
-from pydantic import ValidationError
-
 from mock_services.integration_ops_monitoring_api.schemas.application_health import (
     ApplicationHealthResponse,
     HealthCheckResult,
 )
+from pydantic import ValidationError
 
 
 # test 1 : validate integration server health

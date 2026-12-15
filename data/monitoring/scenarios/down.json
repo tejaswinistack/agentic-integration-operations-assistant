@@ -7,18 +7,9 @@
       "environment": "prod",
       "status": "UP",
       "checks": {
-        "process": {
-          "status": "UP",
-          "message": "API Gateway process is running."
-        },
-        "https_listener": {
-          "status": "UP",
-          "message": "HTTPS listener is active and accepting connections."
-        },
-        "readiness": {
-          "status": "UP",
-          "message": "API Gateway is ready to process API requests."
-        }
+        "process": {"status": "UP", "message": "API Gateway process is running."},
+        "https_listener": {"status": "UP", "message": "HTTPS listener is active and accepting connections."},
+        "readiness": {"status": "UP", "message": "API Gateway is ready to process API requests."}
       }
     },
     "is-int-01": {
@@ -27,18 +18,9 @@
       "environment": "prod",
       "status": "UP",
       "checks": {
-        "process": {
-          "status": "UP",
-          "message": "Integration Server process is running."
-        },
-        "https_listener": {
-          "status": "UP",
-          "message": "HTTPS listener is active."
-        },
-        "readiness": {
-          "status": "UP",
-          "message": "Integration Server is ready to process services."
-        }
+        "process": {"status": "UP", "message": "Integration Server process is running."},
+        "https_listener": {"status": "UP", "message": "HTTPS listener is active."},
+        "readiness": {"status": "UP", "message": "Integration Server is ready to process services."}
       }
     },
     "is-int-02": {
@@ -47,18 +29,9 @@
       "environment": "prod",
       "status": "UP",
       "checks": {
-        "process": {
-          "status": "UP",
-          "message": "Integration Server process is running."
-        },
-        "https_listener": {
-          "status": "UP",
-          "message": "HTTPS listener is active."
-        },
-        "readiness": {
-          "status": "UP",
-          "message": "Integration Server is ready to process services."
-        }
+        "process": {"status": "UP", "message": "Integration Server process is running."},
+        "https_listener": {"status": "UP", "message": "HTTPS listener is active."},
+        "readiness": {"status": "UP", "message": "Integration Server is ready to process services."}
       }
     },
     "oms": {
@@ -67,14 +40,8 @@
       "environment": "prod",
       "status": "DOWN",
       "checks": {
-        "health_endpoint": {
-          "status": "DOWN",
-          "message": "OMS health endpoint is unavailable. Connection attempts are timing out."
-        },
-        "readiness": {
-          "status": "DOWN",
-          "message": "OMS is not ready to process requests because the application health check is failing."
-        }
+        "health_endpoint": {"status": "DOWN", "message": "OMS health endpoint is unavailable. Connection attempts are timing out."},
+        "readiness": {"status": "DOWN", "message": "OMS is not ready to process requests because the application health check is failing."}
       }
     },
     "sap": {
@@ -83,14 +50,8 @@
       "environment": "prod",
       "status": "UP",
       "checks": {
-        "health_endpoint": {
-          "status": "UP",
-          "message": "SAP health endpoint is responding successfully."
-        },
-        "readiness": {
-          "status": "UP",
-          "message": "SAP application is ready to process requests."
-        }
+        "health_endpoint": {"status": "UP", "message": "SAP health endpoint is responding successfully."},
+        "readiness": {"status": "UP", "message": "SAP application is ready to process requests."}
       }
     },
     "wms": {
@@ -99,14 +60,8 @@
       "environment": "prod",
       "status": "UP",
       "checks": {
-        "health_endpoint": {
-          "status": "UP",
-          "message": "WMS health endpoint is responding successfully."
-        },
-        "readiness": {
-          "status": "UP",
-          "message": "WMS application is ready to process requests."
-        }
+        "health_endpoint": {"status": "UP", "message": "WMS health endpoint is responding successfully."},
+        "readiness": {"status": "UP", "message": "WMS application is ready to process requests."}
       }
     },
     "tms": {
@@ -115,14 +70,118 @@
       "environment": "prod",
       "status": "UP",
       "checks": {
-        "health_endpoint": {
-          "status": "UP",
-          "message": "TMS health endpoint is responding successfully."
-        },
-        "readiness": {
-          "status": "UP",
-          "message": "TMS application is ready to process requests."
-        }
+        "health_endpoint": {"status": "UP", "message": "TMS health endpoint is responding successfully."},
+        "readiness": {"status": "UP", "message": "TMS application is ready to process requests."}
+      }
+    }
+  },
+  "components": {
+    "db-oms-primary": {
+      "component_name": "OMS Primary Database Connection",
+      "component_type": "DATABASE_CONNECTION",
+      "environment": "prod",
+      "application_id": "is-int-01",
+      "status": "UP",
+      "checks": {
+        "connection_enabled": {"status": "UP", "message": "Database connection is enabled."},
+        "connectivity": {"status": "UP", "message": "Database connectivity is established."},
+        "pool_capacity": {"status": "UP", "message": "Connection pool is operating within capacity."}
+      },
+      "details": {
+        "database_name": "OMS_PRIMARY",
+        "connection_enabled": true,
+        "connectivity_state": "CONNECTED",
+        "active_connections": 8,
+        "max_connections": 20,
+        "waiting_requests": 0
+      }
+    },
+    "db-sap-primary": {
+      "component_name": "SAP Primary Database Connection",
+      "component_type": "DATABASE_CONNECTION",
+      "environment": "prod",
+      "application_id": "is-int-02",
+      "status": "UP",
+      "checks": {
+        "connection_enabled": {"status": "UP", "message": "Database connection is enabled."},
+        "connectivity": {"status": "UP", "message": "Database connectivity is established."},
+        "pool_capacity": {"status": "UP", "message": "Connection pool is operating within capacity."}
+      },
+      "details": {
+        "database_name": "SAP_PRIMARY",
+        "connection_enabled": true,
+        "connectivity_state": "CONNECTED",
+        "active_connections": 5,
+        "max_connections": 20,
+        "waiting_requests": 0
+      }
+    },
+    "mq-orders-outbound": {
+      "component_name": "Orders Outbound MQ Connection Alias",
+      "component_type": "MQ_CONNECTION_ALIAS",
+      "environment": "prod",
+      "application_id": "is-int-01",
+      "status": "DOWN",
+      "checks": {
+        "alias_enabled": {"status": "UP", "message": "MQ connection alias is enabled."},
+        "connection": {"status": "DOWN", "message": "Integration Server cannot establish a connection to the configured MQ queue manager."}
+      },
+      "details": {
+        "alias_enabled": true,
+        "connection_state": "DISCONNECTED",
+        "queue_manager": "QM_ORDERS_PROD"
+      }
+    },
+    "mq-sap-inbound": {
+      "component_name": "SAP Inbound MQ Connection Alias",
+      "component_type": "MQ_CONNECTION_ALIAS",
+      "environment": "prod",
+      "application_id": "is-int-02",
+      "status": "UP",
+      "checks": {
+        "alias_enabled": {"status": "UP", "message": "MQ connection alias is enabled."},
+        "connection": {"status": "UP", "message": "Connection to the MQ queue manager is established."}
+      },
+      "details": {
+        "alias_enabled": true,
+        "connection_state": "CONNECTED",
+        "queue_manager": "QM_SAP_PROD"
+      }
+    },
+    "pubsub-orders-trigger": {
+      "component_name": "Orders Pub/Sub Trigger",
+      "component_type": "PUBSUB_TRIGGER",
+      "environment": "prod",
+      "application_id": "is-int-01",
+      "status": "UP",
+      "checks": {
+        "trigger_enabled": {"status": "UP", "message": "Pub/Sub trigger is enabled."},
+        "message_processing": {"status": "UP", "message": "Message consumption is progressing normally."}
+      },
+      "details": {
+        "trigger_enabled": true,
+        "processing_state": "RUNNING",
+        "last_successful_consumption": "2026-12-15T03:59:45Z",
+        "processing_lag_seconds": 2,
+        "backlog_messages": 3
+      }
+    },
+    "pubsub-inventory-trigger": {
+      "component_name": "Inventory Pub/Sub Trigger",
+      "component_type": "PUBSUB_TRIGGER",
+      "environment": "prod",
+      "application_id": "is-int-02",
+      "status": "UP",
+      "checks": {
+        "trigger_enabled": {"status": "UP", "message": "Pub/Sub trigger is enabled."},
+        "message_processing": {"status": "UP", "message": "Message consumption is progressing normally."}
+      },
+      "details": {
+        "trigger_enabled": true,
+        "processing_state": "RUNNING",
+        "last_successful_consumption": "2026-12-15T03:59:48Z",
+        "processing_lag_seconds": 1,
+        "backlog_messages": 2
       }
     }
   }

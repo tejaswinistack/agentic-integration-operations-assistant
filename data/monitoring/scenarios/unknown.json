@@ -1,0 +1,129 @@
+{
+  "observed_at": "2026-12-15T02:15:00Z",
+  "applications": {
+    "apigee-gateway": {
+      "application_name": "Apigee API Gateway",
+      "application_type": "API_GATEWAY",
+      "environment": "prod",
+      "status": "UP",
+      "checks": {
+        "process": {
+          "status": "UP",
+          "message": "API Gateway process is running."
+        },
+        "https_listener": {
+          "status": "UP",
+          "message": "HTTPS listener is active and accepting connections."
+        },
+        "readiness": {
+          "status": "UP",
+          "message": "API Gateway is ready to process API requests."
+        }
+      }
+    },
+    "is-int-01": {
+      "application_name": "Integration Server 01",
+      "application_type": "INTEGRATION_SERVER",
+      "environment": "prod",
+      "status": "UP",
+      "checks": {
+        "process": {
+          "status": "UP",
+          "message": "Integration Server process is running."
+        },
+        "https_listener": {
+          "status": "UP",
+          "message": "HTTPS listener is active."
+        },
+        "readiness": {
+          "status": "UP",
+          "message": "Integration Server is ready to process services."
+        }
+      }
+    },
+    "is-int-02": {
+      "application_name": "Integration Server 02",
+      "application_type": "INTEGRATION_SERVER",
+      "environment": "prod",
+      "status": "UP",
+      "checks": {
+        "process": {
+          "status": "UP",
+          "message": "Integration Server process is running."
+        },
+        "https_listener": {
+          "status": "UP",
+          "message": "HTTPS listener is active."
+        },
+        "readiness": {
+          "status": "UP",
+          "message": "Integration Server is ready to process services."
+        }
+      }
+    },
+    "oms": {
+      "application_name": "Order Management System",
+      "application_type": "BACKEND_APPLICATION",
+      "environment": "prod",
+      "status": "UNKNOWN",
+      "checks": {
+        "health_endpoint": {
+          "status": "UNKNOWN",
+          "message": "OMS health telemetry is stale. No new successful health observation has been received, so current application availability cannot be confirmed."
+        },
+        "readiness": {
+          "status": "UNKNOWN",
+          "message": "OMS readiness cannot be established because the monitoring system has not received a recent readiness observation. This does not confirm that OMS is down."
+        }
+      }
+    },
+    "sap": {
+      "application_name": "SAP ERP",
+      "application_type": "BACKEND_APPLICATION",
+      "environment": "prod",
+      "status": "UP",
+      "checks": {
+        "health_endpoint": {
+          "status": "UP",
+          "message": "SAP health endpoint is responding successfully."
+        },
+        "readiness": {
+          "status": "UP",
+          "message": "SAP application is ready to process requests."
+        }
+      }
+    },
+    "wms": {
+      "application_name": "Warehouse Management System",
+      "application_type": "BACKEND_APPLICATION",
+      "environment": "prod",
+      "status": "UP",
+      "checks": {
+        "health_endpoint": {
+          "status": "UP",
+          "message": "WMS health endpoint is responding successfully."
+        },
+        "readiness": {
+          "status": "UP",
+          "message": "WMS application is ready to process requests."
+        }
+      }
+    },
+    "tms": {
+      "application_name": "Transportation Management System",
+      "application_type": "BACKEND_APPLICATION",
+      "environment": "prod",
+      "status": "UP",
+      "checks": {
+        "health_endpoint": {
+          "status": "UP",
+          "message": "TMS health endpoint is responding successfully."
+        },
+        "readiness": {
+          "status": "UP",
+          "message": "TMS application is ready to process requests."
+        }
+      }
+    }
+  }
+}

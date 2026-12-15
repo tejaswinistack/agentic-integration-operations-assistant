@@ -1,0 +1,129 @@
+{
+  "observed_at": "2026-12-15T03:30:00Z",
+  "applications": {
+    "apigee-gateway": {
+      "application_name": "Apigee API Gateway",
+      "application_type": "API_GATEWAY",
+      "environment": "prod",
+      "status": "UP",
+      "checks": {
+        "process": {
+          "status": "UP",
+          "message": "API Gateway process is running."
+        },
+        "https_listener": {
+          "status": "UP",
+          "message": "HTTPS listener is active and accepting connections."
+        },
+        "readiness": {
+          "status": "UP",
+          "message": "API Gateway is ready to process API requests."
+        }
+      }
+    },
+    "is-int-01": {
+      "application_name": "Integration Server 01",
+      "application_type": "INTEGRATION_SERVER",
+      "environment": "prod",
+      "status": "DEGRADED",
+      "checks": {
+        "process": {
+          "status": "UP",
+          "message": "Integration Server process is running."
+        },
+        "https_listener": {
+          "status": "UP",
+          "message": "HTTPS listener is active."
+        },
+        "readiness": {
+          "status": "DEGRADED",
+          "message": "Worker-thread capacity is running low. The server is available but may experience increased processing latency."
+        }
+      }
+    },
+    "is-int-02": {
+      "application_name": "Integration Server 02",
+      "application_type": "INTEGRATION_SERVER",
+      "environment": "prod",
+      "status": "UP",
+      "checks": {
+        "process": {
+          "status": "UP",
+          "message": "Integration Server process is running."
+        },
+        "https_listener": {
+          "status": "UP",
+          "message": "HTTPS listener is active."
+        },
+        "readiness": {
+          "status": "UP",
+          "message": "Integration Server is ready to process services."
+        }
+      }
+    },
+    "oms": {
+      "application_name": "Order Management System",
+      "application_type": "BACKEND_APPLICATION",
+      "environment": "prod",
+      "status": "DEGRADED",
+      "checks": {
+        "health_endpoint": {
+          "status": "UP",
+          "message": "OMS health endpoint is responding successfully."
+        },
+        "readiness": {
+          "status": "DEGRADED",
+          "message": "Application response times are elevated. The application is available but processing requests slower than expected."
+        }
+      }
+    },
+    "sap": {
+      "application_name": "SAP ERP",
+      "application_type": "BACKEND_APPLICATION",
+      "environment": "prod",
+      "status": "UP",
+      "checks": {
+        "health_endpoint": {
+          "status": "UP",
+          "message": "SAP health endpoint is responding successfully."
+        },
+        "readiness": {
+          "status": "UP",
+          "message": "SAP application is ready to process requests."
+        }
+      }
+    },
+    "wms": {
+      "application_name": "Warehouse Management System",
+      "application_type": "BACKEND_APPLICATION",
+      "environment": "prod",
+      "status": "UP",
+      "checks": {
+        "health_endpoint": {
+          "status": "UP",
+          "message": "WMS health endpoint is responding successfully."
+        },
+        "readiness": {
+          "status": "UP",
+          "message": "WMS application is ready to process requests."
+        }
+      }
+    },
+    "tms": {
+      "application_name": "Transportation Management System",
+      "application_type": "BACKEND_APPLICATION",
+      "environment": "prod",
+      "status": "UP",
+      "checks": {
+        "health_endpoint": {
+          "status": "UP",
+          "message": "TMS health endpoint is responding successfully."
+        },
+        "readiness": {
+          "status": "UP",
+          "message": "TMS application is ready to process requests."
+        }
+      }
+    }
+  }
+}

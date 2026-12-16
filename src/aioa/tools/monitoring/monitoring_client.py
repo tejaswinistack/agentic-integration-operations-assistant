@@ -1,3 +1,4 @@
+from functools import lru_cache
 from typing import Any
 from urllib.parse import unquote, urlsplit
 
@@ -113,3 +114,8 @@ class MonitoringClient:
             )
 
         return payload
+
+
+@lru_cache(maxsize=1)
+def get_monitoring_client() -> MonitoringClient:
+    return MonitoringClient()

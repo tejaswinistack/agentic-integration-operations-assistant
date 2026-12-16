@@ -24,7 +24,7 @@ def search_gateway_policy_logs(
     *,
     msg_id: str | None = None,
     business_ref: str | None = None,
-    application: str | None = None,
+    application_name: str | None = None,
     policy_type: str | None = None,
     policy_name: str | None = None,
     outcome: str | None = None,
@@ -50,7 +50,7 @@ def search_gateway_policy_logs(
     filters = {
         "msg_id": msg_id,
         "business_ref": business_ref,
-        "app": application,
+        "app": application_name,
         "policy_type": policy_type,
         "policy_name": policy_name,
         "outcome": outcome,

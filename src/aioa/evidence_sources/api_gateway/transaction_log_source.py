@@ -24,7 +24,7 @@ def search_api_transaction_logs(
     *,
     msg_id: str | None = None,
     business_ref: str | None = None,
-    application: str | None = None,
+    application_name: str | None = None,
     api_endpoint: str | None = None,
     proxy: str | None = None,
     status: str | None = None,
@@ -48,7 +48,7 @@ def search_api_transaction_logs(
     filters = {
         "msg_id": msg_id,
         "business_ref": business_ref,
-        "app": application,
+        "app": application_name,
         "uri": api_endpoint,
         "proxy": proxy,
         "status": status,

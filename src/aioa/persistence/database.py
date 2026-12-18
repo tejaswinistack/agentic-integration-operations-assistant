@@ -3,12 +3,14 @@
 # this service ensures the parent directory for a file-based SQLite database exists.
 # Creates missing directories before creating the sqlAlchamy db engine, session_factory.
 
+import sqlite3
 from functools import lru_cache
 from pathlib import Path
 
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, event
 from sqlalchemy.engine import Engine, make_url
 from sqlalchemy.orm import Session, sessionmaker
+from sqlalchemy.pool import ConnectionPoolEntry
 
 from aioa.config.settings import get_settings
 
@@ -38,6 +40,32 @@ def _ensure_sqlite_parent_directory(database_url: str) -> None:
     parent_directory.mkdir(parents=True, exist_ok=True)
 
 
+def _enable_sqlite_foreign_keys(
+    dbapi_connection: sqlite3.Connection,
+    _connection_record: ConnectionPoolEntry,
+) -> None:
+
+    # remembers connection's existing transaction-control setting
+    previous_autocommit = dbapi_connection.autocommit
+
+    try:
+        # temporarily enable autocommit
+        # reason : sqlite requires foriegn key PRAGMA to be applied outside active transaction
+        dbapi_connection.autocommit = True
+
+        # Create cursor to execute SQLite command
+        cursor = dbapi_connection.cursor()
+
+        try:
+            cursor.execute("PRAGMA foreign_keys = ON")
+        finally:
+            cursor.close()
+
+    finally:
+        # Restore original transaction-control setting
+        dbapi_connection.autocommit = previous_autocommit
+
+
 # create sqlAlchemy engine
 @lru_cache(maxsize=1)  # cache sqlAlchamy engine object for reuse
 def get_engine() -> Engine:
@@ -50,6 +78,10 @@ def get_engine() -> Engine:
     _ensure_sqlite_parent_directory(db_url)
 
     engine = create_engine(db_url)
+
+    # creating callback to set forign key PRAGMA for every new connection
+    if engine.dialect.name == "sqlite":
+        event.listen(engine, "connect", _enable_sqlite_foreign_keys)
 
     return engine
 

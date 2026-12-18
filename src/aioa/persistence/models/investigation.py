@@ -1,10 +1,13 @@
+# defines ORM for investigation inclusive of incident_context
+
 from datetime import UTC, datetime
 from uuid import UUID, uuid4
 
-from sqlalchemy import DateTime, Integer, String, Text, Uuid
+from sqlalchemy import JSON, CheckConstraint, DateTime, Integer, String, Text, Uuid
 from sqlalchemy import Enum as SQLAlchemyEnum
 from sqlalchemy.orm import Mapped, mapped_column
 
+from aioa.domain.incident import IncidentContext
 from aioa.domain.investigation import InvestigationOutcome, InvestigationStatus
 from aioa.persistence.models.base import Base
 
@@ -12,6 +15,17 @@ from aioa.persistence.models.base import Base
 # define ORM class
 class Investigation(Base):
     __tablename__ = "investigations"
+
+    __table_args__ = (
+        CheckConstraint(
+            """
+            recovery_attempt_count >= 0
+            AND max_recovery_attempts >= 0
+            AND recovery_attempt_count <= max_recovery_attempts
+            """,
+            name="ck_investigations_recovery_counts",
+        ),
+    )
 
     # define python class fields and corresponding table field mapping
 
@@ -101,4 +115,19 @@ class Investigation(Base):
         DateTime(timezone=True),
         nullable=True,
         default=None,
+    )
+
+    # Stores the latest canonical incident context snapshot.
+    incident_context: Mapped[IncidentContext] = mapped_column(
+        JSON,
+        nullable=False,
+    )
+
+    # defines field to track when the investigation record in db got updated
+    # this is not related to actual investigation timelines
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        default=lambda: datetime.now(UTC),
+        onupdate=lambda: datetime.now(UTC),
     )

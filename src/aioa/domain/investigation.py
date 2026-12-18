@@ -1,4 +1,4 @@
-# pydantic model defining the Investigation request contract, lifecycle status, outcome definitions
+# Defines the Investigation request contract, lifecycle status, outcome definitions
 
 from enum import StrEnum
 

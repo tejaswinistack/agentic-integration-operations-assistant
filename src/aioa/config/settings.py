@@ -12,7 +12,11 @@ class AIOASettings(BaseSettings):
         extra="ignore",
     )
 
-    monitoring_api_base_url: AnyHttpUrl = "http://127.0.0.1:8000"
+    # config corresponding to sqlLite DB
+    database_url: str = "sqlite:///./.runtime/aioa.db"
+
+    # config corresponding to monitoring app
+    monitoring_api_base_url: AnyHttpUrl = "http://127.0.0.1:8000"  # type: ignore[assignment]
 
     monitoring_timeout_seconds: float = Field(
         default=3.0,

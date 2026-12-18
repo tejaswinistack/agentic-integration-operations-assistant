@@ -34,3 +34,6 @@ dist/
 # IDE and OS files
 .DS_Store
 .idea/
+
+# Application runtime data
+.runtime/

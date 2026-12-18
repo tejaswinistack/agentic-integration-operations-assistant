@@ -1,13 +1,19 @@
 # defines ORM for evidence records collected during an investigation
 
+from __future__ import annotations
+
 from datetime import UTC, datetime
-from typing import Any
+from typing import TYPE_CHECKING, Any
 from uuid import UUID, uuid4
 
 from sqlalchemy import JSON, DateTime, ForeignKey, String, Uuid
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from aioa.persistence.models.base import Base
+
+if TYPE_CHECKING:
+    from aioa.persistence.models.investigation import Investigation
+    from aioa.persistence.models.tool_execution import ToolExecution
 
 
 # define ORM class
@@ -63,4 +69,18 @@ class EvidenceRecord(Base):
         DateTime(timezone=True),
         nullable=False,
         default=lambda: datetime.now(UTC),
+    )
+
+    # below are ORM field to ORM field mapping to create relationship between them
+
+    # provides access to the investigation associated with this evidence
+    investigation: Mapped[Investigation] = relationship(
+        "Investigation",
+        back_populates="evidence_records",
+    )
+
+    # provides access to the tool execution that produced this evidence
+    tool_execution: Mapped[ToolExecution] = relationship(
+        "ToolExecution",
+        back_populates="evidence_records",
     )

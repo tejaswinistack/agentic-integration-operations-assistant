@@ -1,15 +1,21 @@
 # defines ORM for tool executions performed during an investigation
 
+from __future__ import annotations
+
 from datetime import UTC, datetime
-from typing import Any
+from typing import TYPE_CHECKING, Any
 from uuid import UUID, uuid4
 
 from sqlalchemy import JSON, CheckConstraint, DateTime, ForeignKey, Integer, String, Text, Uuid
 from sqlalchemy import Enum as SQLAlchemyEnum
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from aioa.domain.tool_execution import ToolExecutionStatus
 from aioa.persistence.models.base import Base
+
+if TYPE_CHECKING:
+    from aioa.persistence.models.evidence import EvidenceRecord
+    from aioa.persistence.models.investigation import Investigation
 
 
 # define ORM class
@@ -130,4 +136,18 @@ class ToolExecution(Base):
         Text,
         nullable=True,
         default=None,
+    )
+
+    # below are ORM field to ORM field mapping to create relationship between them
+
+    # provides access to the investigation associated with this execution
+    investigation: Mapped[Investigation] = relationship(
+        "Investigation",
+        back_populates="tool_executions",
+    )
+
+    # provides access to all evidence records produced by this execution
+    evidence_records: Mapped[list[EvidenceRecord]] = relationship(
+        "EvidenceRecord",
+        back_populates="tool_execution",
     )

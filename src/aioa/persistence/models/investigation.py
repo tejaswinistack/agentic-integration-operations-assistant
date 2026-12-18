@@ -1,15 +1,22 @@
 # defines ORM for investigation inclusive of incident_context
 
+from __future__ import annotations
+
 from datetime import UTC, datetime
+from typing import TYPE_CHECKING
 from uuid import UUID, uuid4
 
 from sqlalchemy import JSON, CheckConstraint, DateTime, Integer, String, Text, Uuid
 from sqlalchemy import Enum as SQLAlchemyEnum
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from aioa.domain.incident import IncidentContext
 from aioa.domain.investigation import InvestigationOutcome, InvestigationStatus
 from aioa.persistence.models.base import Base
+
+if TYPE_CHECKING:
+    from aioa.persistence.models.evidence import EvidenceRecord
+    from aioa.persistence.models.tool_execution import ToolExecution
 
 
 # define ORM class
@@ -130,4 +137,18 @@ class Investigation(Base):
         nullable=False,
         default=lambda: datetime.now(UTC),
         onupdate=lambda: datetime.now(UTC),
+    )
+
+    # below are ORM field to ORM field mapping to create relationship between them
+
+    # provides access to all evidence records collected for this investigation
+    evidence_records: Mapped[list[EvidenceRecord]] = relationship(
+        "EvidenceRecord",
+        back_populates="investigation",
+    )
+
+    # provides access to all tool executions performed for this investigation
+    tool_executions: Mapped[list[ToolExecution]] = relationship(
+        "ToolExecution",
+        back_populates="investigation",
     )

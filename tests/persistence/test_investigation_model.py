@@ -1,12 +1,14 @@
 from uuid import uuid4
 
 import pytest
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, inspect
 from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, configure_mappers
 
 from aioa.persistence.models.base import Base
+from aioa.persistence.models.evidence import EvidenceRecord
 from aioa.persistence.models.investigation import Investigation
+from aioa.persistence.models.tool_execution import ToolExecution
 
 
 @pytest.fixture
@@ -85,3 +87,16 @@ def test_rejects_invalid_recovery_counts(
 
     with pytest.raises(IntegrityError):
         session.flush()
+
+
+def test_model_relationships_are_configured() -> None:
+    configure_mappers()
+
+    assert inspect(Investigation).relationships["evidence_records"].mapper.class_ is EvidenceRecord
+    assert inspect(Investigation).relationships["tool_executions"].mapper.class_ is ToolExecution
+
+    assert inspect(EvidenceRecord).relationships["investigation"].mapper.class_ is Investigation
+    assert inspect(EvidenceRecord).relationships["tool_execution"].mapper.class_ is ToolExecution
+
+    assert inspect(ToolExecution).relationships["investigation"].mapper.class_ is Investigation
+    assert inspect(ToolExecution).relationships["evidence_records"].mapper.class_ is EvidenceRecord

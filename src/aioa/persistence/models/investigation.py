@@ -1,0 +1,104 @@
+from datetime import UTC, datetime
+from uuid import UUID, uuid4
+
+from sqlalchemy import DateTime, Integer, String, Text, Uuid
+from sqlalchemy import Enum as SQLAlchemyEnum
+from sqlalchemy.orm import Mapped, mapped_column
+
+from aioa.domain.investigation import InvestigationOutcome, InvestigationStatus
+from aioa.persistence.models.base import Base
+
+
+# define ORM class
+class Investigation(Base):
+    __tablename__ = "investigations"
+
+    # define python class fields and corresponding table field mapping
+
+    # Identifies the business investigation throughout its lifecycle.
+    investigation_id: Mapped[UUID] = mapped_column(
+        Uuid(as_uuid=True), primary_key=True, default=uuid4
+    )
+
+    # Identifies the LangGraph execution thread, allowing it to find
+    # and resume its checkpointed state.
+    thread_id: Mapped[str] = mapped_column(
+        String(36),
+        unique=True,
+        nullable=False,
+    )
+
+    # unique human-friendly display id for UI
+    display_id: Mapped[str] = mapped_column(String(32), unique=True, nullable=False)
+
+    # define investigation lifecycle status field
+    status: Mapped[InvestigationStatus] = mapped_column(
+        SQLAlchemyEnum(
+            InvestigationStatus,
+            name="investigation_status",
+            native_enum=False,
+            create_constraint=True,
+        ),
+        nullable=False,
+        default=InvestigationStatus.CREATED,
+    )
+
+    # define possible investigation result/outcome field
+    outcome: Mapped[InvestigationOutcome | None] = mapped_column(
+        SQLAlchemyEnum(
+            InvestigationOutcome,
+            name="investigation_outcome",
+            native_enum=False,
+            create_constraint=True,
+        ),
+        nullable=True,
+        default=None,
+    )
+
+    # define field to investigation record creation time
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        default=lambda: datetime.now(UTC),
+    )
+
+    # define field for actual langgraph investigation start time
+    started_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
+        default=None,
+    )
+
+    # defines filed for when the investigation finishes
+    finished_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
+        default=None,
+    )
+
+    # define field to tract number of investigation recovery made
+    recovery_attempt_count: Mapped[int] = mapped_column(
+        Integer,
+        nullable=False,
+        default=0,
+    )
+
+    # define field to capture max recovery limit for each investigation
+    max_recovery_attempts: Mapped[int] = mapped_column(
+        Integer,
+        nullable=False,
+    )
+
+    # define field to maintain most recent failure reason
+    last_failure_reason: Mapped[str | None] = mapped_column(
+        Text,
+        nullable=True,
+        default=None,
+    )
+
+    # field to define when was the last recovery made
+    last_recovery_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
+        default=None,
+    )

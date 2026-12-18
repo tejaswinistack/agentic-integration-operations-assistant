@@ -1,4 +1,6 @@
-# pydantic model defining the input parameters for investigating an api/integration error
+# pydantic model defining the Investigation request contract, lifecycle status, outcome definitions
+
+from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict, field_validator
 
@@ -39,3 +41,19 @@ class InvestigationRequest(BaseModel):
             return None
         else:
             return normalized_value
+
+
+class InvestigationStatus(StrEnum):
+    CREATED = "CREATED"
+    IN_PROGRESS = "IN_PROGRESS"
+    PAUSED = "PAUSED"
+    WAITING_FOR_APPROVAL = "WAITING_FOR_APPROVAL"
+    COMPLETED = "COMPLETED"
+    FAILED = "FAILED"
+    CANCELLED = "CANCELLED"
+
+
+class InvestigationOutcome(StrEnum):
+    ROOT_CAUSE_IDENTIFIED = "ROOT_CAUSE_IDENTIFIED"
+    PARTIAL_FINDINGS = "PARTIAL_FINDINGS"
+    INCONCLUSIVE = "INCONCLUSIVE"

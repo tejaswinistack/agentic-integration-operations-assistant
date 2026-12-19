@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 from uuid import UUID, uuid4
 
 from sqlalchemy import (
@@ -18,6 +18,7 @@ from sqlalchemy import (
 from sqlalchemy import Enum as SQLAlchemyEnum
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
+from aioa.domain.incident import IncidentContext
 from aioa.domain.investigation import InvestigationOutcome, InvestigationStatus
 from aioa.persistence.models.base import Base
 
@@ -139,7 +140,7 @@ class Investigation(Base):
     )
 
     # Stores the latest canonical incident context snapshot.
-    incident_context: Mapped[dict[str, Any]] = mapped_column(
+    incident_context: Mapped[IncidentContext] = mapped_column(
         JSON,
         nullable=False,
     )

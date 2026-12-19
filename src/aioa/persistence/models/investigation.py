@@ -3,19 +3,27 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 from uuid import UUID, uuid4
 
-from sqlalchemy import JSON, CheckConstraint, DateTime, Integer, String, Text, Uuid
+from sqlalchemy import (
+    JSON,
+    CheckConstraint,
+    DateTime,
+    Integer,
+    String,
+    Text,
+    Uuid,
+)
 from sqlalchemy import Enum as SQLAlchemyEnum
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from aioa.domain.incident import IncidentContext
 from aioa.domain.investigation import InvestigationOutcome, InvestigationStatus
 from aioa.persistence.models.base import Base
 
 if TYPE_CHECKING:
     from aioa.persistence.models.evidence import EvidenceRecord
+    from aioa.persistence.models.hypothesis import Hypothesis
     from aioa.persistence.models.tool_execution import ToolExecution
 
 
@@ -38,7 +46,9 @@ class Investigation(Base):
 
     # Identifies the business investigation throughout its lifecycle.
     investigation_id: Mapped[UUID] = mapped_column(
-        Uuid(as_uuid=True), primary_key=True, default=uuid4
+        Uuid(as_uuid=True),
+        primary_key=True,
+        default=uuid4,
     )
 
     # Identifies the LangGraph execution thread, allowing it to find
@@ -50,7 +60,11 @@ class Investigation(Base):
     )
 
     # unique human-friendly display id for UI
-    display_id: Mapped[str] = mapped_column(String(32), unique=True, nullable=False)
+    display_id: Mapped[str] = mapped_column(
+        String(32),
+        unique=True,
+        nullable=False,
+    )
 
     # define investigation lifecycle status field
     status: Mapped[InvestigationStatus] = mapped_column(
@@ -90,14 +104,14 @@ class Investigation(Base):
         default=None,
     )
 
-    # defines filed for when the investigation finishes
+    # defines field for when the investigation finishes
     finished_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True),
         nullable=True,
         default=None,
     )
 
-    # define field to tract number of investigation recovery made
+    # define field to track number of investigation recoveries made
     recovery_attempt_count: Mapped[int] = mapped_column(
         Integer,
         nullable=False,
@@ -117,7 +131,7 @@ class Investigation(Base):
         default=None,
     )
 
-    # field to define when was the last recovery made
+    # field to define when the last recovery was made
     last_recovery_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True),
         nullable=True,
@@ -125,12 +139,12 @@ class Investigation(Base):
     )
 
     # Stores the latest canonical incident context snapshot.
-    incident_context: Mapped[IncidentContext] = mapped_column(
+    incident_context: Mapped[dict[str, Any]] = mapped_column(
         JSON,
         nullable=False,
     )
 
-    # defines field to track when the investigation record in db got updated
+    # define field to track when the investigation record in db got updated
     # this is not related to actual investigation timelines
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
@@ -139,16 +153,24 @@ class Investigation(Base):
         onupdate=lambda: datetime.now(UTC),
     )
 
-    # below are ORM field to ORM field mapping to create relationship between them
+    # below are ORM field to ORM field mapping to create relationships
 
     # provides access to all evidence records collected for this investigation
     evidence_records: Mapped[list[EvidenceRecord]] = relationship(
         "EvidenceRecord",
         back_populates="investigation",
+        passive_deletes="all",
     )
 
     # provides access to all tool executions performed for this investigation
     tool_executions: Mapped[list[ToolExecution]] = relationship(
         "ToolExecution",
         back_populates="investigation",
+        passive_deletes="all",
+    )
+
+    # defines the relationship with investigation hypotheses
+    hypotheses: Mapped[list[Hypothesis]] = relationship(
+        back_populates="investigation",
+        passive_deletes="all",
     )

@@ -10,8 +10,10 @@ from sqlalchemy import JSON, DateTime, ForeignKey, String, Uuid
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from aioa.persistence.models.base import Base
+from aioa.persistence.models.hypothesis_evidence import hypothesis_evidence
 
 if TYPE_CHECKING:
+    from aioa.persistence.models.hypothesis import Hypothesis
     from aioa.persistence.models.investigation import Investigation
     from aioa.persistence.models.tool_execution import ToolExecution
 
@@ -83,4 +85,12 @@ class EvidenceRecord(Base):
     tool_execution: Mapped[ToolExecution] = relationship(
         "ToolExecution",
         back_populates="evidence_records",
+    )
+
+    # provides access to hypotheses associated with this evidence
+    hypotheses: Mapped[list[Hypothesis]] = relationship(
+        "Hypothesis",
+        secondary=hypothesis_evidence,
+        back_populates="evidence_records",
+        viewonly=True,
     )

@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session, configure_mappers
 
 from aioa.persistence.models.base import Base
 from aioa.persistence.models.evidence import EvidenceRecord
+from aioa.persistence.models.hypothesis import Hypothesis
 from aioa.persistence.models.investigation import Investigation
 from aioa.persistence.models.tool_execution import ToolExecution
 
@@ -92,11 +93,28 @@ def test_rejects_invalid_recovery_counts(
 def test_model_relationships_are_configured() -> None:
     configure_mappers()
 
-    assert inspect(Investigation).relationships["evidence_records"].mapper.class_ is EvidenceRecord
-    assert inspect(Investigation).relationships["tool_executions"].mapper.class_ is ToolExecution
+    investigation_relationships = inspect(Investigation).relationships
+    evidence_relationships = inspect(EvidenceRecord).relationships
+    tool_execution_relationships = inspect(ToolExecution).relationships
+    hypothesis_relationships = inspect(Hypothesis).relationships
 
-    assert inspect(EvidenceRecord).relationships["investigation"].mapper.class_ is Investigation
-    assert inspect(EvidenceRecord).relationships["tool_execution"].mapper.class_ is ToolExecution
+    # Investigation relationships
+    assert investigation_relationships["evidence_records"].mapper.class_ is EvidenceRecord
+    assert investigation_relationships["tool_executions"].mapper.class_ is ToolExecution
+    assert investigation_relationships["hypotheses"].mapper.class_ is Hypothesis
 
-    assert inspect(ToolExecution).relationships["investigation"].mapper.class_ is Investigation
-    assert inspect(ToolExecution).relationships["evidence_records"].mapper.class_ is EvidenceRecord
+    # EvidenceRecord relationships
+    assert evidence_relationships["investigation"].mapper.class_ is Investigation
+    assert evidence_relationships["tool_execution"].mapper.class_ is ToolExecution
+
+    # ToolExecution relationships
+    assert tool_execution_relationships["investigation"].mapper.class_ is Investigation
+    assert tool_execution_relationships["evidence_records"].mapper.class_ is EvidenceRecord
+
+    # Hypothesis relationships
+    assert hypothesis_relationships["investigation"].mapper.class_ is Investigation
+
+    # Verify bidirectional relationship configuration
+    assert investigation_relationships["evidence_records"].back_populates == "investigation"
+    assert investigation_relationships["tool_executions"].back_populates == "investigation"
+    assert investigation_relationships["hypotheses"].back_populates == "investigation"

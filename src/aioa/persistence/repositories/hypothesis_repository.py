@@ -1,0 +1,113 @@
+from datetime import UTC, datetime
+from uuid import UUID
+
+from sqlalchemy import insert, select
+from sqlalchemy.orm import Session
+
+from aioa.domain.hypothesis import EvidenceRole
+from aioa.domain.hypothesis import Hypothesis as HypothesisEntity
+from aioa.persistence.models.hypothesis import Hypothesis as HypothesisORM
+from aioa.persistence.models.hypothesis_evidence import hypothesis_evidence
+
+
+class HypothesisRepository:
+    """Handles persistence operations for hypotheses."""
+
+    def __init__(self, session: Session) -> None:
+        self._session = session
+
+    def create(self, hypothesis: HypothesisEntity) -> HypothesisEntity:
+        hypothesis_orm = HypothesisORM(
+            hypothesis_id=hypothesis.hypothesis_id,
+            investigation_id=hypothesis.investigation_id,
+            description=hypothesis.description,
+            rationale=hypothesis.rationale,
+            status=hypothesis.status,
+            assessment=hypothesis.assessment,
+            confidence=hypothesis.confidence,
+            created_at=hypothesis.created_at,
+            updated_at=hypothesis.updated_at,
+        )
+
+        self._session.add(hypothesis_orm)
+        self._session.flush()
+
+        return self._to_domain(hypothesis_orm)
+
+    def get_by_id(self, hypothesis_id: UUID) -> HypothesisEntity | None:
+        hypothesis_orm = self._session.get(HypothesisORM, hypothesis_id)
+
+        if hypothesis_orm is None:
+            return None
+
+        return self._to_domain(hypothesis_orm)
+
+    def list_by_investigation_id(self, investigation_id: UUID) -> list[HypothesisEntity]:
+        statement = (
+            select(HypothesisORM)
+            .where(HypothesisORM.investigation_id == investigation_id)
+            .order_by(
+                HypothesisORM.created_at,
+                HypothesisORM.hypothesis_id,
+            )
+        )
+
+        hypotheses = self._session.scalars(statement).all()
+
+        return [self._to_domain(hypothesis) for hypothesis in hypotheses]
+
+    def update(self, hypothesis: HypothesisEntity) -> HypothesisEntity | None:
+        hypothesis_orm = self._session.get(HypothesisORM, hypothesis.hypothesis_id)
+
+        if hypothesis_orm is None:
+            return None
+
+        hypothesis_orm.rationale = hypothesis.rationale
+        hypothesis_orm.status = hypothesis.status
+        hypothesis_orm.assessment = hypothesis.assessment
+        hypothesis_orm.confidence = hypothesis.confidence
+
+        self._session.flush()
+
+        return self._to_domain(hypothesis_orm)
+
+    def link_evidence(
+        self,
+        hypothesis_id: UUID,
+        evidence_id: UUID,
+        role: EvidenceRole,
+        rationale: str,
+    ) -> None:
+        statement = insert(hypothesis_evidence).values(
+            hypothesis_id=hypothesis_id,
+            evidence_id=evidence_id,
+            role=role,
+            rationale=rationale,
+        )
+
+        self._session.execute(statement)
+        self._session.flush()
+
+    @staticmethod
+    def _to_domain(hypothesis_orm: HypothesisORM) -> HypothesisEntity:
+        return HypothesisEntity(
+            hypothesis_id=hypothesis_orm.hypothesis_id,
+            investigation_id=hypothesis_orm.investigation_id,
+            description=hypothesis_orm.description,
+            rationale=hypothesis_orm.rationale,
+            status=hypothesis_orm.status,
+            assessment=hypothesis_orm.assessment,
+            confidence=hypothesis_orm.confidence,
+            created_at=HypothesisRepository._normalize_timestamp(hypothesis_orm.created_at),
+            updated_at=HypothesisRepository._normalize_timestamp(hypothesis_orm.updated_at),
+        )
+
+    @staticmethod
+    def _normalize_timestamp(value: datetime | None) -> datetime | None:
+        if value is None:
+            return None
+
+        if value.tzinfo is None or value.utcoffset() is None:
+            return value.replace(tzinfo=UTC)
+
+        return value.astimezone(UTC)

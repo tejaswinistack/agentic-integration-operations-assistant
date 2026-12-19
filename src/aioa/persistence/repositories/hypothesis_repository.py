@@ -4,8 +4,8 @@ from uuid import UUID
 from sqlalchemy import insert, select
 from sqlalchemy.orm import Session
 
-from aioa.domain.hypothesis import EvidenceRole
 from aioa.domain.hypothesis import Hypothesis as HypothesisEntity
+from aioa.domain.hypothesis import HypothesisEvidenceRole as EvidenceRole
 from aioa.persistence.models.hypothesis import Hypothesis as HypothesisORM
 from aioa.persistence.models.hypothesis_evidence import hypothesis_evidence
 

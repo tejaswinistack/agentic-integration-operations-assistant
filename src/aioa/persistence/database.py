@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import ConnectionPoolEntry
 
 from aioa.config.settings import get_settings
+from aioa.persistence.models import Base
 
 
 # to check if database parent directory exists
@@ -94,3 +95,7 @@ def get_session_factory() -> sessionmaker[Session]:
     session_factory = sessionmaker(bind=engine)
 
     return session_factory
+
+
+def initialize_database() -> None:
+    Base.metadata.create_all(bind=get_engine())

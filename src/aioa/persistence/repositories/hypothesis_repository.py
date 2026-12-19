@@ -82,9 +82,6 @@ class HypothesisRepository:
         self._session.execute(statement)
         self._session.flush()
 
-        self._session.execute(statement)
-        self._session.flush()
-
     def list_evidence_links(self, hypothesis_id: UUID) -> list[HypothesisEvidenceLink]:
 
         statement = (

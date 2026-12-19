@@ -6,7 +6,6 @@ from sqlalchemy.orm import Session
 
 from aioa.domain.hypothesis import Hypothesis as HypothesisEntity
 from aioa.domain.hypothesis import HypothesisEvidenceLink
-from aioa.domain.hypothesis import HypothesisEvidenceRole as EvidenceRole
 from aioa.persistence.models.hypothesis import Hypothesis as HypothesisORM
 from aioa.persistence.models.hypothesis_evidence import hypothesis_evidence
 
@@ -72,19 +71,16 @@ class HypothesisRepository:
 
         return self._to_domain(hypothesis_orm)
 
-    def link_evidence(
-        self,
-        hypothesis_id: UUID,
-        evidence_id: UUID,
-        role: EvidenceRole,
-        rationale: str,
-    ) -> None:
+    def link_evidence(self, evidence_link: HypothesisEvidenceLink) -> None:
         statement = insert(hypothesis_evidence).values(
-            hypothesis_id=hypothesis_id,
-            evidence_id=evidence_id,
-            role=role,
-            rationale=rationale,
+            hypothesis_id=evidence_link.hypothesis_id,
+            evidence_id=evidence_link.evidence_id,
+            role=evidence_link.role,
+            rationale=evidence_link.rationale,
         )
+
+        self._session.execute(statement)
+        self._session.flush()
 
         self._session.execute(statement)
         self._session.flush()

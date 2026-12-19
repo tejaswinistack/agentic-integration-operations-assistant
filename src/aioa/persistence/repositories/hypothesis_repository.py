@@ -5,6 +5,7 @@ from sqlalchemy import insert, select
 from sqlalchemy.orm import Session
 
 from aioa.domain.hypothesis import Hypothesis as HypothesisEntity
+from aioa.domain.hypothesis import HypothesisEvidenceLink
 from aioa.domain.hypothesis import HypothesisEvidenceRole as EvidenceRole
 from aioa.persistence.models.hypothesis import Hypothesis as HypothesisORM
 from aioa.persistence.models.hypothesis_evidence import hypothesis_evidence
@@ -87,6 +88,18 @@ class HypothesisRepository:
 
         self._session.execute(statement)
         self._session.flush()
+
+    def list_evidence_links(self, hypothesis_id: UUID) -> list[HypothesisEvidenceLink]:
+
+        statement = (
+            select(hypothesis_evidence)
+            .where(hypothesis_evidence.c.hypothesis_id == hypothesis_id)
+            .order_by(hypothesis_evidence.c.evidence_id)
+        )
+
+        association_rows = self._session.execute(statement).mappings().all()
+
+        return [HypothesisEvidenceLink(**dict(row)) for row in association_rows]
 
     @staticmethod
     def _to_domain(hypothesis_orm: HypothesisORM) -> HypothesisEntity:

@@ -38,6 +38,27 @@ class HypothesisEvidenceRole(StrEnum):
     NEUTRAL = "NEUTRAL"
 
 
+# represents the relationship between a hypothesis and an evidence record
+class HypothesisEvidenceLink(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    hypothesis_id: UUID
+    evidence_id: UUID
+    role: HypothesisEvidenceRole
+    rationale: str
+
+    # validate rationale and remove surrounding whitespace
+    @field_validator("rationale")
+    @classmethod
+    def validate_rationale(cls, value: str) -> str:
+        normalized_value = value.strip()
+
+        if not normalized_value:
+            raise ValueError("Evidence link rationale can't be empty")
+
+        return normalized_value
+
+
 # pydantic model defining the Hypothesis contract
 class Hypothesis(BaseModel):
     model_config = ConfigDict(extra="forbid")

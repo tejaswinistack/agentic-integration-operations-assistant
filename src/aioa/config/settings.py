@@ -23,6 +23,12 @@ class AIOASettings(BaseSettings):
         gt=0,
         description="HTTP timeout in seconds for monitoring API requests.",
     )
+    
+    max_recovery_attempts: int = Field(
+        default=3,
+        ge=0,
+        description="maximum number of investigation recovery attempts allowed"
+    )
 
 
 @lru_cache

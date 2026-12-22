@@ -1,3 +1,16 @@
+# Objective of this function
+
+# 1. llm sneds the tool name and corresponding args to execute the tool
+# 2. verify if that tool is registerd in tool registry
+# 3. check if provided investigation id and retry ref id(if provided) is valid
+# 4. validate if llm provided tool args align with chema args defined for tool
+# 5. create tool object as per ToolExecution domain and persist it to DB
+# 6. call the actual tool and get response.
+# 7. validate the response data, collect evidence and store in evidence db
+# 8. update tool exec db with status and all other remaining tool exec details.
+# 9. respond back to llm agent with updated tool execution details and evidences.
+
+
 import hashlib
 import json
 from datetime import UTC, datetime

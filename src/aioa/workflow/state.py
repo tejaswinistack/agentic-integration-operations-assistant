@@ -1,0 +1,47 @@
+# defines the langgraph's working state throuout the AIOA investigation
+
+from datetime import datetime
+from typing import TypedDict
+from uuid import UUID
+
+from aioa.domain.hypothesis import Hypothesis, HypothesisEvidenceLink
+from aioa.domain.incident import IncidentContext
+from aioa.domain.tool_execution import ToolExecution
+
+
+# brief summary information of evidences till now,
+# rather than holding the complete evidence payload throughout the runtime graph state.
+class EvidenceSummary(TypedDict):
+    evidence_id: UUID
+    source: str
+    observed_at: datetime | None
+    summary: str
+    correlation_ids: dict[str, str]
+
+
+# defines runtime investigation state for the workflow for every investigation
+class InvestigationState(TypedDict):
+    # unique id identifying a specific investigation
+    investigation_id: UUID
+
+    # user provided original incident details
+    incident_context: IncidentContext
+
+    # evidence details summery collected till the current investigation stage
+    # actual evidence payloads are available in persistance
+    evidence_context: list[EvidenceSummary]
+
+    # hypothesis details till the current investigation stage
+    hypotheses: list[Hypothesis]
+
+    # maintains list evidences associated with the hypothesis
+    hypothesis_evidence_link: list[HypothesisEvidenceLink]
+
+    # tracks unresolved investigation questions over al the loops till now
+    investigation_gaps: list[str]
+
+    # retains have recent tool executions for runtime | remaining available in persistance
+    recent_tool_executions: list[ToolExecution]
+
+    # tracks the number of investigation reasoning cycles
+    iteration_count: int

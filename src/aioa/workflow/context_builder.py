@@ -5,12 +5,15 @@ from aioa.domain.incident import IncidentContext
 from aioa.workflow.state import EvidenceSummary, InvestigationState
 
 
-# serialize incident context using pydantic json compatible dictionaly
-def _serialize_incident_context(incident_context: IncidentContext) -> dict[str, Any]:
-    return incident_context.model_dump(
-        mode="json",
-        exclude_none=True,
-    )
+# serialize incident context and exclude fields with None value
+def _serialize_incident_context(
+    incident_context: IncidentContext,
+) -> dict[str, Any]:
+    return {
+        key: value
+        for key, value in incident_context.items()
+        if value is not None
+    }
 
 
 # EvidenceSummary is a TypedDict, not a Pydantic model.

@@ -791,9 +791,7 @@ def test_invalid_tool_response_is_persisted_as_failure(
     # 7. Verify permanent persistence
 
     with db_session_factory() as session:
-        stored_execution = ToolExecutionRepository(session).get_by_id(
-            execution.tool_execution_id
-        )
+        stored_execution = ToolExecutionRepository(session).get_by_id(execution.tool_execution_id)
 
         stored_evidence = EvidenceRepository(session).list_by_tool_execution_id(
             execution.tool_execution_id
@@ -803,6 +801,7 @@ def test_invalid_tool_response_is_persisted_as_failure(
     assert stored_execution.status == ToolExecutionStatus.FAILED
     assert stored_execution.error_code == "INVALID_TOOL_RESPONSE"
     assert stored_evidence == []
+
 
 def test_tool_response_with_mismatched_source_is_rejected(
     db_session_factory: sessionmaker[Session],
@@ -892,9 +891,7 @@ def test_tool_response_with_mismatched_source_is_rejected(
     # 7. Verify permanent persistence
 
     with db_session_factory() as session:
-        stored_execution = ToolExecutionRepository(session).get_by_id(
-            execution.tool_execution_id
-        )
+        stored_execution = ToolExecutionRepository(session).get_by_id(execution.tool_execution_id)
 
         stored_evidence = EvidenceRepository(session).list_by_tool_execution_id(
             execution.tool_execution_id
@@ -904,6 +901,7 @@ def test_tool_response_with_mismatched_source_is_rejected(
     assert stored_execution.status == ToolExecutionStatus.FAILED
     assert stored_execution.error_code == "INVALID_TOOL_RESPONSE"
     assert stored_evidence == []
+
 
 def _create_test_investigation(
     db_session_factory: sessionmaker[Session],
@@ -966,6 +964,7 @@ def _create_previous_tool_execution(
 
     return previous_execution.tool_execution_id
 
+
 def test_invalid_tool_arguments_are_rejected(
     db_session_factory: sessionmaker[Session],
     monkeypatch: pytest.MonkeyPatch,
@@ -1008,11 +1007,10 @@ def test_invalid_tool_arguments_are_rejected(
 
     # No execution record should be created
     with db_session_factory() as session:
-        executions = ToolExecutionRepository(
-            session
-        ).list_by_investigation_id(investigation_id)
+        executions = ToolExecutionRepository(session).list_by_investigation_id(investigation_id)
 
     assert executions == []
+
 
 def test_valid_retry_execution_persists_retry_lineage(
     db_session_factory: sessionmaker[Session],
@@ -1069,12 +1067,11 @@ def test_valid_retry_execution_persists_retry_lineage(
     assert evidence_records == []
 
     with db_session_factory() as session:
-        stored_execution = ToolExecutionRepository(session).get_by_id(
-            execution.tool_execution_id
-        )
+        stored_execution = ToolExecutionRepository(session).get_by_id(execution.tool_execution_id)
 
     assert stored_execution is not None
     assert stored_execution.retry_of_tool_execution_id == previous_execution_id
+
 
 @pytest.mark.parametrize(
     ("retry_reference_type", "expected_error"),
@@ -1141,8 +1138,6 @@ def test_invalid_retry_references_are_rejected(
 
     # Rejected retry must not create a new execution
     with db_session_factory() as session:
-        executions = ToolExecutionRepository(
-            session
-        ).list_by_investigation_id(investigation_id)
+        executions = ToolExecutionRepository(session).list_by_investigation_id(investigation_id)
 
     assert executions == []

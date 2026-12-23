@@ -1,4 +1,3 @@
-
 import json
 from datetime import UTC, datetime
 from typing import cast
@@ -33,9 +32,7 @@ def test_serialize_evidence_summary(observed_at: datetime | None) -> None:
     result = _serialize_evidence_summary(evidence)
 
     assert result["evidence_id"] == str(evidence["evidence_id"])
-    assert result["observed_at"] == (
-        observed_at.isoformat() if observed_at is not None else None
-    )
+    assert result["observed_at"] == (observed_at.isoformat() if observed_at is not None else None)
     assert result["source"] == evidence["source"]
     assert result["summary"] == evidence["summary"]
     assert result["correlation_ids"] == evidence["correlation_ids"]
@@ -79,16 +76,11 @@ def test_build_investigation_context_returns_valid_json() -> None:
     assert parsed_result["incident_context"]["title"] == "Orders API timeout"
     assert len(parsed_result["evidence_context"]) == 1
 
-    assert (
-        parsed_result["evidence_context"][0]["evidence_id"]
-        == str(evidence["evidence_id"])
-    )
+    assert parsed_result["evidence_context"][0]["evidence_id"] == str(evidence["evidence_id"])
 
     assert parsed_result["hypotheses"] == []
     assert parsed_result["hypothesis_evidence_link"] == []
-    assert parsed_result["investigation_gaps"] == [
-        "Downstream response time unknown"
-    ]
+    assert parsed_result["investigation_gaps"] == ["Downstream response time unknown"]
     assert parsed_result["recent_tool_executions"] == []
 
     incident_context.model_dump.assert_called_once_with(

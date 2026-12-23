@@ -1,4 +1,3 @@
-
 import json
 from typing import Any
 
@@ -13,6 +12,7 @@ def _serialize_incident_context(incident_context: IncidentContext) -> dict[str, 
         exclude_none=True,
     )
 
+
 # EvidenceSummary is a TypedDict, not a Pydantic model.
 # explicitly convert UUID and datetime fields because json.dumps()
 # cannot serialize these Python types natively.
@@ -25,37 +25,26 @@ def _serialize_evidence_summary(
     return {
         "evidence_id": str(evidence["evidence_id"]),
         "source": evidence["source"],
-        "observed_at": (
-            observed_at.isoformat()
-            if observed_at is not None
-            else None
-        ),
+        "observed_at": (observed_at.isoformat() if observed_at is not None else None),
         "summary": evidence["summary"],
         "correlation_ids": evidence["correlation_ids"],
     }
 
 
 def build_investigation_context(state: InvestigationState) -> str:
-    ongoing_llm_context={
-        "incident_context" : _serialize_incident_context(state["incident_context"]),
+    ongoing_llm_context = {
+        "incident_context": _serialize_incident_context(state["incident_context"]),
         "evidence_context": [
-            _serialize_evidence_summary(evidence)
-            for evidence in state["evidence_context"]
+            _serialize_evidence_summary(evidence) for evidence in state["evidence_context"]
         ],
-        "hypotheses": [
-            hypothesis.model_dump(mode="json")
-            for hypothesis in state["hypotheses"]
-        ],
+        "hypotheses": [hypothesis.model_dump(mode="json") for hypothesis in state["hypotheses"]],
         "hypothesis_evidence_link": [
-            link.model_dump(mode="json")
-            for link in state["hypothesis_evidence_link"]
+            link.model_dump(mode="json") for link in state["hypothesis_evidence_link"]
         ],
         "investigation_gaps": state["investigation_gaps"],
         "recent_tool_executions": [
-            execution.model_dump(mode="json")
-            for execution in state["recent_tool_executions"]
+            execution.model_dump(mode="json") for execution in state["recent_tool_executions"]
         ],
-        }
+    }
 
     return json.dumps(ongoing_llm_context, indent=2)
-    

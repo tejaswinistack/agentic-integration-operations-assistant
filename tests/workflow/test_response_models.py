@@ -1,4 +1,3 @@
-
 from uuid import uuid4
 
 import pytest
@@ -130,9 +129,7 @@ def test_hypothesis_update_accepts_description_and_rationale_changes() -> None:
     )
 
     assert update.description == "Revised API Gateway timeout explanation."
-    assert update.rationale == (
-        "New gateway evidence supports the revised explanation."
-    )
+    assert update.rationale == ("New gateway evidence supports the revised explanation.")
 
 
 def test_hypothesis_update_rejects_invalid_hypothesis_id() -> None:
@@ -239,9 +236,7 @@ def test_investigation_response_accepts_combined_hypothesis_changes() -> None:
                 rationale="This evidence does not yet establish a deployment relationship.",
             ),
         ],
-        investigation_gaps=[
-            "Deployment impact requires further verification."
-        ],
+        investigation_gaps=["Deployment impact requires further verification."],
     )
 
     assert len(response.new_hypotheses) == 1

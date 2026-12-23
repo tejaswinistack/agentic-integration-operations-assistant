@@ -1,5 +1,3 @@
-
-
 from enum import StrEnum
 from uuid import UUID
 
@@ -23,7 +21,6 @@ class InvestigationDecision(StrEnum):
 
 # represents a new hypothesis proposed by the LLM.
 class NewHypothesis(BaseModel):
-
     model_config = ConfigDict(extra="forbid")
 
     # temporary reference used to associate evidence with a newly proposed hypothesis.
@@ -40,7 +37,6 @@ class NewHypothesis(BaseModel):
 
 # represents proposed changes to an existing hypothesis.
 class HypothesisUpdate(BaseModel):
-
     model_config = ConfigDict(extra="forbid")
 
     # identifier of the hypothesis being updated
@@ -57,10 +53,9 @@ class HypothesisUpdate(BaseModel):
 # Represents the LLM-proposed relationship between an evidence record and a hypothesis.
 # Each association must reference exactly one hypothesis.
 class HypothesisEvidenceAssessment(BaseModel):
-
     model_config = ConfigDict(extra="forbid")
 
-    #hypothesis_id for existing hypotheses or hypothesis_ref for newly proposed ones.
+    # hypothesis_id for existing hypotheses or hypothesis_ref for newly proposed ones.
     hypothesis_id: UUID | None = None
     hypothesis_ref: str | None = Field(default=None, min_length=1)
 
@@ -75,16 +70,13 @@ class HypothesisEvidenceAssessment(BaseModel):
     @model_validator(mode="after")
     def validate_hypothesis_reference(self) -> HypothesisEvidenceAssessment:
         if (self.hypothesis_id is None) == (self.hypothesis_ref is None):
-            raise ValueError(
-                "Exactly one of hypothesis_id or hypothesis_ref must be provided."
-            )
+            raise ValueError("Exactly one of hypothesis_id or hypothesis_ref must be provided.")
 
         return self
 
 
 # structured reasoning output returned by the LLM for an investigation cycle.
 class InvestigationResponse(BaseModel):
-
     model_config = ConfigDict(extra="forbid")
 
     # Overall recommended investigation decision and its reasoning.
@@ -93,7 +85,5 @@ class InvestigationResponse(BaseModel):
 
     new_hypotheses: list[NewHypothesis] = Field(default_factory=list)
     hypothesis_updates: list[HypothesisUpdate] = Field(default_factory=list)
-    hypothesis_evidence_links: list[HypothesisEvidenceAssessment] = Field(
-        default_factory=list
-    )
+    hypothesis_evidence_links: list[HypothesisEvidenceAssessment] = Field(default_factory=list)
     investigation_gaps: list[str] = Field(default_factory=list)

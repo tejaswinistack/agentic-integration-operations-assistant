@@ -1,6 +1,3 @@
-
-
-
 def build_reasoning_system_prompt() -> str:
     return """
 You are AIOA (Agentic Integration Operations Assistant), an autonomous

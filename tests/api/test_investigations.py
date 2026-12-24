@@ -1,4 +1,3 @@
-
 from datetime import UTC, datetime
 from types import SimpleNamespace
 from unittest.mock import Mock
@@ -68,9 +67,7 @@ def test_successful_investigation_creation(
     assert response_data["display_id"] == "AIOA-20261223-001"
     assert response_data["status"] == InvestigationStatus.CREATED.value
 
-    assert datetime.fromisoformat(
-        response_data["created_at"].replace("Z", "+00:00")
-    ) == created_at
+    assert datetime.fromisoformat(response_data["created_at"].replace("Z", "+00:00")) == created_at
 
     # 5. Verify service invocation
 

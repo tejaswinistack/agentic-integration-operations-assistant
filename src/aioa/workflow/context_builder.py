@@ -9,11 +9,7 @@ from aioa.workflow.state import EvidenceSummary, InvestigationState
 def _serialize_incident_context(
     incident_context: IncidentContext,
 ) -> dict[str, Any]:
-    return {
-        key: value
-        for key, value in incident_context.items()
-        if value is not None
-    }
+    return {key: value for key, value in incident_context.items() if value is not None}
 
 
 # EvidenceSummary is a TypedDict, not a Pydantic model.

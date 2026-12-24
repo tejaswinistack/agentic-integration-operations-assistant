@@ -1,6 +1,6 @@
 from functools import lru_cache
 
-from pydantic import AnyHttpUrl, Field
+from pydantic import AnyHttpUrl, Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -24,8 +24,18 @@ class AIOASettings(BaseSettings):
         description="HTTP timeout in seconds for monitoring API requests.",
     )
 
+    # config corresponding to investigation runtime
     max_recovery_attempts: int = Field(
         default=3, ge=0, description="maximum number of investigation recovery attempts allowed"
+    )
+
+    # LLM configuration
+    openai_api_key: SecretStr | None = None
+
+    openai_model: str = Field(
+        default="gpt-6.2-sol",
+        min_length=1,
+        description="OpenAI Model identifier used for investigation reasoning",
     )
 
 

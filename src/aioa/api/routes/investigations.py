@@ -1,8 +1,8 @@
 from fastapi import APIRouter, status
 
 from aioa.api.schemas.investigation_acknowledgement import InvestigationAcknowledgement
+from aioa.application.commands.create_investigation import CreateInvestigationCommand
 from aioa.application.services.investigation_service import InvestigationService
-from aioa.domain.investigation import InvestigationRequest
 
 router = APIRouter(prefix="/investigations", tags=["Investigations"])
 
@@ -13,7 +13,7 @@ router = APIRouter(prefix="/investigations", tags=["Investigations"])
     status_code=status.HTTP_201_CREATED,
 )
 def create_investigation(
-    investigation_request: InvestigationRequest,
+    investigation_request: CreateInvestigationCommand,
 ) -> InvestigationAcknowledgement:
 
     persisted_investigation = InvestigationService().create_investigation(investigation_request)

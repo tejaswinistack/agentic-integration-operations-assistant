@@ -1,7 +1,7 @@
 import pytest
 from pydantic import ValidationError
 
-from aioa.domain.investigation import InvestigationRequest
+from aioa.application.commands.create_investigation import CreateInvestigationCommand
 
 
 # test case 1 : with only error_details field
@@ -14,7 +14,7 @@ def test_request_with_only_error_details():
     }
 
     # invoke the pydantic method
-    response = InvestigationRequest.model_validate(test_investigation_request)
+    response = CreateInvestigationCommand.model_validate(test_investigation_request)
 
     # verify the results
     assert response.error_details == test_investigation_request["error_details"]
@@ -37,7 +37,7 @@ def test_request_with_all_fields():
     }
 
     # invoke the pydantic method
-    response = InvestigationRequest.model_validate(test_investigation_request)
+    response = CreateInvestigationCommand.model_validate(test_investigation_request)
 
     # verify the results
     assert response.error_details == test_investigation_request["error_details"]
@@ -55,7 +55,7 @@ def test_request_rejects_empty_error_details():
 
     with pytest.raises(ValidationError):
         # invoke the pydantic method
-        InvestigationRequest.model_validate(test_investigation_request)
+        CreateInvestigationCommand.model_validate(test_investigation_request)
 
 
 # test case 4 : with whitespace for error_details field
@@ -66,7 +66,7 @@ def test_request_rejects_whitespace_only_error_details():
 
     with pytest.raises(ValidationError):
         # invoke the pydantic method
-        InvestigationRequest.model_validate(test_investigation_request)
+        CreateInvestigationCommand.model_validate(test_investigation_request)
 
 
 # test case 5 : normalize optional fields
@@ -82,7 +82,7 @@ def test_request_normalizes_optional_fields():
     }
 
     # invoke the pydantic method
-    response = InvestigationRequest.model_validate(test_investigation_request)
+    response = CreateInvestigationCommand.model_validate(test_investigation_request)
 
     # verify the results
     assert response.error_details == test_investigation_request["error_details"]
@@ -103,4 +103,4 @@ def test_request_rejects_unexpected_fields():
 
     with pytest.raises(ValidationError):
         # invoke the pydantic method
-        InvestigationRequest.model_validate(test_investigation_request)
+        CreateInvestigationCommand.model_validate(test_investigation_request)

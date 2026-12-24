@@ -9,7 +9,7 @@ def create_llm() -> BaseChatModel:
 
     if settings.openai_api_key is None:
         raise ValueError(
-            " OpenAI API key is missing.\n Add openai_api_key in settings before LLM initialization"
+            "OpenAI API key is missing.\n Add openai_api_key in settings before LLM initialization"
         )
 
     return ChatOpenAI(

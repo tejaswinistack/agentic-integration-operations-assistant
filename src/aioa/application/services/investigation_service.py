@@ -1,9 +1,10 @@
 from datetime import UTC, datetime
 from uuid import UUID, uuid4
 
+from aioa.application.commands.create_investigation import CreateInvestigationCommand
 from aioa.config.settings import get_settings
 from aioa.domain.incident import IncidentContext
-from aioa.domain.investigation import Investigation, InvestigationRequest
+from aioa.domain.investigation import Investigation
 from aioa.persistence.database import get_session_factory
 from aioa.persistence.repositories.investigation_repository import InvestigationRepository
 
@@ -17,7 +18,7 @@ class InvestigationService:
         # fetch db session factory
         self._session_factory = get_session_factory()
 
-    def create_investigation(self, request: InvestigationRequest) -> Investigation:
+    def create_investigation(self, request: CreateInvestigationCommand) -> Investigation:
 
         # define variables for Incident context
         incident_context: IncidentContext = {

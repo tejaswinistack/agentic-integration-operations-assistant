@@ -2,7 +2,7 @@ import json
 from typing import Any
 
 from aioa.domain.incident import IncidentContext
-from aioa.workflow.state import EvidenceSummary, InvestigationState
+from aioa.workflow.investigation_state import EvidenceSummary, InvestigationState
 
 
 # serialize incident context and exclude fields with None value

@@ -9,7 +9,7 @@ from aioa.domain.hypothesis import (
     HypothesisEvidenceRole,
     HypothesisStatus,
 )
-from aioa.workflow.response_models import (
+from aioa.llm.reasoning.model_output_schema import (
     HypothesisEvidenceAssessment,
     HypothesisUpdate,
     InvestigationDecision,

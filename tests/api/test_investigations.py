@@ -8,7 +8,8 @@ from fastapi.testclient import TestClient
 
 from aioa.api.main import app
 from aioa.api.routes import investigations
-from aioa.domain.investigation import InvestigationRequest, InvestigationStatus
+from aioa.application.commands.create_investigation import CreateInvestigationCommand
+from aioa.domain.investigation import InvestigationStatus
 
 client = TestClient(app)
 
@@ -75,7 +76,7 @@ def test_successful_investigation_creation(
 
     service_request = mock_service.create_investigation.call_args.args[0]
 
-    assert isinstance(service_request, InvestigationRequest)
+    assert isinstance(service_request, CreateInvestigationCommand)
     assert service_request.error_details == request_payload["error_details"]
     assert service_request.source_application == request_payload["source_application"]
     assert service_request.api_name == request_payload["api_name"]

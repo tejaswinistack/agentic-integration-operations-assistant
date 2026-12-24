@@ -6,11 +6,11 @@ from uuid import uuid4
 import pytest
 
 from aioa.domain.incident import IncidentContext
-from aioa.workflow.context_builder import (
+from aioa.llm.reasoning.model_input_context import (
     _serialize_evidence_summary,
     build_investigation_context,
 )
-from aioa.workflow.state import EvidenceSummary, InvestigationState
+from aioa.workflow.investigation_state import EvidenceSummary, InvestigationState
 
 
 @pytest.mark.parametrize(

@@ -44,9 +44,11 @@ def test_investigation_response_accepts_all_decision_values() -> None:
 
 def test_investigation_response_rejects_invalid_decision() -> None:
     with pytest.raises(ValidationError):
-        InvestigationResponse(
-            decision="INVALID_DECISION",
-            rationale="Testing invalid decision.",
+        InvestigationResponse.model_validate(
+            {
+                "decision": "INVALID_DECISION",
+                "rationale": "Testing invalid decision.",
+            }
         )
 
 
@@ -95,7 +97,7 @@ def test_new_hypothesis_rejects_empty_required_fields(field: str) -> None:
     data[field] = ""
 
     with pytest.raises(ValidationError):
-        NewHypothesis(**data)
+        NewHypothesis.model_validate(data)
 
 
 def test_hypothesis_update_accepts_partial_update() -> None:
@@ -129,14 +131,16 @@ def test_hypothesis_update_accepts_description_and_rationale_changes() -> None:
     )
 
     assert update.description == "Revised API Gateway timeout explanation."
-    assert update.rationale == ("New gateway evidence supports the revised explanation.")
+    assert update.rationale == "New gateway evidence supports the revised explanation."
 
 
 def test_hypothesis_update_rejects_invalid_hypothesis_id() -> None:
     with pytest.raises(ValidationError):
-        HypothesisUpdate(
-            hypothesis_id="invalid-uuid",
-            assessment=HypothesisAssessment.SUPPORTED,
+        HypothesisUpdate.model_validate(
+            {
+                "hypothesis_id": "invalid-uuid",
+                "assessment": HypothesisAssessment.SUPPORTED,
+            }
         )
 
 
@@ -247,8 +251,10 @@ def test_investigation_response_accepts_combined_hypothesis_changes() -> None:
 
 def test_investigation_response_rejects_unexpected_fields() -> None:
     with pytest.raises(ValidationError):
-        InvestigationResponse(
-            decision=InvestigationDecision.INVESTIGATE,
-            rationale="Additional evidence is required.",
-            unexpected_field="Not part of the response contract.",
+        InvestigationResponse.model_validate(
+            {
+                "decision": InvestigationDecision.INVESTIGATE,
+                "rationale": "Additional evidence is required.",
+                "unexpected_field": "Not part of the response contract.",
+            }
         )

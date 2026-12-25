@@ -9,7 +9,7 @@ from pydantic import ValidationError
 
 
 # test 1 : validate integration server health
-def test_valid_application_health_response():
+def test_valid_application_health_response() -> None:
     response = ApplicationHealthResponse(
         application_id="is-int-01",
         application_name="Integration Server 01",
@@ -17,14 +17,14 @@ def test_valid_application_health_response():
         environment="production",
         status="UP",
         checks={
-            "process": {
-                "status": "UP",
-                "message": "Server process is running",
-            },
-            "https_listener": {
-                "status": "UP",
-                "message": "HTTPS listener is available",
-            },
+            "process": HealthCheckResult(
+                status="UP",
+                message="Server process is running",
+            ),
+            "https_listener": HealthCheckResult(
+                status="UP",
+                message="HTTPS listener is available",
+            ),
         },
         observed_at=datetime.now(UTC),
     )
@@ -42,7 +42,7 @@ def test_valid_application_health_response():
         ("application_type", "DATABASE"),
     ],
 )
-def test_rejects_invalid_values(field, value):
+def test_rejects_invalid_values(field: str, value: str) -> None:
     data = {
         "application_id": "oms",
         "application_name": "Order Management System",
@@ -58,11 +58,11 @@ def test_rejects_invalid_values(field, value):
     data[field] = value
 
     with pytest.raises(ValidationError):
-        ApplicationHealthResponse(**data)
+        ApplicationHealthResponse.model_validate(data)
 
 
 # test 3 | reject incomplete health status response
-def test_rejects_missing_required_field():
+def test_rejects_missing_required_field() -> None:
     data = {
         "application_name": "Integration Server 01",
         "application_type": "INTEGRATION_SERVER",
@@ -75,4 +75,4 @@ def test_rejects_missing_required_field():
     }
 
     with pytest.raises(ValidationError):
-        ApplicationHealthResponse(**data)
+        ApplicationHealthResponse.model_validate(data)

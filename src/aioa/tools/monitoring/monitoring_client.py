@@ -1,4 +1,5 @@
 from functools import lru_cache
+from types import TracebackType
 from typing import Any
 from urllib.parse import unquote, urlsplit
 
@@ -41,7 +42,12 @@ class MonitoringClient:
     def __enter__(self) -> MonitoringClient:
         return self
 
-    def __exit__(self, exc_type, exc, tb) -> None:
+    def __exit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc: BaseException | None,
+        tb: TracebackType | None,
+    ) -> None:
         self.close()
 
     def get_json(

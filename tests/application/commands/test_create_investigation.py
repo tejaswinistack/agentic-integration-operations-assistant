@@ -5,7 +5,7 @@ from aioa.application.commands.create_investigation import CreateInvestigationCo
 
 
 # test case 1 : with only error_details field
-def test_request_with_only_error_details():
+def test_request_with_only_error_details() -> None:
 
     # define a sample test data with only mandatory field detail
     test_investigation_request = {
@@ -25,7 +25,7 @@ def test_request_with_only_error_details():
 
 
 # test case 2 : with error_details and optional fields
-def test_request_with_all_fields():
+def test_request_with_all_fields() -> None:
 
     # define sample test data with all fields
     test_investigation_request = {
@@ -48,7 +48,7 @@ def test_request_with_all_fields():
 
 
 # test case 3 : with empty error_details field
-def test_request_rejects_empty_error_details():
+def test_request_rejects_empty_error_details() -> None:
 
     # define sample test data
     test_investigation_request = {"error_details": ""}
@@ -59,7 +59,7 @@ def test_request_rejects_empty_error_details():
 
 
 # test case 4 : with whitespace for error_details field
-def test_request_rejects_whitespace_only_error_details():
+def test_request_rejects_whitespace_only_error_details() -> None:
 
     # define sample test data
     test_investigation_request = {"error_details": "    "}
@@ -70,7 +70,7 @@ def test_request_rejects_whitespace_only_error_details():
 
 
 # test case 5 : normalize optional fields
-def test_request_normalizes_optional_fields():
+def test_request_normalizes_optional_fields() -> None:
 
     # define sample test data with all fields
     test_investigation_request = {
@@ -93,7 +93,7 @@ def test_request_normalizes_optional_fields():
 
 
 # test case 6 : reject unexpected fields
-def test_request_rejects_unexpected_fields():
+def test_request_rejects_unexpected_fields() -> None:
 
     # define sample test data
     test_investigation_request = {

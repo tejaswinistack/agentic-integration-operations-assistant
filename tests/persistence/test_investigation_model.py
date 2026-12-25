@@ -1,3 +1,4 @@
+from collections.abc import Iterator
 from uuid import uuid4
 
 import pytest
@@ -13,7 +14,7 @@ from aioa.persistence.models.tool_execution import ToolExecution
 
 
 @pytest.fixture
-def session():
+def session() -> Iterator[Session]:
     engine = create_engine("sqlite:///:memory:")
 
     Base.metadata.create_all(engine)

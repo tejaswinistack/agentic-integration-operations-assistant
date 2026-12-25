@@ -75,8 +75,21 @@ class EvidenceRepository:
             source=evidence_orm.source,
             payload=evidence_orm.payload,
             observed_at=EvidenceRepository._normalize_timestamp(evidence_orm.observed_at),
-            collected_at=EvidenceRepository._normalize_timestamp(evidence_orm.collected_at),
+            collected_at=EvidenceRepository._normalize_required_timestamp(
+                evidence_orm.collected_at
+            ),
         )
+
+    # normalizes database timestamps to timezone-aware UTC values for required timestamps
+    @staticmethod
+    def _normalize_required_timestamp(value: datetime | None) -> datetime:
+        if value is None:
+            raise ValueError("Required timestamp is missing.")
+
+        if value.tzinfo is None or value.utcoffset() is None:
+            return value.replace(tzinfo=UTC)
+
+        return value.astimezone(UTC)
 
     @staticmethod
     def _normalize_timestamp(value: datetime | None) -> datetime | None:

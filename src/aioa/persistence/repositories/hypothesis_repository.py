@@ -104,9 +104,24 @@ class HypothesisRepository:
             status=hypothesis_orm.status,
             assessment=hypothesis_orm.assessment,
             confidence=hypothesis_orm.confidence,
-            created_at=HypothesisRepository._normalize_timestamp(hypothesis_orm.created_at),
-            updated_at=HypothesisRepository._normalize_timestamp(hypothesis_orm.updated_at),
+            created_at=HypothesisRepository._normalize_required_timestamp(
+                hypothesis_orm.created_at
+            ),
+            updated_at=HypothesisRepository._normalize_required_timestamp(
+                hypothesis_orm.updated_at
+            ),
         )
+
+    # normalizes database timestamps to timezone-aware UTC values for required timestamps
+    @staticmethod
+    def _normalize_required_timestamp(value: datetime | None) -> datetime:
+        if value is None:
+            raise ValueError("Required timestamp is missing.")
+
+        if value.tzinfo is None or value.utcoffset() is None:
+            return value.replace(tzinfo=UTC)
+
+        return value.astimezone(UTC)
 
     @staticmethod
     def _normalize_timestamp(value: datetime | None) -> datetime | None:

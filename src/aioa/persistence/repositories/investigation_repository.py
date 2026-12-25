@@ -90,7 +90,9 @@ class InvestigationRepository:
             display_id=investigation_orm.display_id,
             status=investigation_orm.status,
             outcome=investigation_orm.outcome,
-            created_at=InvestigationRepository._normalize_timestamp(investigation_orm.created_at),
+            created_at=InvestigationRepository._normalize_required_timestamp(
+                investigation_orm.created_at
+            ),
             started_at=InvestigationRepository._normalize_timestamp(investigation_orm.started_at),
             finished_at=InvestigationRepository._normalize_timestamp(investigation_orm.finished_at),
             recovery_attempt_count=investigation_orm.recovery_attempt_count,
@@ -100,10 +102,23 @@ class InvestigationRepository:
                 investigation_orm.last_recovery_at
             ),
             incident_context=investigation_orm.incident_context,
-            updated_at=InvestigationRepository._normalize_timestamp(investigation_orm.updated_at),
+            updated_at=InvestigationRepository._normalize_required_timestamp(
+                investigation_orm.updated_at
+            ),
         )
 
-    # normalizes database timestamps to timezone-aware UTC values
+    # normalizes database timestamps to timezone-aware UTC values for required timestamps
+    @staticmethod
+    def _normalize_required_timestamp(value: datetime | None) -> datetime:
+        if value is None:
+            raise ValueError("Required timestamp is missing.")
+
+        if value.tzinfo is None or value.utcoffset() is None:
+            return value.replace(tzinfo=UTC)
+
+        return value.astimezone(UTC)
+
+    # normalizes database timestamps to timezone-aware UTC values for optional timestamps
     @staticmethod
     def _normalize_timestamp(value: datetime | None) -> datetime | None:
         if value is None:

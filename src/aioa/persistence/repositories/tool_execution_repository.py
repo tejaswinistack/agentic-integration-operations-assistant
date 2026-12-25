@@ -89,7 +89,7 @@ class ToolExecutionRepository:
             request_fingerprint=tool_execution_orm.request_fingerprint,
             retry_of_tool_execution_id=(tool_execution_orm.retry_of_tool_execution_id),
             status=tool_execution_orm.status,
-            requested_at=ToolExecutionRepository._normalize_timestamp(
+            requested_at=ToolExecutionRepository._normalize_required_timestamp(
                 tool_execution_orm.requested_at
             ),
             started_at=ToolExecutionRepository._normalize_timestamp(tool_execution_orm.started_at),
@@ -101,6 +101,16 @@ class ToolExecutionRepository:
             error_code=tool_execution_orm.error_code,
             error_message=tool_execution_orm.error_message,
         )
+
+    @staticmethod
+    def _normalize_required_timestamp(value: datetime | None) -> datetime:
+        if value is None:
+            raise ValueError("Required timestamp is missing.")
+
+        if value.tzinfo is None or value.utcoffset() is None:
+            return value.replace(tzinfo=UTC)
+
+        return value.astimezone(UTC)
 
     @staticmethod
     def _normalize_timestamp(value: datetime | None) -> datetime | None:

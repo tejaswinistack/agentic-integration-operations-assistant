@@ -1,5 +1,10 @@
+from langchain_core.messages import HumanMessage, SystemMessage
 from langgraph.runtime import Runtime
 
+from aioa.llm.reasoning.model_input_context import build_investigation_context
+from aioa.llm.reasoning.model_output_schema import InvestigationResponse
+from aioa.prompts.reasoning import build_reasoning_system_prompt
+from aioa.tools.registry import get_tool_registry
 from aioa.workflow.investigation_runtime_context import InvestigationRuntimeContext
 from aioa.workflow.investigation_state import InvestigationState
 
@@ -7,4 +12,29 @@ from aioa.workflow.investigation_state import InvestigationState
 def reasoning_node(
     state: InvestigationState, runtime: Runtime[InvestigationRuntimeContext]
 ) -> dict:
-    runtime.context["llm"]
+
+    # get all the details needed to make llm call
+
+    llm = runtime.context["llm"]
+
+    # build the current investigation context
+    investigation_context = build_investigation_context(state)
+
+    # construct the messages for llm
+    messages = [
+        SystemMessage(content=build_reasoning_system_prompt()),
+        HumanMessage(content=investigation_context),
+    ]
+
+    # retrive registered tols
+    tools = list(get_tool_registry().values())
+
+    # Bind tools and structured investigation response
+    llm_with_tools = llm.bind_tools(
+        tools=tools, response_format=InvestigationResponse, parallel_tool_calls=True
+    )
+
+    # invoke llm
+    response = llm_with_tools.invoke(messages)
+
+    return {"model_response": response}

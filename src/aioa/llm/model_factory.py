@@ -1,10 +1,9 @@
-from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_openai import ChatOpenAI
 
 from aioa.config.settings import get_settings
 
 
-def create_llm() -> BaseChatModel:
+def create_llm() -> ChatOpenAI:
     settings = get_settings()
 
     if settings.openai_api_key is None:

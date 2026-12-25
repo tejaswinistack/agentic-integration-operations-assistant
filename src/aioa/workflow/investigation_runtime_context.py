@@ -2,7 +2,7 @@
 
 from typing import TypedDict
 
-from langchain_core.language_models.chat_models import BaseChatModel
+from langchain_openai import ChatOpenAI
 
 from aioa.application.services.tool_execution_service import ToolExecutionService
 
@@ -10,7 +10,7 @@ from aioa.application.services.tool_execution_service import ToolExecutionServic
 # define app dependencies fr investigation workflow
 class InvestigationRuntimeContext(TypedDict):
     # configure language model used by workflow nodes for reasoning
-    llm: BaseChatModel
+    llm: ChatOpenAI
 
     # define the tool exec service which nodes needs to be invoke for tool execution
     tool_execution_service: ToolExecutionService

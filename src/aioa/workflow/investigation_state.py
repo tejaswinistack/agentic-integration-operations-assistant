@@ -1,8 +1,10 @@
 # defines the langgraph's working state throuout the AIOA investigation
 
 from datetime import datetime
-from typing import TypedDict
+from typing import NotRequired, TypedDict
 from uuid import UUID
+
+from langchain_core.messages import AIMessage
 
 from aioa.domain.hypothesis import Hypothesis, HypothesisEvidenceLink
 from aioa.domain.incident import IncidentContext
@@ -45,3 +47,6 @@ class InvestigationState(TypedDict):
 
     # tracks the number of investigation reasoning cycles
     iteration_count: int
+
+    # retains the latest LLM response for subsequent workflow processing
+    model_response: NotRequired[AIMessage]

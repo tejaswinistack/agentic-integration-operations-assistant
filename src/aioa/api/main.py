@@ -5,12 +5,14 @@ from fastapi import FastAPI
 
 from aioa.api.routes.investigations import router
 from aioa.persistence.database import initialize_database
+from aioa.workflow.graph import build_graph
 
 
 # application initialization
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
     initialize_database()
+    app.state.graph = build_graph()
     yield
 
 

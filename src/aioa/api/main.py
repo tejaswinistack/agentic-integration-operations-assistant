@@ -15,11 +15,20 @@ from aioa.workflow.graph import build_graph
 # application initialization
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
+
+    # database initialization | creates the DB, tables if not present
     initialize_database()
+
+    # graph initialization
     app.state.graph = build_graph()
+
+    # llm model initialization with configured model parameters
     app.state.llm = create_llm()
+
+    # tool execution instance object initialzed for reuse
     app.state.tool_execution_service = ToolExecutionService()
 
+    # actual investigation ececution initialization
     app.state.investigation_execution_service = InvestigationExecutionService(
         investigation_service=InvestigationService(),
         graph=app.state.graph,

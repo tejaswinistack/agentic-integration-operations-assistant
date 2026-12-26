@@ -79,9 +79,9 @@ class InvestigationExecutionService:
         except Exception as exc:
             # record graph execution failure
             self._investigation_service.update_investigation_status(
-            investigation_id=investigation_id,
-            status=InvestigationStatus.FAILED,
-            failure_reason=str(exc),
+                investigation_id=investigation_id,
+                status=InvestigationStatus.FAILED,
+                failure_reason=str(exc),
             )
             raise
 
@@ -93,6 +93,5 @@ class InvestigationExecutionService:
 
         if completed_investigation is None:
             raise ValueError(f"Unable to complete investigation: {investigation_id}")
-
 
         return result

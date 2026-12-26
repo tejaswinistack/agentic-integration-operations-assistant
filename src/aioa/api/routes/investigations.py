@@ -1,12 +1,17 @@
-from fastapi import APIRouter, BackgroundTasks, Request, status
+from uuid import UUID
+
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Request, status
 
 from aioa.api.schemas.investigation_acknowledgement import InvestigationAcknowledgement
+from aioa.api.schemas.investigation_status_response import InvestigationStatusResponse
 from aioa.application.commands.create_investigation import CreateInvestigationCommand
 from aioa.application.services.investigation_service import InvestigationService
 
 router = APIRouter(prefix="/investigations", tags=["Investigations"])
 
 
+# this route creates the initial investigation request
+# and initiates backround job to start the actual investigation process
 @router.post(
     "",
     response_model=InvestigationAcknowledgement,
@@ -37,3 +42,34 @@ def create_investigation(
         thread_id=persisted_investigation.thread_id,
     )
     return acknowledgement
+
+
+# this route fetches the latest investigation status from persistance
+@router.get(
+    "/{investigation_id}/status",
+    response_model=InvestigationStatusResponse,
+)
+def get_investigation_status(
+    investigation_id: UUID,
+) -> InvestigationStatusResponse:
+
+    investigation = InvestigationService().get_investigation(
+        investigation_id=investigation_id,
+    )
+
+    if investigation is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Investigation not found: {investigation_id}",
+        )
+
+    return InvestigationStatusResponse(
+        investigation_id=investigation.investigation_id,
+        display_id=investigation.display_id,
+        status=investigation.status,
+        created_at=investigation.created_at,
+        started_at=investigation.started_at,
+        finished_at=investigation.finished_at,
+        updated_at=investigation.updated_at,
+        last_failure_reason=investigation.last_failure_reason,
+    )

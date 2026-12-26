@@ -66,4 +66,7 @@ class InvestigationExecutionService:
             ),
         )
 
+        print(f"Starting investigation: {investigation_id}")
+        print(result)
+
         return result

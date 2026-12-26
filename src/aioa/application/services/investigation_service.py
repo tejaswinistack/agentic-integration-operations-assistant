@@ -3,9 +3,13 @@ from uuid import UUID, uuid4
 
 from aioa.application.commands.create_investigation import CreateInvestigationCommand
 from aioa.config.settings import get_settings
+from aioa.domain.evidence import EvidenceRecord
+from aioa.domain.hypothesis import Hypothesis, HypothesisEvidenceLink
 from aioa.domain.incident import IncidentContext
 from aioa.domain.investigation import Investigation, InvestigationStatus
 from aioa.persistence.database import get_session_factory
+from aioa.persistence.repositories.evidence_repository import EvidenceRepository
+from aioa.persistence.repositories.hypothesis_repository import HypothesisRepository
 from aioa.persistence.repositories.investigation_repository import InvestigationRepository
 
 
@@ -80,6 +84,7 @@ class InvestigationService:
 
             return investigation
 
+    # update investigation status to db
     def update_investigation_status(
         self,
         investigation_id: UUID,
@@ -127,3 +132,56 @@ class InvestigationService:
             persisted_investigation = repository.update(investigation=updated_investigation)
 
             return persisted_investigation
+
+    # get complete investigation result
+    # Investigation details/lifecycle | evidence | hypothesis | outcome
+    def get_investigation_results(
+        self,
+        investigation_id: UUID,
+    ) -> (
+        tuple[
+            Investigation,
+            list[Hypothesis],
+            list[EvidenceRecord],
+            list[HypothesisEvidenceLink],
+        ]
+        | None
+    ):
+
+        with self._session_factory.begin() as session:
+            # 1. Investigation details
+            investigation_repository = InvestigationRepository(session)
+
+            # retrieve the existing investigation
+            investigation = investigation_repository.get_by_id(investigation_id)
+
+            if investigation is None:
+                return None
+
+            # 2. hypothesis details
+            hypotheses_repository = HypothesisRepository(session)
+
+            # retrive hypotheses corresponding to current investigation
+            hypotheses = hypotheses_repository.list_by_investigation_id(investigation_id)
+
+            # 3. evidence details
+            evidence_repository = EvidenceRepository(session)
+
+            # retrive evidences corresponding to current investigation
+            evidences = evidence_repository.list_by_investigation_id(investigation_id)
+
+            # 4. evidence hypothesis links
+
+            evidence_links: list[HypothesisEvidenceLink] = []
+
+            for hypothesis in hypotheses:
+                evidence_links.extend(
+                    hypotheses_repository.list_evidence_links(hypothesis.hypothesis_id)
+                )
+
+        return (
+            investigation,
+            hypotheses,
+            evidences,
+            evidence_links,
+        )

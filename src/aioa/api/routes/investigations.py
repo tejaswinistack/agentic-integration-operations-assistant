@@ -3,6 +3,13 @@ from uuid import UUID
 from fastapi import APIRouter, BackgroundTasks, HTTPException, Request, status
 
 from aioa.api.schemas.investigation_acknowledgement import InvestigationAcknowledgement
+from aioa.api.schemas.investigation_results_response import (
+    EvidenceResult,
+    HypothesisEvidenceResult,
+    HypothesisResult,
+    InvestigationResultDetails,
+    InvestigationResultsResponse,
+)
 from aioa.api.schemas.investigation_status_response import InvestigationStatusResponse
 from aioa.application.commands.create_investigation import CreateInvestigationCommand
 from aioa.application.services.investigation_service import InvestigationService
@@ -72,4 +79,47 @@ def get_investigation_status(
         finished_at=investigation.finished_at,
         updated_at=investigation.updated_at,
         last_failure_reason=investigation.last_failure_reason,
+    )
+
+
+# this api fetched the complete investigation result for current investigation
+@router.get(
+    "/{investigation_id}/results",
+    response_model=InvestigationResultsResponse,
+)
+def get_investigation_results(
+    investigation_id: UUID,
+) -> InvestigationResultsResponse:
+
+    results = InvestigationService().get_investigation_results(
+        investigation_id=investigation_id,
+    )
+
+    if results is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Investigation not found: {investigation_id}",
+        )
+
+    investigation, hypotheses, evidence, evidence_links = results
+
+    return InvestigationResultsResponse(
+        investigation=InvestigationResultDetails(
+            investigation_id=investigation.investigation_id,
+            display_id=investigation.display_id,
+            status=investigation.status,
+            outcome=investigation.outcome,
+            created_at=investigation.created_at,
+            started_at=investigation.started_at,
+            finished_at=investigation.finished_at,
+            updated_at=investigation.updated_at,
+        ),
+        hypotheses=[HypothesisResult(**hypothesis.model_dump()) for hypothesis in hypotheses],
+        evidence=[
+            EvidenceResult(**record.model_dump(exclude={"tool_execution_id"}))
+            for record in evidence
+        ],
+        hypothesis_evidence_links=[
+            HypothesisEvidenceResult(**link.model_dump()) for link in evidence_links
+        ],
     )

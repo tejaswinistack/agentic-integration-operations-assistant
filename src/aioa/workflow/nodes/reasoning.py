@@ -3,6 +3,7 @@ from langgraph.runtime import Runtime
 
 from aioa.llm.reasoning.model_input_context import build_investigation_context
 from aioa.llm.reasoning.model_output_schema import InvestigationResponse
+from aioa.llm.reasoning.response_processor import process_model_response
 from aioa.prompts.reasoning import build_reasoning_system_prompt
 from aioa.tools.registry import get_tool_registry
 from aioa.workflow.investigation_runtime_context import InvestigationRuntimeContext
@@ -36,5 +37,9 @@ def reasoning_node(
 
     # invoke llm
     response = llm_with_tools.invoke(messages)
+    processed_response = process_model_response(response)
 
-    return {"model_response": response}
+    return {
+        "model_response": response,
+        "processed_model_response": processed_response,
+    }

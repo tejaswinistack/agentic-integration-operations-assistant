@@ -9,6 +9,7 @@ from langchain_core.messages import AIMessage
 from aioa.domain.hypothesis import Hypothesis, HypothesisEvidenceLink
 from aioa.domain.incident import IncidentContext
 from aioa.domain.tool_execution import ToolExecution
+from aioa.llm.reasoning.response_processor import ProcessedModelResponse
 
 
 # brief summary information of evidences till now,
@@ -50,3 +51,6 @@ class InvestigationState(TypedDict):
 
     # retains the latest LLM response for subsequent workflow processing
     model_response: NotRequired[AIMessage]
+
+    # retain processed model response
+    processed_model_response: NotRequired[ProcessedModelResponse]

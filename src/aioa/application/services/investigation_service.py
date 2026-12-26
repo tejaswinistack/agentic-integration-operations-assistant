@@ -67,3 +67,15 @@ class InvestigationService:
             persisted_investigation = repository.create(investigation=investigation)
 
         return persisted_investigation
+
+    # get existing investigation from persistance
+    def get_investigation(self, investigation_id: UUID) -> Investigation | None:
+
+        with self._session_factory.begin() as session:
+            # create investigation repository instance
+            repository = InvestigationRepository(session)
+
+            # investigation retrived from persistance
+            investigation = repository.get_by_id(investigation_id)
+
+            return investigation

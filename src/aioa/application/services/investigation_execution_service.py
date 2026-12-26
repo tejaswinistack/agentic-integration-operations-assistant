@@ -6,6 +6,7 @@ from langgraph.graph.state import CompiledStateGraph
 
 from aioa.application.services.investigation_service import InvestigationService
 from aioa.application.services.tool_execution_service import ToolExecutionService
+from aioa.domain.investigation import InvestigationStatus
 from aioa.workflow.investigation_runtime_context import InvestigationRuntimeContext
 from aioa.workflow.investigation_state import InvestigationState
 
@@ -39,6 +40,15 @@ class InvestigationExecutionService:
         if investigation is None:
             raise ValueError(f"Investigation not found: {investigation_id}")
 
+        # investigation lifecycle update | investigation starte before graph invokation
+        updated_investigation = self._investigation_service.update_investigation_status(
+            investigation_id=investigation_id,
+            status=InvestigationStatus.IN_PROGRESS,
+        )
+
+        if updated_investigation is None:
+            raise ValueError(f"Unable to update investigation status: {investigation_id}")
+
         # initialze the grapg investigation state
         initial_state: InvestigationState = {
             "investigation_id": investigation.investigation_id,
@@ -57,13 +67,32 @@ class InvestigationExecutionService:
             "tool_execution_service": self._tool_execution_service,
         }
 
-        # invloke the compiled graph
-        result = cast(
-            InvestigationState,
-            self._graph.invoke(
-                input=initial_state,
-                context=runtime_context,
-            ),
+        try:
+            # invloke the compiled graph
+            result = cast(
+                InvestigationState,
+                self._graph.invoke(
+                    input=initial_state,
+                    context=runtime_context,
+                ),
+            )
+        except Exception as exc:
+            # record graph execution failure
+            self._investigation_service.update_investigation_status(
+            investigation_id=investigation_id,
+            status=InvestigationStatus.FAILED,
+            failure_reason=str(exc),
+            )
+            raise
+
+        # mark execution as co,pleted successfully
+        completed_investigation = self._investigation_service.update_investigation_status(
+            investigation_id=investigation_id,
+            status=InvestigationStatus.COMPLETED,
         )
+
+        if completed_investigation is None:
+            raise ValueError(f"Unable to complete investigation: {investigation_id}")
+
 
         return result

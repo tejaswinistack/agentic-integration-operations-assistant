@@ -50,6 +50,7 @@ class InvestigationRepository:
         investigation_orm.outcome = investigation.outcome
         investigation_orm.started_at = investigation.started_at
         investigation_orm.finished_at = investigation.finished_at
+        investigation_orm.updated_at = investigation.updated_at
         investigation_orm.recovery_attempt_count = investigation.recovery_attempt_count
         investigation_orm.last_failure_reason = investigation.last_failure_reason
         investigation_orm.last_recovery_at = investigation.last_recovery_at

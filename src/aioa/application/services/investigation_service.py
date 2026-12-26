@@ -4,7 +4,7 @@ from uuid import UUID, uuid4
 from aioa.application.commands.create_investigation import CreateInvestigationCommand
 from aioa.config.settings import get_settings
 from aioa.domain.incident import IncidentContext
-from aioa.domain.investigation import Investigation
+from aioa.domain.investigation import Investigation, InvestigationStatus
 from aioa.persistence.database import get_session_factory
 from aioa.persistence.repositories.investigation_repository import InvestigationRepository
 
@@ -79,3 +79,51 @@ class InvestigationService:
             investigation = repository.get_by_id(investigation_id)
 
             return investigation
+
+    def update_investigation_status(
+        self,
+        investigation_id: UUID,
+        status: InvestigationStatus,
+        failure_reason: str | None = None,
+    ) -> Investigation | None:
+
+        with self._session_factory.begin() as session:
+            repository = InvestigationRepository(session)
+
+            # retrieve the existing investigation
+            investigation = repository.get_by_id(investigation_id)
+
+            if investigation is None:
+                return None
+
+            current_time = datetime.now(UTC)
+
+            # build only the fields that need to change.
+            # status and updated_at are getting changes as the call is received for update
+            updates: dict[str, object] = {
+                "status": status,
+                "updated_at": current_time,
+            }
+
+            # check if investigation is started and needs update to started_at
+            # records started_at update only for the first time
+            if status == InvestigationStatus.IN_PROGRESS and investigation.started_at is None:
+                updates["started_at"] = current_time
+
+            # check if investigation failed, update finished_at and failure reason
+            if status == InvestigationStatus.FAILED:
+                updates["finished_at"] = current_time
+                updates["last_failure_reason"] = failure_reason
+
+            # check if investigation completed, update finished_at
+            if status == InvestigationStatus.COMPLETED:
+                updates["finished_at"] = current_time
+
+            # update the investigation object with new updates field alone
+            # keeping the existing feields as is
+            updated_investigation = investigation.model_copy(update=updates)
+
+            # update the details in persistance layer
+            persisted_investigation = repository.update(investigation=updated_investigation)
+
+            return persisted_investigation

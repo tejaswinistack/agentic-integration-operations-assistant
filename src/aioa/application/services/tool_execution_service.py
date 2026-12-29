@@ -262,12 +262,12 @@ class ToolExecutionService:
         except (httpx.TimeoutException, TimeoutError) as exc:
             failure_status = ToolExecutionStatus.TIMED_OUT
             error_code = type(exc).__name__
-            error_message = "Tool invocation timed out."
+            error_message = f"Tool invocation timed out: {exc}."
 
         except Exception as exc:
             failure_status = ToolExecutionStatus.FAILED
             error_code = type(exc).__name__
-            error_message = "Tool invocation failed."
+            error_message = f"Tool invocation failed: {exc}."
 
         # Persist invocation failure, if any
 
@@ -284,12 +284,12 @@ class ToolExecutionService:
         try:
             tool_response = json.loads(raw_tool_result)
 
-        except json.JSONDecodeError, TypeError:
+        except (json.JSONDecodeError, TypeError) as exc:
             return self._persist_execution_failure(
                 execution=persisted_tool_execution,
                 status=ToolExecutionStatus.FAILED,
                 error_code="INVALID_TOOL_RESPONSE",
-                error_message="Tool returned an invalid JSON response.",
+                error_message=f"Tool returned an invalid JSON response: {exc}",
             )
 
         if not isinstance(tool_response, dict):
@@ -502,12 +502,13 @@ class ToolExecutionService:
                 if updated_execution is None:
                     raise RuntimeError("Failed to update the final tool execution record")
 
-        except SQLAlchemyError, RuntimeError:
+        except (SQLAlchemyError, RuntimeError) as exc:
             return self._persist_execution_failure(
                 execution=persisted_tool_execution,
                 status=ToolExecutionStatus.FAILED,
                 error_code="PERSISTENCE_ERROR",
-                error_message="Failed to persist evidence or finalize tool execution.",
+                error_message="Failed to persist evidence or finalize "
+                f"tool execution with execption: {exc}.",
             )
 
         return updated_execution, persisted_evidence_records

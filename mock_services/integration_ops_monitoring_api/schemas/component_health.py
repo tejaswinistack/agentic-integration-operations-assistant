@@ -1,9 +1,8 @@
 # pydantic model to define the component health response contract
 
-from datetime import datetime
 from typing import Any, Literal
 
-from pydantic import BaseModel
+from pydantic import AwareDatetime, BaseModel
 
 from .common import HealthCheckResult, HealthStatus
 
@@ -21,4 +20,4 @@ class ComponentHealthResponse(BaseModel):
     status: HealthStatus
     checks: dict[str, HealthCheckResult]
     details: dict[str, Any]
-    observed_at: datetime
+    observed_at: AwareDatetime

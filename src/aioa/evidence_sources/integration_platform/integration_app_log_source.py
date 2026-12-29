@@ -1,3 +1,4 @@
+import logging
 from datetime import datetime
 from pathlib import Path
 
@@ -9,6 +10,9 @@ from aioa.evidence_sources.common.log_utils import (
     parse_log_timestamp,
     validate_time_range,
 )
+
+logger = logging.getLogger(__name__)
+MAX_RESULTS = 500
 
 DEFAULT_LOG_PATH = (
     Path(__file__).resolve().parents[4]
@@ -42,10 +46,11 @@ def search_integration_app_logs(
     Supports exact-match filtering on structured log fields,
     substring filtering on error messages, and timestamp filtering.
 
+    Malformed records are skipped and logged.
     Returns matching records in their original log-file order.
     """
-    if limit <= 0:
-        raise ValueError("Limit must be greater than zero.")
+    if isinstance(limit, bool) or not 1 <= limit <= MAX_RESULTS:
+        raise ValueError(f"limit must be between 1 and {MAX_RESULTS}")
 
     validate_time_range(start_time, end_time)
 
@@ -69,7 +74,16 @@ def search_integration_app_logs(
     matching_records: list[dict[str, str]] = []
 
     for line in iter_log_lines(selected_file):
-        record = parse_key_value_log_line(line)
+        try:
+            record = parse_key_value_log_line(line)
+            timestamp = parse_log_timestamp(record["timestamp"])
+
+        except (ValueError, KeyError) as exc:
+            logger.warning(
+                "Skipping malformed Integration application log record: %s",
+                exc,
+            )
+            continue
 
         if not matches_filters(record, filters):
             continue
@@ -79,8 +93,6 @@ def search_integration_app_logs(
 
             if error_msg_contains.casefold() not in error_message.casefold():
                 continue
-
-        timestamp = parse_log_timestamp(record["timestamp"])
 
         if not is_within_time_range(
             timestamp,

@@ -17,8 +17,8 @@ CONSOLE_LOG_PATH = DATA_DIR / "jenkins_console.log"
 AUDIT_LOG_PATH = DATA_DIR / "jenkins_audit.log"
 
 CONSOLE_PATTERN = re.compile(
-    r"^(?P<timestamp>\d{4}-\d{2}-\d{2} "
-    r"\d{2}:\d{2}:\d{2},\d{3})\s+"
+    r"^(?P<timestamp>\d{4}-\d{2}-\d{2}T"
+    r"\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?Z)\s+"
     r"(?P<level>[A-Z]+)\s+"
     r"\[(?P<executor>[^\]]+)\]\s+"
     r"(?P<logger>\S+)\s+-\s+"

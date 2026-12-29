@@ -1,9 +1,8 @@
 # pydantic model to define the application health response contract
 
-from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import AwareDatetime, BaseModel
 
 from .common import HealthCheckResult, HealthStatus
 
@@ -19,4 +18,4 @@ class ApplicationHealthResponse(BaseModel):
     environment: str
     status: HealthStatus
     checks: dict[str, HealthCheckResult]
-    observed_at: datetime
+    observed_at: AwareDatetime

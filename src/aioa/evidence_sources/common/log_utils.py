@@ -1,10 +1,7 @@
 import shlex
 from collections.abc import Iterator, Mapping
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
-from zoneinfo import ZoneInfo
-
-DEFAULT_LOG_TIMEZONE = ZoneInfo("Asia/Kolkata")
 
 
 def iter_log_lines(file_path: Path) -> Iterator[str]:
@@ -75,54 +72,41 @@ def matches_filters(
 
 
 def parse_log_timestamp(value: str) -> datetime:
-    """Parse a log timestamp and return a timezone-aware datetime.
+    """Parse a log timestamp and return a timezone-aware UTC datetime.
 
-    Timestamps containing an explicit timezone retain that timezone.
-
-    Timestamps without timezone information are interpreted using
-    DEFAULT_LOG_TIMEZONE (Asia/Kolkata).
+    Timestamps must contain explicit timezone information.
 
     Supported formats include:
-        2026-12-14T10:30:01.115+05:30
-        2026-12-14 10:30:01,115
+        2026-12-14T05:00:01.115Z
+        2026-12-14T05:00:01.115+00:00
     """
     try:
-        timestamp = datetime.fromisoformat(value)
-    except ValueError:
-        try:
-            timestamp = datetime.strptime(
-                value,
-                "%Y-%m-%d %H:%M:%S,%f",
-            )
-        except ValueError as exc:
-            raise ValueError(f"Unsupported log timestamp format: {value}") from exc
+        timestamp = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise ValueError(f"Unsupported log timestamp format: {value}") from exc
 
-    if timestamp.tzinfo is None:
-        timestamp = timestamp.replace(tzinfo=DEFAULT_LOG_TIMEZONE)
+    if timestamp.tzinfo is None or timestamp.utcoffset() is None:
+        raise ValueError("Log timestamp must contain timezone information.")
 
-    return timestamp
+    return timestamp.astimezone(UTC)
 
 
 def validate_time_range(
     start_time: datetime | None,
     end_time: datetime | None,
 ) -> None:
-    """Validate a time range.
+    """Validate a time range using timezone-aware UTC boundaries."""
 
-    Both boundaries must have compatible timezone awareness.
-    The start time must not be later than the end time.
-    """
-    if start_time is None or end_time is None:
-        return
+    for boundary in (start_time, end_time):
+        if boundary is None:
+            continue
 
-    start_is_aware = start_time.tzinfo is not None
-    end_is_aware = end_time.tzinfo is not None
+        if boundary.tzinfo is None or boundary.utcoffset() is None:
+            raise ValueError("Time range boundaries must be timezone-aware.")
 
-    if start_is_aware != end_is_aware:
-        raise ValueError("Start and end timestamps must have compatible timezone awareness.")
-
-    if start_time > end_time:
-        raise ValueError("Start time cannot be later than end time.")
+    if start_time is not None and end_time is not None:
+        if start_time.astimezone(UTC) > end_time.astimezone(UTC):
+            raise ValueError("Start time cannot be later than end time.")
 
 
 def is_within_time_range(
@@ -130,25 +114,25 @@ def is_within_time_range(
     start_time: datetime | None = None,
     end_time: datetime | None = None,
 ) -> bool:
-    """Check whether a timestamp falls within the supplied time range.
+    """Check whether a timestamp falls within a UTC time range."""
 
-    Timezone awareness must be compatible between the log timestamp
-    and each supplied boundary.
-    """
+    if timestamp.tzinfo is None or timestamp.utcoffset() is None:
+        raise ValueError("Log timestamp must be timezone-aware.")
+
+    timestamp_utc = timestamp.astimezone(UTC)
+
     if start_time is not None:
-        if (timestamp.tzinfo is None) != (start_time.tzinfo is None):
-            raise ValueError(
-                "Log timestamp and start time must have compatible timezone awareness."
-            )
+        if start_time.tzinfo is None or start_time.utcoffset() is None:
+            raise ValueError("Start time must be timezone-aware.")
 
-        if timestamp < start_time:
+        if timestamp_utc < start_time.astimezone(UTC):
             return False
 
     if end_time is not None:
-        if (timestamp.tzinfo is None) != (end_time.tzinfo is None):
-            raise ValueError("Log timestamp and end time must have compatible timezone awareness.")
+        if end_time.tzinfo is None or end_time.utcoffset() is None:
+            raise ValueError("End time must be timezone-aware.")
 
-        if timestamp > end_time:
+        if timestamp_utc > end_time.astimezone(UTC):
             return False
 
     return True

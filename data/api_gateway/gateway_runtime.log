@@ -1,100 +1,100 @@
-2026-12-14 10:30:18,272  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 38ms)
-2026-12-14 10:30:25,467 ERROR [CertMonitor] c.a.m.s.KeystoreWatcher - Verified truststore 'retail-backend-truststore'; 11/12 certs valid, 1 cert EXPIRED (CN=is-int-01.internal, notAfter=2026-12-14T04:30:00Z)
-2026-12-14 10:30:34,889 ERROR [CertMonitor] c.a.m.s.KeystoreWatcher - Verified truststore 'retail-backend-truststore'; 11/12 certs valid, 1 cert EXPIRED (CN=is-int-01.internal, notAfter=2026-12-14T04:30:00Z)
-2026-12-14 10:30:35,157 ERROR [CertMonitor] c.a.m.s.KeystoreWatcher - Verified truststore 'retail-backend-truststore'; 11/12 certs valid, 1 cert EXPIRED (CN=is-int-01.internal, notAfter=2026-12-14T04:30:00Z)
-2026-12-14 10:30:48,539  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-02a heap utilization at 84%; young-gen GC pause 279ms
-2026-12-14 10:30:48,783  INFO [ZooKeeper-Ping] c.a.k.c.CoordinationClient - Control-plane heartbeat latency normal: 89ms (threshold=200ms)
-2026-12-14 10:30:52,244  INFO [SyncWorker-1] c.a.k.d.BundleSyncTask - Polled control plane; environment 'prod' retail bundle revision=1504 is up-to-date (94ms)
-2026-12-14 10:31:23,184  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-02a heap utilization at 88%; young-gen GC pause 306ms
-2026-12-14 10:31:30,393  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 66ms)
-2026-12-14 10:31:48,414  INFO [ZooKeeper-Ping] c.a.k.c.CoordinationClient - Control-plane heartbeat latency normal: 126ms (threshold=200ms)
-2026-12-14 10:32:03,513  INFO [ZooKeeper-Ping] c.a.k.c.CoordinationClient - Control-plane heartbeat latency normal: 35ms (threshold=200ms)
-2026-12-14 10:32:11,090  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-02a heap utilization at 84%; young-gen GC pause 159ms
-2026-12-14 10:32:16,793  INFO [ZooKeeper-Ping] c.a.k.c.CoordinationClient - Control-plane heartbeat latency normal: 144ms (threshold=200ms)
-2026-12-14 10:32:19,470  INFO [SyncWorker-1] c.a.k.d.BundleSyncTask - Polled control plane; environment 'prod' retail bundle revision=1504 is up-to-date (42ms)
-2026-12-14 10:32:33,325  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 79ms)
-2026-12-14 10:33:03,422  INFO [SyncWorker-1] c.a.k.d.BundleSyncTask - Polled control plane; environment 'prod' retail bundle revision=1504 is up-to-date (84ms)
-2026-12-14 10:33:25,901  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 97ms)
-2026-12-14 10:33:35,198 ERROR [CertMonitor] c.a.m.s.KeystoreWatcher - Verified truststore 'retail-backend-truststore'; 11/12 certs valid, 1 cert EXPIRED (CN=is-int-01.internal, notAfter=2026-12-14T04:30:00Z)
-2026-12-14 10:34:00,010  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-02a heap utilization at 83%; young-gen GC pause 253ms
-2026-12-14 10:34:09,073  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 96ms)
-2026-12-14 10:34:25,628  INFO [ZooKeeper-Ping] c.a.k.c.CoordinationClient - Control-plane heartbeat latency normal: 74ms (threshold=200ms)
-2026-12-14 10:34:28,555 ERROR [CertMonitor] c.a.m.s.KeystoreWatcher - Verified truststore 'retail-backend-truststore'; 11/12 certs valid, 1 cert EXPIRED (CN=is-int-01.internal, notAfter=2026-12-14T04:30:00Z)
-2026-12-14 10:34:34,288  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 93ms)
-2026-12-14 10:34:35,049  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 61ms)
-2026-12-14 10:34:42,702  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 17ms)
-2026-12-14 10:34:46,484  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-01b heap utilization at 79%; young-gen GC pause 302ms
-2026-12-14 10:35:17,046 ERROR [CertMonitor] c.a.m.s.KeystoreWatcher - Verified truststore 'retail-backend-truststore'; 11/12 certs valid, 1 cert EXPIRED (CN=is-int-01.internal, notAfter=2026-12-14T04:30:00Z)
-2026-12-14 10:35:31,854  INFO [HealthCheck-Thread-1] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-01-ts' (is-int-01.internal:8443) TLS handshake check FAILED (certificate expired at 2026-12-14T04:30:00Z)
-2026-12-14 10:35:33,269  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 69ms)
-2026-12-14 10:36:44,353  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 11ms)
-2026-12-14 10:36:54,968  INFO [ZooKeeper-Ping] c.a.k.c.CoordinationClient - Control-plane heartbeat latency normal: 181ms (threshold=200ms)
-2026-12-14 10:37:25,031  WARN [ZooKeeper-Ping] c.a.k.c.CoordinationClient - Control-plane heartbeat latency spike: 286ms (threshold=200ms)
-2026-12-14 10:37:41,238  INFO [SyncWorker-1] c.a.k.d.BundleSyncTask - Polled control plane; environment 'prod' retail bundle revision=1504 is up-to-date (85ms)
-2026-12-14 10:38:06,148 ERROR [CertMonitor] c.a.m.s.KeystoreWatcher - Verified truststore 'retail-backend-truststore'; 11/12 certs valid, 1 cert EXPIRED (CN=is-int-01.internal, notAfter=2026-12-14T04:30:00Z)
-2026-12-14 10:38:13,760  INFO [HealthCheck-Thread-1] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-01-ts' (is-int-01.internal:8443) TLS handshake check FAILED (certificate expired at 2026-12-14T04:30:00Z)
-2026-12-14 10:38:17,699 ERROR [CertMonitor] c.a.m.s.KeystoreWatcher - Verified truststore 'retail-backend-truststore'; 11/12 certs valid, 1 cert EXPIRED (CN=is-int-01.internal, notAfter=2026-12-14T04:30:00Z)
-2026-12-14 10:38:26,005 ERROR [NIOThread@5] c.a.m.h.s.ClientSSLContext - SSL handshake failed connecting to TargetServer 'is-int-01-ts' (is-int-01.internal:8443) on mp-ap-south-01a [msg_id=rrt-091a8f2c-1029, business_ref=PAY-701]: javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (notAfter: 2026-12-14T04:30:00Z)
-2026-12-14 10:38:41,476 ERROR [NIOThread@3] c.a.m.h.s.ClientSSLContext - SSL handshake failed connecting to TargetServer 'is-int-01-ts' (is-int-01.internal:8443) on mp-ap-south-01a [msg_id=rrt-091a8f2c-1030, business_ref=PAY-702]: javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (notAfter: 2026-12-14T04:30:00Z)
-2026-12-14 10:38:45,845  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 119ms)
-2026-12-14 10:38:49,624  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-02a heap utilization at 78%; young-gen GC pause 188ms
-2026-12-14 10:38:53,243  INFO [SyncWorker-1] c.a.k.d.BundleSyncTask - Polled control plane; environment 'prod' retail bundle revision=1504 is up-to-date (46ms)
-2026-12-14 10:39:00,059 ERROR [NIOThread@4] c.a.m.h.s.ClientSSLContext - SSL handshake failed connecting to TargetServer 'is-int-01-ts' (is-int-01.internal:8443) on mp-ap-south-01a [msg_id=rrt-091a8f2c-1031, business_ref=PAY-703]: javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (notAfter: 2026-12-14T04:30:00Z)
-2026-12-14 10:39:15,220 ERROR [NIOThread@1] c.a.m.h.s.ClientSSLContext - SSL handshake failed connecting to TargetServer 'is-int-01-ts' (is-int-01.internal:8443) on mp-ap-south-01a [msg_id=rrt-091a8f2c-1032, business_ref=PAY-704]: javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (notAfter: 2026-12-14T04:30:00Z)
-2026-12-14 10:39:40,148  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 43ms)
-2026-12-14 10:40:04,525 ERROR [CertMonitor] c.a.m.s.KeystoreWatcher - Verified truststore 'retail-backend-truststore'; 11/12 certs valid, 1 cert EXPIRED (CN=is-int-01.internal, notAfter=2026-12-14T04:30:00Z)
-2026-12-14 10:40:07,500  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-01b heap utilization at 87%; young-gen GC pause 322ms
-2026-12-14 10:40:24,966  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-02a heap utilization at 80%; young-gen GC pause 127ms
-2026-12-14 10:40:33,258  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-01b heap utilization at 79%; young-gen GC pause 174ms
-2026-12-14 10:40:38,684  INFO [SyncWorker-1] c.a.k.d.BundleSyncTask - Polled control plane; environment 'prod' retail bundle revision=1504 is up-to-date (43ms)
-2026-12-14 10:41:22,386  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 49ms)
-2026-12-14 10:41:41,975  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-02a heap utilization at 86%; young-gen GC pause 298ms
-2026-12-14 10:42:01,273  INFO [HealthCheck-Thread-1] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-01-ts' (is-int-01.internal:8443) TLS handshake check FAILED (certificate expired at 2026-12-14T04:30:00Z)
-2026-12-14 10:42:13,678 ERROR [CertMonitor] c.a.m.s.KeystoreWatcher - Verified truststore 'retail-backend-truststore'; 11/12 certs valid, 1 cert EXPIRED (CN=is-int-01.internal, notAfter=2026-12-14T04:30:00Z)
-2026-12-14 10:42:28,393  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 57ms)
-2026-12-14 10:42:36,105  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-01a heap utilization at 81%; young-gen GC pause 202ms
-2026-12-14 10:42:38,816  INFO [HealthCheck-Thread-1] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-01-ts' (is-int-01.internal:8443) TLS handshake check FAILED (certificate expired at 2026-12-14T04:30:00Z)
-2026-12-14 10:43:26,714  INFO [HealthCheck-Thread-1] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-01-ts' (is-int-01.internal:8443) TLS handshake check FAILED (certificate expired at 2026-12-14T04:30:00Z)
-2026-12-14 10:43:30,926  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-01b heap utilization at 88%; young-gen GC pause 260ms
-2026-12-14 10:43:56,772  INFO [ZooKeeper-Ping] c.a.k.c.CoordinationClient - Control-plane heartbeat latency normal: 157ms (threshold=200ms)
-2026-12-14 10:44:18,563  INFO [SyncWorker-1] c.a.k.d.BundleSyncTask - Polled control plane; environment 'prod' retail bundle revision=1504 is up-to-date (104ms)
-2026-12-14 10:44:32,274  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 64ms)
-2026-12-14 10:44:38,813  INFO [SyncWorker-1] c.a.k.d.BundleSyncTask - Polled control plane; environment 'prod' retail bundle revision=1504 is up-to-date (70ms)
-2026-12-14 10:45:10,729  INFO [SyncWorker-1] c.a.k.d.BundleSyncTask - Polled control plane; environment 'prod' retail bundle revision=1504 is up-to-date (116ms)
-2026-12-14 10:45:55,659  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-02a heap utilization at 83%; young-gen GC pause 194ms
-2026-12-14 10:46:10,292 ERROR [NIOThread@3] c.a.m.h.HTTPClient - Connection refused connecting to TargetServer 'is-int-02-ts' (is-int-02.internal:8443) [msg_id=rrt-091a8f2c-1055, business_ref=WMS-407]
-2026-12-14 10:46:23,038 ERROR [CertMonitor] c.a.m.s.KeystoreWatcher - Verified truststore 'retail-backend-truststore'; 11/12 certs valid, 1 cert EXPIRED (CN=is-int-01.internal, notAfter=2026-12-14T04:30:00Z)
-2026-12-14 10:47:13,315  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-01b heap utilization at 82%; young-gen GC pause 197ms
-2026-12-14 10:47:21,632  INFO [SyncWorker-1] c.a.k.d.BundleSyncTask - Polled control plane; environment 'prod' retail bundle revision=1504 is up-to-date (94ms)
-2026-12-14 10:47:51,814  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-02a heap utilization at 88%; young-gen GC pause 294ms
-2026-12-14 10:47:54,223  INFO [HealthCheck-Thread-1] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-01-ts' (is-int-01.internal:8443) TLS handshake check FAILED (certificate expired at 2026-12-14T04:30:00Z)
-2026-12-14 10:48:13,045  INFO [ZooKeeper-Ping] c.a.k.c.CoordinationClient - Control-plane heartbeat latency normal: 78ms (threshold=200ms)
-2026-12-14 10:48:18,597  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-01b heap utilization at 75%; young-gen GC pause 236ms
-2026-12-14 10:48:45,927  INFO [SyncWorker-1] c.a.k.d.BundleSyncTask - Polled control plane; environment 'prod' retail bundle revision=1504 is up-to-date (18ms)
-2026-12-14 10:48:53,002  INFO [HealthCheck-Thread-1] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-01-ts' (is-int-01.internal:8443) TLS handshake check FAILED (certificate expired at 2026-12-14T04:30:00Z)
-2026-12-14 10:49:04,053  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-02a heap utilization at 77%; young-gen GC pause 221ms
-2026-12-14 10:49:55,128  INFO [SyncWorker-1] c.a.k.d.BundleSyncTask - Polled control plane; environment 'prod' retail bundle revision=1504 is up-to-date (78ms)
-2026-12-14 10:50:43,096  WARN [ZooKeeper-Ping] c.a.k.c.CoordinationClient - Control-plane heartbeat latency spike: 271ms (threshold=200ms)
-2026-12-14 10:51:33,022  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-01b heap utilization at 81%; young-gen GC pause 172ms
-2026-12-14 10:51:36,134  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-02a heap utilization at 87%; young-gen GC pause 171ms
-2026-12-14 10:52:35,025  INFO [HealthCheck-Thread-1] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-01-ts' (is-int-01.internal:8443) TLS handshake check FAILED (certificate expired at 2026-12-14T04:30:00Z)
-2026-12-14 10:52:55,998 ERROR [CertMonitor] c.a.m.s.KeystoreWatcher - Verified truststore 'retail-backend-truststore'; 11/12 certs valid, 1 cert EXPIRED (CN=is-int-01.internal, notAfter=2026-12-14T04:30:00Z)
-2026-12-14 10:53:20,025  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 21ms)
-2026-12-14 10:53:21,156  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 110ms)
-2026-12-14 10:53:43,333  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 56ms)
-2026-12-14 10:53:56,656  WARN [ZooKeeper-Ping] c.a.k.c.CoordinationClient - Control-plane heartbeat latency spike: 259ms (threshold=200ms)
-2026-12-14 10:54:09,950 ERROR [CertMonitor] c.a.m.s.KeystoreWatcher - Verified truststore 'retail-backend-truststore'; 11/12 certs valid, 1 cert EXPIRED (CN=is-int-01.internal, notAfter=2026-12-14T04:30:00Z)
-2026-12-14 10:55:31,715  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 35ms)
-2026-12-14 10:56:00,332  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 41ms)
-2026-12-14 10:56:24,575  WARN [ZooKeeper-Ping] c.a.k.c.CoordinationClient - Control-plane heartbeat latency spike: 304ms (threshold=200ms)
-2026-12-14 10:56:26,936  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 80ms)
-2026-12-14 10:56:45,636  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-02a heap utilization at 82%; young-gen GC pause 339ms
-2026-12-14 10:57:08,709 ERROR [CertMonitor] c.a.m.s.KeystoreWatcher - Verified truststore 'retail-backend-truststore'; 11/12 certs valid, 1 cert EXPIRED (CN=is-int-01.internal, notAfter=2026-12-14T04:30:00Z)
-2026-12-14 10:57:14,447  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-01b heap utilization at 86%; young-gen GC pause 160ms
-2026-12-14 10:57:35,174 ERROR [CertMonitor] c.a.m.s.KeystoreWatcher - Verified truststore 'retail-backend-truststore'; 11/12 certs valid, 1 cert EXPIRED (CN=is-int-01.internal, notAfter=2026-12-14T04:30:00Z)
-2026-12-14 10:58:13,914  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-01a heap utilization at 88%; young-gen GC pause 126ms
-2026-12-14 10:58:29,301  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 87ms)
-2026-12-14 10:58:33,599  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 47ms)
-2026-12-14 10:58:44,338 ERROR [CertMonitor] c.a.m.s.KeystoreWatcher - Verified truststore 'retail-backend-truststore'; 11/12 certs valid, 1 cert EXPIRED (CN=is-int-01.internal, notAfter=2026-12-14T04:30:00Z)
-2026-12-14 10:59:42,056  INFO [SyncWorker-1] c.a.k.d.BundleSyncTask - Polled control plane; environment 'prod' retail bundle revision=1504 is up-to-date (87ms)
-2026-12-14 10:59:59,834  INFO [SyncWorker-1] c.a.k.d.BundleSyncTask - Polled control plane; environment 'prod' retail bundle revision=1504 is up-to-date (91ms)
+2026-12-14T05:00:18.272Z  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 38ms)
+2026-12-14T05:00:25.467Z ERROR [CertMonitor] c.a.m.s.KeystoreWatcher - Verified truststore 'retail-backend-truststore'; 11/12 certs valid, 1 cert EXPIRED (CN=is-int-01.internal, notAfter=2026-12-14T04:30:00Z)
+2026-12-14T05:00:34.889Z ERROR [CertMonitor] c.a.m.s.KeystoreWatcher - Verified truststore 'retail-backend-truststore'; 11/12 certs valid, 1 cert EXPIRED (CN=is-int-01.internal, notAfter=2026-12-14T04:30:00Z)
+2026-12-14T05:00:35.157Z ERROR [CertMonitor] c.a.m.s.KeystoreWatcher - Verified truststore 'retail-backend-truststore'; 11/12 certs valid, 1 cert EXPIRED (CN=is-int-01.internal, notAfter=2026-12-14T04:30:00Z)
+2026-12-14T05:00:48.539Z  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-02a heap utilization at 84%; young-gen GC pause 279ms
+2026-12-14T05:00:48.783Z  INFO [ZooKeeper-Ping] c.a.k.c.CoordinationClient - Control-plane heartbeat latency normal: 89ms (threshold=200ms)
+2026-12-14T05:00:52.244Z  INFO [SyncWorker-1] c.a.k.d.BundleSyncTask - Polled control plane; environment 'prod' retail bundle revision=1504 is up-to-date (94ms)
+2026-12-14T05:01:23.184Z  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-02a heap utilization at 88%; young-gen GC pause 306ms
+2026-12-14T05:01:30.393Z  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 66ms)
+2026-12-14T05:01:48.414Z  INFO [ZooKeeper-Ping] c.a.k.c.CoordinationClient - Control-plane heartbeat latency normal: 126ms (threshold=200ms)
+2026-12-14T05:02:03.513Z  INFO [ZooKeeper-Ping] c.a.k.c.CoordinationClient - Control-plane heartbeat latency normal: 35ms (threshold=200ms)
+2026-12-14T05:02:11.090Z  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-02a heap utilization at 84%; young-gen GC pause 159ms
+2026-12-14T05:02:16.793Z  INFO [ZooKeeper-Ping] c.a.k.c.CoordinationClient - Control-plane heartbeat latency normal: 144ms (threshold=200ms)
+2026-12-14T05:02:19.470Z  INFO [SyncWorker-1] c.a.k.d.BundleSyncTask - Polled control plane; environment 'prod' retail bundle revision=1504 is up-to-date (42ms)
+2026-12-14T05:02:33.325Z  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 79ms)
+2026-12-14T05:03:03.422Z  INFO [SyncWorker-1] c.a.k.d.BundleSyncTask - Polled control plane; environment 'prod' retail bundle revision=1504 is up-to-date (84ms)
+2026-12-14T05:03:25.901Z  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 97ms)
+2026-12-14T05:03:35.198Z ERROR [CertMonitor] c.a.m.s.KeystoreWatcher - Verified truststore 'retail-backend-truststore'; 11/12 certs valid, 1 cert EXPIRED (CN=is-int-01.internal, notAfter=2026-12-14T04:30:00Z)
+2026-12-14T05:04:00.010Z  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-02a heap utilization at 83%; young-gen GC pause 253ms
+2026-12-14T05:04:09.073Z  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 96ms)
+2026-12-14T05:04:25.628Z  INFO [ZooKeeper-Ping] c.a.k.c.CoordinationClient - Control-plane heartbeat latency normal: 74ms (threshold=200ms)
+2026-12-14T05:04:28.555Z ERROR [CertMonitor] c.a.m.s.KeystoreWatcher - Verified truststore 'retail-backend-truststore'; 11/12 certs valid, 1 cert EXPIRED (CN=is-int-01.internal, notAfter=2026-12-14T04:30:00Z)
+2026-12-14T05:04:34.288Z  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 93ms)
+2026-12-14T05:04:35.049Z  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 61ms)
+2026-12-14T05:04:42.702Z  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 17ms)
+2026-12-14T05:04:46.484Z  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-01b heap utilization at 79%; young-gen GC pause 302ms
+2026-12-14T05:05:17.046Z ERROR [CertMonitor] c.a.m.s.KeystoreWatcher - Verified truststore 'retail-backend-truststore'; 11/12 certs valid, 1 cert EXPIRED (CN=is-int-01.internal, notAfter=2026-12-14T04:30:00Z)
+2026-12-14T05:05:31.854Z  INFO [HealthCheck-Thread-1] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-01-ts' (is-int-01.internal:8443) TLS handshake check FAILED (certificate expired at 2026-12-14T04:30:00Z)
+2026-12-14T05:05:33.269Z  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 69ms)
+2026-12-14T05:06:44.353Z  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 11ms)
+2026-12-14T05:06:54.968Z  INFO [ZooKeeper-Ping] c.a.k.c.CoordinationClient - Control-plane heartbeat latency normal: 181ms (threshold=200ms)
+2026-12-14T05:07:25.031Z  WARN [ZooKeeper-Ping] c.a.k.c.CoordinationClient - Control-plane heartbeat latency spike: 286ms (threshold=200ms)
+2026-12-14T05:07:41.238Z  INFO [SyncWorker-1] c.a.k.d.BundleSyncTask - Polled control plane; environment 'prod' retail bundle revision=1504 is up-to-date (85ms)
+2026-12-14T05:08:06.148Z ERROR [CertMonitor] c.a.m.s.KeystoreWatcher - Verified truststore 'retail-backend-truststore'; 11/12 certs valid, 1 cert EXPIRED (CN=is-int-01.internal, notAfter=2026-12-14T04:30:00Z)
+2026-12-14T05:08:13.760Z  INFO [HealthCheck-Thread-1] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-01-ts' (is-int-01.internal:8443) TLS handshake check FAILED (certificate expired at 2026-12-14T04:30:00Z)
+2026-12-14T05:08:17.699Z ERROR [CertMonitor] c.a.m.s.KeystoreWatcher - Verified truststore 'retail-backend-truststore'; 11/12 certs valid, 1 cert EXPIRED (CN=is-int-01.internal, notAfter=2026-12-14T04:30:00Z)
+2026-12-14T05:08:26.005Z ERROR [NIOThread@5] c.a.m.h.s.ClientSSLContext - SSL handshake failed connecting to TargetServer 'is-int-01-ts' (is-int-01.internal:8443) on mp-ap-south-01a [msg_id=rrt-091a8f2c-1029, business_ref=PAY-701]: javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (notAfter: 2026-12-14T04:30:00Z)
+2026-12-14T05:08:41.476Z ERROR [NIOThread@3] c.a.m.h.s.ClientSSLContext - SSL handshake failed connecting to TargetServer 'is-int-01-ts' (is-int-01.internal:8443) on mp-ap-south-01a [msg_id=rrt-091a8f2c-1030, business_ref=PAY-702]: javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (notAfter: 2026-12-14T04:30:00Z)
+2026-12-14T05:08:45.845Z  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 119ms)
+2026-12-14T05:08:49.624Z  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-02a heap utilization at 78%; young-gen GC pause 188ms
+2026-12-14T05:08:53.243Z  INFO [SyncWorker-1] c.a.k.d.BundleSyncTask - Polled control plane; environment 'prod' retail bundle revision=1504 is up-to-date (46ms)
+2026-12-14T05:09:00.059Z ERROR [NIOThread@4] c.a.m.h.s.ClientSSLContext - SSL handshake failed connecting to TargetServer 'is-int-01-ts' (is-int-01.internal:8443) on mp-ap-south-01a [msg_id=rrt-091a8f2c-1031, business_ref=PAY-703]: javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (notAfter: 2026-12-14T04:30:00Z)
+2026-12-14T05:09:15.220Z ERROR [NIOThread@1] c.a.m.h.s.ClientSSLContext - SSL handshake failed connecting to TargetServer 'is-int-01-ts' (is-int-01.internal:8443) on mp-ap-south-01a [msg_id=rrt-091a8f2c-1032, business_ref=PAY-704]: javax.net.ssl.SSLHandshakeException: PKIX path validation failed: validity check failed (notAfter: 2026-12-14T04:30:00Z)
+2026-12-14T05:09:40.148Z  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 43ms)
+2026-12-14T05:10:04.525Z ERROR [CertMonitor] c.a.m.s.KeystoreWatcher - Verified truststore 'retail-backend-truststore'; 11/12 certs valid, 1 cert EXPIRED (CN=is-int-01.internal, notAfter=2026-12-14T04:30:00Z)
+2026-12-14T05:10:07.500Z  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-01b heap utilization at 87%; young-gen GC pause 322ms
+2026-12-14T05:10:24.966Z  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-02a heap utilization at 80%; young-gen GC pause 127ms
+2026-12-14T05:10:33.258Z  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-01b heap utilization at 79%; young-gen GC pause 174ms
+2026-12-14T05:10:38.684Z  INFO [SyncWorker-1] c.a.k.d.BundleSyncTask - Polled control plane; environment 'prod' retail bundle revision=1504 is up-to-date (43ms)
+2026-12-14T05:11:22.386Z  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 49ms)
+2026-12-14T05:11:41.975Z  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-02a heap utilization at 86%; young-gen GC pause 298ms
+2026-12-14T05:12:01.273Z  INFO [HealthCheck-Thread-1] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-01-ts' (is-int-01.internal:8443) TLS handshake check FAILED (certificate expired at 2026-12-14T04:30:00Z)
+2026-12-14T05:12:13.678Z ERROR [CertMonitor] c.a.m.s.KeystoreWatcher - Verified truststore 'retail-backend-truststore'; 11/12 certs valid, 1 cert EXPIRED (CN=is-int-01.internal, notAfter=2026-12-14T04:30:00Z)
+2026-12-14T05:12:28.393Z  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 57ms)
+2026-12-14T05:12:36.105Z  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-01a heap utilization at 81%; young-gen GC pause 202ms
+2026-12-14T05:12:38.816Z  INFO [HealthCheck-Thread-1] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-01-ts' (is-int-01.internal:8443) TLS handshake check FAILED (certificate expired at 2026-12-14T04:30:00Z)
+2026-12-14T05:13:26.714Z  INFO [HealthCheck-Thread-1] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-01-ts' (is-int-01.internal:8443) TLS handshake check FAILED (certificate expired at 2026-12-14T04:30:00Z)
+2026-12-14T05:13:30.926Z  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-01b heap utilization at 88%; young-gen GC pause 260ms
+2026-12-14T05:13:56.772Z  INFO [ZooKeeper-Ping] c.a.k.c.CoordinationClient - Control-plane heartbeat latency normal: 157ms (threshold=200ms)
+2026-12-14T05:14:18.563Z  INFO [SyncWorker-1] c.a.k.d.BundleSyncTask - Polled control plane; environment 'prod' retail bundle revision=1504 is up-to-date (104ms)
+2026-12-14T05:14:32.274Z  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 64ms)
+2026-12-14T05:14:38.813Z  INFO [SyncWorker-1] c.a.k.d.BundleSyncTask - Polled control plane; environment 'prod' retail bundle revision=1504 is up-to-date (70ms)
+2026-12-14T05:15:10.729Z  INFO [SyncWorker-1] c.a.k.d.BundleSyncTask - Polled control plane; environment 'prod' retail bundle revision=1504 is up-to-date (116ms)
+2026-12-14T05:15:55.659Z  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-02a heap utilization at 83%; young-gen GC pause 194ms
+2026-12-14T05:16:10.292Z ERROR [NIOThread@3] c.a.m.h.HTTPClient - Connection refused connecting to TargetServer 'is-int-02-ts' (is-int-02.internal:8443) [msg_id=rrt-091a8f2c-1055, business_ref=WMS-407]
+2026-12-14T05:16:23.038Z ERROR [CertMonitor] c.a.m.s.KeystoreWatcher - Verified truststore 'retail-backend-truststore'; 11/12 certs valid, 1 cert EXPIRED (CN=is-int-01.internal, notAfter=2026-12-14T04:30:00Z)
+2026-12-14T05:17:13.315Z  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-01b heap utilization at 82%; young-gen GC pause 197ms
+2026-12-14T05:17:21.632Z  INFO [SyncWorker-1] c.a.k.d.BundleSyncTask - Polled control plane; environment 'prod' retail bundle revision=1504 is up-to-date (94ms)
+2026-12-14T05:17:51.814Z  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-02a heap utilization at 88%; young-gen GC pause 294ms
+2026-12-14T05:17:54.223Z  INFO [HealthCheck-Thread-1] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-01-ts' (is-int-01.internal:8443) TLS handshake check FAILED (certificate expired at 2026-12-14T04:30:00Z)
+2026-12-14T05:18:13.045Z  INFO [ZooKeeper-Ping] c.a.k.c.CoordinationClient - Control-plane heartbeat latency normal: 78ms (threshold=200ms)
+2026-12-14T05:18:18.597Z  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-01b heap utilization at 75%; young-gen GC pause 236ms
+2026-12-14T05:18:45.927Z  INFO [SyncWorker-1] c.a.k.d.BundleSyncTask - Polled control plane; environment 'prod' retail bundle revision=1504 is up-to-date (18ms)
+2026-12-14T05:18:53.002Z  INFO [HealthCheck-Thread-1] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-01-ts' (is-int-01.internal:8443) TLS handshake check FAILED (certificate expired at 2026-12-14T04:30:00Z)
+2026-12-14T05:19:04.053Z  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-02a heap utilization at 77%; young-gen GC pause 221ms
+2026-12-14T05:19:55.128Z  INFO [SyncWorker-1] c.a.k.d.BundleSyncTask - Polled control plane; environment 'prod' retail bundle revision=1504 is up-to-date (78ms)
+2026-12-14T05:20:43.096Z  WARN [ZooKeeper-Ping] c.a.k.c.CoordinationClient - Control-plane heartbeat latency spike: 271ms (threshold=200ms)
+2026-12-14T05:21:33.022Z  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-01b heap utilization at 81%; young-gen GC pause 172ms
+2026-12-14T05:21:36.134Z  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-02a heap utilization at 87%; young-gen GC pause 171ms
+2026-12-14T05:22:35.025Z  INFO [HealthCheck-Thread-1] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-01-ts' (is-int-01.internal:8443) TLS handshake check FAILED (certificate expired at 2026-12-14T04:30:00Z)
+2026-12-14T05:22:55.998Z ERROR [CertMonitor] c.a.m.s.KeystoreWatcher - Verified truststore 'retail-backend-truststore'; 11/12 certs valid, 1 cert EXPIRED (CN=is-int-01.internal, notAfter=2026-12-14T04:30:00Z)
+2026-12-14T05:23:20.025Z  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 21ms)
+2026-12-14T05:23:21.156Z  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 110ms)
+2026-12-14T05:23:43.333Z  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 56ms)
+2026-12-14T05:23:56.656Z  WARN [ZooKeeper-Ping] c.a.k.c.CoordinationClient - Control-plane heartbeat latency spike: 259ms (threshold=200ms)
+2026-12-14T05:24:09.950Z ERROR [CertMonitor] c.a.m.s.KeystoreWatcher - Verified truststore 'retail-backend-truststore'; 11/12 certs valid, 1 cert EXPIRED (CN=is-int-01.internal, notAfter=2026-12-14T04:30:00Z)
+2026-12-14T05:25:31.715Z  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 35ms)
+2026-12-14T05:26:00.332Z  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 41ms)
+2026-12-14T05:26:24.575Z  WARN [ZooKeeper-Ping] c.a.k.c.CoordinationClient - Control-plane heartbeat latency spike: 304ms (threshold=200ms)
+2026-12-14T05:26:26.936Z  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 80ms)
+2026-12-14T05:26:45.636Z  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-02a heap utilization at 82%; young-gen GC pause 339ms
+2026-12-14T05:27:08.709Z ERROR [CertMonitor] c.a.m.s.KeystoreWatcher - Verified truststore 'retail-backend-truststore'; 11/12 certs valid, 1 cert EXPIRED (CN=is-int-01.internal, notAfter=2026-12-14T04:30:00Z)
+2026-12-14T05:27:14.447Z  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-01b heap utilization at 86%; young-gen GC pause 160ms
+2026-12-14T05:27:35.174Z ERROR [CertMonitor] c.a.m.s.KeystoreWatcher - Verified truststore 'retail-backend-truststore'; 11/12 certs valid, 1 cert EXPIRED (CN=is-int-01.internal, notAfter=2026-12-14T04:30:00Z)
+2026-12-14T05:28:13.914Z  WARN [GC-Monitor] c.a.k.m.JvmHealthWatcher - MessageProcessor mp-ap-south-01a heap utilization at 88%; young-gen GC pause 126ms
+2026-12-14T05:28:29.301Z  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 87ms)
+2026-12-14T05:28:33.599Z  INFO [HealthCheck-Thread-2] c.a.m.h.TargetServerMonitor - TargetServer 'is-int-02-ts' (is-int-02.internal:8443) health check PASSED (200 OK in 47ms)
+2026-12-14T05:28:44.338Z ERROR [CertMonitor] c.a.m.s.KeystoreWatcher - Verified truststore 'retail-backend-truststore'; 11/12 certs valid, 1 cert EXPIRED (CN=is-int-01.internal, notAfter=2026-12-14T04:30:00Z)
+2026-12-14T05:29:42.056Z  INFO [SyncWorker-1] c.a.k.d.BundleSyncTask - Polled control plane; environment 'prod' retail bundle revision=1504 is up-to-date (87ms)
+2026-12-14T05:29:59.834Z  INFO [SyncWorker-1] c.a.k.d.BundleSyncTask - Polled control plane; environment 'prod' retail bundle revision=1504 is up-to-date (91ms)

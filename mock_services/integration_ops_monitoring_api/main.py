@@ -21,7 +21,7 @@ app.include_router(component_health_router)
 
 # to check if AIOA Monitoring application is up and running
 @app.get("/health")
-def health_check():
+def health_check() -> dict[str, str]:
     return {
         "status": "UP",
         "service": "AIOA Monitoring API",

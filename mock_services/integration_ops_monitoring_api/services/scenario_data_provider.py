@@ -3,7 +3,7 @@
 import json
 import os
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 SCENARIO_DIRECTORY = Path(__file__).resolve().parents[3] / "data" / "monitoring" / "scenarios"
 
@@ -20,7 +20,7 @@ def load_active_scenario() -> dict[str, Any]:
 
     # loads the complete file
     with scenario_path.open("r", encoding="utf-8") as scenario_file:
-        return json.load(scenario_file)
+        return cast(dict[str, Any], json.load(scenario_file))
 
 
 # retrive health status details corresponding to an application for given scenario

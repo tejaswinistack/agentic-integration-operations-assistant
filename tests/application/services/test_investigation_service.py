@@ -63,6 +63,23 @@ def created_investigation(
     return investigation_service.create_investigation(command)
 
 
+def test_create_investigation_persists_updated_incident_context(
+    investigation_service: InvestigationService,
+    created_investigation: Investigation,
+) -> None:
+    retrieved = investigation_service.get_investigation(created_investigation.investigation_id)
+
+    assert retrieved is not None
+    assert retrieved.incident_context == {
+        "description": "Orders API returning HTTP 504",
+        "source_application": "Order Management",
+        "reference_id": "ORD-TEST-1001",
+        "api_name": "Orders API",
+        "api_endpoint": "/api/orders",
+        "affected_systems": [],
+    }
+
+
 def test_update_investigation_to_in_progress(
     investigation_service: InvestigationService,
     created_investigation: Investigation,
@@ -133,28 +150,39 @@ def test_update_investigation_to_failed(
     assert updated.last_failure_reason == failure_reason
 
 
-def test_non_failure_update_preserves_existing_failure_reason(
+@pytest.mark.parametrize(
+    "terminal_status",
+    [
+        InvestigationStatus.COMPLETED,
+        InvestigationStatus.FAILED,
+        InvestigationStatus.CANCELLED,
+    ],
+)
+def test_terminal_investigation_cannot_be_updated(
     investigation_service: InvestigationService,
     created_investigation: Investigation,
+    terminal_status: InvestigationStatus,
 ) -> None:
-    failure_reason = "Previous execution failed"
-
-    failed = investigation_service.update_investigation_status(
+    terminal = investigation_service.update_investigation_status(
         investigation_id=created_investigation.investigation_id,
-        status=InvestigationStatus.FAILED,
-        failure_reason=failure_reason,
+        status=terminal_status,
     )
 
-    assert failed is not None
+    assert terminal is not None
+    assert terminal.status == terminal_status
+    assert terminal.finished_at is not None
 
-    updated = investigation_service.update_investigation_status(
-        investigation_id=created_investigation.investigation_id,
-        status=InvestigationStatus.PAUSED,
-    )
+    with pytest.raises(ValueError, match="already in terminal status"):
+        investigation_service.update_investigation_status(
+            investigation_id=created_investigation.investigation_id,
+            status=InvestigationStatus.IN_PROGRESS,
+        )
 
-    assert updated is not None
-    assert updated.status == InvestigationStatus.PAUSED
-    assert updated.last_failure_reason == failure_reason
+    retrieved = investigation_service.get_investigation(created_investigation.investigation_id)
+
+    assert retrieved is not None
+    assert retrieved.status == terminal_status
+    assert retrieved.finished_at == terminal.finished_at
 
 
 def test_update_preserves_unrelated_investigation_fields(

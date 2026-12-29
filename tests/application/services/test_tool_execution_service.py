@@ -48,17 +48,12 @@ def test_successful_api_transaction_log_execution(
         display_id="AIOA-TEST-001",
         max_recovery_attempts=3,
         incident_context={
-            "title": "Orders API HTTP 504",
             "description": "Orders API intermittently returning HTTP 504 errors",
             "source_application": "Orders API",
             "reference_id": None,
             "api_name": "CreateOrder",
             "api_endpoint": "/api/orders",
-            "environment": "prod",
             "affected_systems": [],
-            "correlation_ids": [],
-            "time_window_start": None,
-            "time_window_end": None,
         },
     )
 
@@ -190,17 +185,12 @@ def test_successful_application_health_execution(
         display_id="AIOA-TEST-002",
         max_recovery_attempts=3,
         incident_context={
-            "title": "Orders API HTTP 504",
             "description": "Orders API intermittently returning HTTP 504 errors",
             "source_application": "Orders API",
             "reference_id": None,
             "api_name": "CreateOrder",
             "api_endpoint": "/api/orders",
-            "environment": "prod",
             "affected_systems": [],
-            "correlation_ids": [],
-            "time_window_start": None,
-            "time_window_end": None,
         },
     )
 
@@ -318,17 +308,12 @@ def test_successful_execution_with_no_matching_records(
         display_id="AIOA-TEST-003",
         max_recovery_attempts=3,
         incident_context={
-            "title": "Orders API HTTP 504",
             "description": "Orders API intermittently returning HTTP 504 errors",
             "source_application": "Orders API",
             "reference_id": None,
             "api_name": "CreateOrder",
             "api_endpoint": "/api/orders",
-            "environment": "prod",
             "affected_systems": [],
-            "correlation_ids": [],
-            "time_window_start": None,
-            "time_window_end": None,
         },
     )
 
@@ -416,17 +401,12 @@ def test_tool_execution_timeout_is_persisted(
         display_id="AIOA-TEST-004",
         max_recovery_attempts=3,
         incident_context={
-            "title": "Orders API HTTP 504",
             "description": "Orders API intermittently returning HTTP 504 errors",
             "source_application": "Orders API",
             "reference_id": None,
             "api_name": "CreateOrder",
             "api_endpoint": "/api/orders",
-            "environment": "prod",
             "affected_systems": [],
-            "correlation_ids": [],
-            "time_window_start": None,
-            "time_window_end": None,
         },
     )
 
@@ -509,17 +489,12 @@ def test_tool_invocation_exception_is_persisted(
         display_id="AIOA-TEST-005",
         max_recovery_attempts=3,
         incident_context={
-            "title": "Orders API HTTP 504",
             "description": "Orders API intermittently returning HTTP 504 errors",
             "source_application": "Orders API",
             "reference_id": None,
             "api_name": "CreateOrder",
             "api_endpoint": "/api/orders",
-            "environment": "prod",
             "affected_systems": [],
-            "correlation_ids": [],
-            "time_window_start": None,
-            "time_window_end": None,
         },
     )
 
@@ -611,17 +586,12 @@ def test_monitoring_retrieval_errors_are_persisted(
         display_id="AIOA-TEST-006",
         max_recovery_attempts=3,
         incident_context={
-            "title": "Orders API HTTP 504",
             "description": "Orders API intermittently returning HTTP 504 errors",
             "source_application": "Orders API",
             "reference_id": None,
             "api_name": "CreateOrder",
             "api_endpoint": "/api/orders",
-            "environment": "prod",
             "affected_systems": [],
-            "correlation_ids": [],
-            "time_window_start": None,
-            "time_window_end": None,
         },
     )
 
@@ -725,17 +695,12 @@ def test_invalid_tool_response_is_persisted_as_failure(
         display_id="AIOA-TEST-007",
         max_recovery_attempts=3,
         incident_context={
-            "title": "Orders API HTTP 504",
             "description": "Orders API intermittently returning HTTP 504 errors",
             "source_application": "Orders API",
             "reference_id": None,
             "api_name": "CreateOrder",
             "api_endpoint": "/api/orders",
-            "environment": "prod",
             "affected_systems": [],
-            "correlation_ids": [],
-            "time_window_start": None,
-            "time_window_end": None,
         },
     )
 
@@ -817,17 +782,12 @@ def test_tool_response_with_mismatched_source_is_rejected(
         display_id="AIOA-TEST-008",
         max_recovery_attempts=3,
         incident_context={
-            "title": "Orders API HTTP 504",
             "description": "Orders API intermittently returning HTTP 504 errors",
             "source_application": "Orders API",
             "reference_id": None,
             "api_name": "CreateOrder",
             "api_endpoint": "/api/orders",
-            "environment": "prod",
             "affected_systems": [],
-            "correlation_ids": [],
-            "time_window_start": None,
-            "time_window_end": None,
         },
     )
 
@@ -915,17 +875,12 @@ def _create_test_investigation(
         display_id=display_id,
         max_recovery_attempts=3,
         incident_context={
-            "title": "Orders API HTTP 504",
             "description": "Orders API intermittently returning HTTP 504 errors",
             "source_application": "Orders API",
             "reference_id": None,
             "api_name": "CreateOrder",
             "api_endpoint": "/api/orders",
-            "environment": "prod",
             "affected_systems": [],
-            "correlation_ids": [],
-            "time_window_start": None,
-            "time_window_end": None,
         },
     )
 

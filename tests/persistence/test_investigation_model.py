@@ -32,17 +32,12 @@ def test_rejects_negative_recovery_attempt_count(session: Session) -> None:
         recovery_attempt_count=-1,
         max_recovery_attempts=3,
         incident_context={
-            "title": None,
             "description": "Payment API returning HTTP 503",
             "source_application": "PaymentService",
             "reference_id": None,
             "api_name": "PaymentAPI",
             "api_endpoint": None,
-            "environment": None,
             "affected_systems": [],
-            "correlation_ids": [],
-            "time_window_start": None,
-            "time_window_end": None,
         },
     )
 
@@ -71,17 +66,12 @@ def test_rejects_invalid_recovery_counts(
         recovery_attempt_count=recovery_attempt_count,
         max_recovery_attempts=max_recovery_attempts,
         incident_context={
-            "title": None,
             "description": "Payment API returning HTTP 503",
             "source_application": "PaymentService",
             "reference_id": None,
             "api_name": "PaymentAPI",
             "api_endpoint": None,
-            "environment": None,
             "affected_systems": [],
-            "correlation_ids": [],
-            "time_window_start": None,
-            "time_window_end": None,
         },
     )
 
@@ -89,6 +79,33 @@ def test_rejects_invalid_recovery_counts(
 
     with pytest.raises(IntegrityError):
         session.flush()
+
+
+def test_persists_updated_incident_context(session: Session) -> None:
+    incident_context = {
+        "description": "Payment API returning HTTP 503",
+        "source_application": "PaymentService",
+        "reference_id": "PAY-109",
+        "api_name": "PaymentAPI",
+        "api_endpoint": "/api/payments",
+        "affected_systems": ["API Gateway"],
+    }
+
+    investigation = Investigation(
+        thread_id=str(uuid4()),
+        display_id="INV-TEST-002",
+        recovery_attempt_count=0,
+        max_recovery_attempts=3,
+        incident_context=incident_context,
+    )
+
+    session.add(investigation)
+    session.flush()
+
+    persisted = session.get(Investigation, investigation.investigation_id)
+
+    assert persisted is not None
+    assert persisted.incident_context == incident_context
 
 
 def test_model_relationships_are_configured() -> None:
@@ -112,10 +129,10 @@ def test_model_relationships_are_configured() -> None:
     assert tool_execution_relationships["investigation"].mapper.class_ is Investigation
     assert tool_execution_relationships["evidence_records"].mapper.class_ is EvidenceRecord
 
-    # Hypothesis relationships
+    # Hypothesis relationship
     assert hypothesis_relationships["investigation"].mapper.class_ is Investigation
 
     # Verify bidirectional relationship configuration
     assert investigation_relationships["evidence_records"].back_populates == "investigation"
     assert investigation_relationships["tool_executions"].back_populates == "investigation"
-    assert investigation_relationships["hypotheses"].back_populates == "investigation"
+    assert hypothesis_relationships["investigation"].back_populates == "hypotheses"

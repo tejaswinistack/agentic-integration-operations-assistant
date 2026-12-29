@@ -26,7 +26,6 @@ client = TestClient(app)
 def test_successful_investigation_creation(
     monkeypatch: MonkeyPatch,
 ) -> None:
-    # Prepare a simulated persisted investigation.
     investigation_id = uuid4()
     thread_id = str(uuid4())
     created_at = datetime(2026, 12, 23, 10, 30, tzinfo=UTC)
@@ -39,7 +38,6 @@ def test_successful_investigation_creation(
         created_at=created_at,
     )
 
-    # Mock the investigation service.
     mock_service = Mock()
     mock_service.create_investigation.return_value = persisted_investigation
 
@@ -49,7 +47,6 @@ def test_successful_investigation_creation(
         lambda: mock_service,
     )
 
-    # Mock the application-scoped execution service.
     mock_execution_service = Mock()
 
     fastapi_app: FastAPI = app
@@ -61,12 +58,12 @@ def test_successful_investigation_creation(
         raising=False,
     )
 
-    # Submit an investigation request.
     request_payload = {
         "error_details": "Orders API intermittently returning HTTP 504 errors",
         "source_application": "Orders API",
         "api_name": "CreateOrder",
         "api_endpoint": "/api/orders",
+        "reference_id": "ORD-TEST-1001",
     }
 
     response = client.post(
@@ -74,7 +71,6 @@ def test_successful_investigation_creation(
         json=request_payload,
     )
 
-    # Verify API acknowledgement.
     assert response.status_code == 201
 
     response_data = response.json()
@@ -85,10 +81,7 @@ def test_successful_investigation_creation(
     assert response_data["status"] == InvestigationStatus.CREATED.value
     assert response_data["created_at"] == created_at.isoformat().replace("+00:00", "Z")
 
-    # Verify investigation creation.
     mock_service.create_investigation.assert_called_once()
-
-    # Verify background execution was triggered with the correct ID.
     mock_execution_service.execute_investigation.assert_called_once_with(investigation_id)
 
 
@@ -157,7 +150,7 @@ def test_investigation_status_not_found(
     response = client.get(f"/api/v1/investigations/{investigation_id}/status")
 
     assert response.status_code == 404
-    assert response.json()["detail"] == (f"Investigation not found: {investigation_id}")
+    assert response.json()["detail"] == f"Investigation not found: {investigation_id}"
 
     mock_service.get_investigation.assert_called_once_with(
         investigation_id=investigation_id,
@@ -173,8 +166,17 @@ def test_investigation_results_without_findings(
     investigation = SimpleNamespace(
         investigation_id=investigation_id,
         display_id="AIOA-20261223-001",
+        incident_context={
+            "description": "Orders API intermittently returning HTTP 504 errors",
+            "source_application": "Orders API",
+            "reference_id": None,
+            "api_name": "CreateOrder",
+            "api_endpoint": "/api/orders",
+            "affected_systems": [],
+        },
         status=InvestigationStatus.IN_PROGRESS,
         outcome=None,
+        final_findings=None,
         created_at=created_at,
         started_at=created_at,
         finished_at=None,
@@ -202,8 +204,10 @@ def test_investigation_results_without_findings(
     response_data = response.json()
 
     assert response_data["investigation"]["investigation_id"] == str(investigation_id)
+    assert response_data["investigation"]["reference_id"] is None
     assert response_data["investigation"]["status"] == InvestigationStatus.IN_PROGRESS.value
     assert response_data["investigation"]["outcome"] is None
+    assert response_data["investigation"]["final_findings"] is None
 
     assert response_data["hypotheses"] == []
     assert response_data["evidence"] == []
@@ -231,7 +235,7 @@ def test_investigation_results_not_found(
     response = client.get(f"/api/v1/investigations/{investigation_id}/results")
 
     assert response.status_code == 404
-    assert response.json()["detail"] == (f"Investigation not found: {investigation_id}")
+    assert response.json()["detail"] == f"Investigation not found: {investigation_id}"
 
     mock_service.get_investigation_results.assert_called_once_with(
         investigation_id=investigation_id,
@@ -249,11 +253,22 @@ def test_successful_investigation_results_retrieval(
     created_at = datetime(2026, 12, 23, 10, 30, tzinfo=UTC)
     updated_at = datetime(2026, 12, 23, 10, 35, tzinfo=UTC)
 
+    final_findings = "Backend service response latency caused the API timeout."
+
     investigation = SimpleNamespace(
         investigation_id=investigation_id,
         display_id="AIOA-20261223-001",
+        incident_context={
+            "description": "Orders API intermittently returning HTTP 504 errors",
+            "source_application": "Orders API",
+            "reference_id": "ORD-TEST-1001",
+            "api_name": "CreateOrder",
+            "api_endpoint": "/api/orders",
+            "affected_systems": [],
+        },
         status=InvestigationStatus.COMPLETED,
         outcome=InvestigationOutcome.ROOT_CAUSE_IDENTIFIED,
+        final_findings=final_findings,
         created_at=created_at,
         started_at=created_at,
         finished_at=updated_at,
@@ -313,8 +328,10 @@ def test_successful_investigation_results_retrieval(
     investigation_data = response_data["investigation"]
 
     assert investigation_data["investigation_id"] == str(investigation_id)
+    assert investigation_data["reference_id"] == "ORD-TEST-1001"
     assert investigation_data["status"] == InvestigationStatus.COMPLETED.value
     assert investigation_data["outcome"] == InvestigationOutcome.ROOT_CAUSE_IDENTIFIED.value
+    assert investigation_data["final_findings"] == final_findings
 
     # Hypothesis
     assert len(response_data["hypotheses"]) == 1
@@ -350,4 +367,53 @@ def test_successful_investigation_results_retrieval(
 
     mock_service.get_investigation_results.assert_called_once_with(
         investigation_id=investigation_id,
+    )
+
+
+def test_successful_investigation_history_includes_reference_id(
+    monkeypatch: MonkeyPatch,
+) -> None:
+    investigation_id = uuid4()
+    created_at = datetime(2026, 12, 23, 10, 30, tzinfo=UTC)
+    updated_at = datetime(2026, 12, 23, 10, 35, tzinfo=UTC)
+
+    investigation = SimpleNamespace(
+        investigation_id=investigation_id,
+        display_id="AIOA-20261223-001",
+        incident_context={
+            "description": "Orders API returning HTTP 504",
+            "source_application": "Orders API",
+            "reference_id": "ORD-TEST-1001",
+            "api_name": "CreateOrder",
+            "api_endpoint": "/api/orders",
+            "affected_systems": [],
+        },
+        status=InvestigationStatus.COMPLETED,
+        outcome=InvestigationOutcome.ROOT_CAUSE_IDENTIFIED,
+        created_at=created_at,
+        updated_at=updated_at,
+        finished_at=updated_at,
+    )
+
+    mock_service = Mock()
+    mock_service.list_investigations.return_value = ([investigation], 1)
+
+    monkeypatch.setattr(
+        investigations,
+        "InvestigationService",
+        lambda: mock_service,
+    )
+
+    response = client.get("/api/v1/investigations?page=1&page_size=20")
+
+    assert response.status_code == 200
+
+    response_data = response.json()
+
+    assert response_data["total"] == 1
+    assert response_data["items"][0]["reference_id"] == "ORD-TEST-1001"
+
+    mock_service.list_investigations.assert_called_once_with(
+        page=1,
+        page_size=20,
     )

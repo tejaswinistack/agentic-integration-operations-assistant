@@ -9,6 +9,7 @@ from aioa.domain.hypothesis import (
     HypothesisEvidenceRole,
     HypothesisStatus,
 )
+from aioa.domain.investigation import InvestigationOutcome
 from aioa.llm.reasoning.model_output_schema import (
     HypothesisEvidenceAssessment,
     HypothesisUpdate,
@@ -34,10 +35,16 @@ def test_investigation_response_accepts_valid_decision() -> None:
 
 def test_investigation_response_accepts_all_decision_values() -> None:
     for decision in InvestigationDecision:
-        response = InvestigationResponse(
-            decision=decision,
-            rationale="Testing investigation decision.",
-        )
+        data = {
+            "decision": decision,
+            "rationale": "Testing investigation decision.",
+        }
+
+        if decision == InvestigationDecision.COMPLETE:
+            data["final_findings"] = "The root cause was identified."
+            data["investigation_outcome"] = InvestigationOutcome.ROOT_CAUSE_IDENTIFIED
+
+        response = InvestigationResponse.model_validate(data)
 
         assert response.decision == decision
 
@@ -55,15 +62,14 @@ def test_investigation_response_rejects_invalid_decision() -> None:
 def test_new_hypothesis_accepts_required_fields() -> None:
     hypothesis = NewHypothesis(
         hypothesis_ref="H1",
-        description="API Gateway backend timeout.",
+        description="Backend response delays are causing API timeouts.",
         rationale="Gateway logs indicate backend response delays.",
     )
 
     assert hypothesis.hypothesis_ref == "H1"
-    assert hypothesis.description == "API Gateway backend timeout."
+    assert hypothesis.description == "Backend response delays are causing API timeouts."
     assert hypothesis.rationale == "Gateway logs indicate backend response delays."
 
-    # Optional fields remain unspecified so domain defaults can be applied.
     assert hypothesis.status is None
     assert hypothesis.assessment is None
     assert hypothesis.confidence is None
@@ -72,7 +78,7 @@ def test_new_hypothesis_accepts_required_fields() -> None:
 def test_new_hypothesis_accepts_optional_assessment_fields() -> None:
     hypothesis = NewHypothesis(
         hypothesis_ref="H1",
-        description="API Gateway backend timeout.",
+        description="Backend response delays are causing API timeouts.",
         rationale="Gateway logs indicate backend response delays.",
         status=HypothesisStatus.ACTIVE,
         assessment=HypothesisAssessment.SUPPORTED,
@@ -91,7 +97,7 @@ def test_new_hypothesis_accepts_optional_assessment_fields() -> None:
 def test_new_hypothesis_rejects_empty_required_fields(field: str) -> None:
     data = {
         "hypothesis_ref": "H1",
-        "description": "API Gateway backend timeout.",
+        "description": "Backend response delays are causing API timeouts.",
         "rationale": "Gateway logs indicate backend response delays.",
     }
     data[field] = ""
@@ -113,25 +119,11 @@ def test_hypothesis_update_accepts_partial_update() -> None:
     assert update.assessment == HypothesisAssessment.SUPPORTED
     assert update.confidence == HypothesisConfidence.HIGH
 
-    # Omitted fields are not included in the update payload.
     assert update.model_dump(exclude_unset=True) == {
         "hypothesis_id": hypothesis_id,
         "assessment": HypothesisAssessment.SUPPORTED,
         "confidence": HypothesisConfidence.HIGH,
     }
-
-
-def test_hypothesis_update_accepts_description_and_rationale_changes() -> None:
-    hypothesis_id = uuid4()
-
-    update = HypothesisUpdate(
-        hypothesis_id=hypothesis_id,
-        description="Revised API Gateway timeout explanation.",
-        rationale="New gateway evidence supports the revised explanation.",
-    )
-
-    assert update.description == "Revised API Gateway timeout explanation."
-    assert update.rationale == "New gateway evidence supports the revised explanation."
 
 
 def test_hypothesis_update_rejects_invalid_hypothesis_id() -> None:
@@ -215,7 +207,7 @@ def test_investigation_response_accepts_combined_hypothesis_changes() -> None:
         new_hypotheses=[
             NewHypothesis(
                 hypothesis_ref="H2",
-                description="Recent deployment introduced a regression.",
+                description="The latest deployment introduced a regression.",
                 rationale="Errors appeared after the latest deployment.",
             )
         ],
@@ -257,4 +249,33 @@ def test_investigation_response_rejects_unexpected_fields() -> None:
                 "rationale": "Additional evidence is required.",
                 "unexpected_field": "Not part of the response contract.",
             }
+        )
+
+
+@pytest.mark.parametrize(
+    ("rationale", "expected"),
+    [
+        ("Updated rationale", "Updated rationale"),
+        ("  Updated rationale  ", "Updated rationale"),
+        (None, None),
+    ],
+)
+def test_hypothesis_update_accepts_valid_rationale(
+    rationale: str | None,
+    expected: str | None,
+) -> None:
+    update = HypothesisUpdate(
+        hypothesis_id=uuid4(),
+        rationale=rationale,
+    )
+
+    assert update.rationale == expected
+
+
+@pytest.mark.parametrize("rationale", ["", "   ", "\t\n"])
+def test_hypothesis_update_rejects_empty_rationale(rationale: str) -> None:
+    with pytest.raises(ValidationError):
+        HypothesisUpdate(
+            hypothesis_id=uuid4(),
+            rationale=rationale,
         )

@@ -38,19 +38,24 @@ def test_serialize_evidence_summary(observed_at: datetime | None) -> None:
     assert result["correlation_ids"] == evidence["correlation_ids"]
 
 
-def test_build_investigation_context_returns_valid_json() -> None:
+@pytest.mark.parametrize(
+    ("reference_id", "expected_reference_id"),
+    [
+        (None, None),
+        ("PAY-109", "PAY-109"),
+    ],
+)
+def test_build_investigation_context_returns_valid_json(
+    reference_id: str | None,
+    expected_reference_id: str | None,
+) -> None:
     incident_context: IncidentContext = {
-        "title": "Orders API timeout",
         "description": "Intermittent HTTP 504 responses.",
         "source_application": "Orders API",
-        "reference_id": None,
+        "reference_id": reference_id,
         "api_name": "CreateOrder",
         "api_endpoint": "/api/orders",
-        "environment": "production",
         "affected_systems": ["API Gateway", "Integration Server"],
-        "correlation_ids": ["REQ-123"],
-        "time_window_start": None,
-        "time_window_end": None,
     }
 
     evidence: EvidenceSummary = {
@@ -76,22 +81,33 @@ def test_build_investigation_context_returns_valid_json() -> None:
     )
 
     result = build_investigation_context(state)
-
-    # Verify the result is valid JSON.
     parsed_result = json.loads(result)
 
-    # Verify incident context serialization.
-    assert parsed_result["incident_context"]["title"] == "Orders API timeout"
-    assert parsed_result["incident_context"]["description"] == ("Intermittent HTTP 504 responses.")
-    assert "reference_id" not in parsed_result["incident_context"]
-    assert "time_window_start" not in parsed_result["incident_context"]
-    assert "time_window_end" not in parsed_result["incident_context"]
+    incident_result = parsed_result["incident_context"]
 
-    # Verify evidence context serialization.
+    assert incident_result["description"] == "Intermittent HTTP 504 responses."
+    assert incident_result["source_application"] == "Orders API"
+    assert incident_result["api_name"] == "CreateOrder"
+    assert incident_result["api_endpoint"] == "/api/orders"
+    assert incident_result["affected_systems"] == [
+        "API Gateway",
+        "Integration Server",
+    ]
+
+    if expected_reference_id is None:
+        assert "reference_id" not in incident_result
+    else:
+        assert incident_result["reference_id"] == expected_reference_id
+
     assert len(parsed_result["evidence_context"]) == 1
-    assert parsed_result["evidence_context"][0]["evidence_id"] == str(evidence["evidence_id"])
 
-    # Verify remaining investigation context.
+    evidence_result = parsed_result["evidence_context"][0]
+
+    assert evidence_result["evidence_id"] == str(evidence["evidence_id"])
+    assert evidence_result["correlation_ids"] == {
+        "request_id": "REQ-123",
+    }
+
     assert parsed_result["hypotheses"] == []
     assert parsed_result["hypothesis_evidence_link"] == []
     assert parsed_result["investigation_gaps"] == ["Downstream response time unknown"]

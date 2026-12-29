@@ -6,7 +6,8 @@ from langgraph.graph.state import CompiledStateGraph
 
 from aioa.application.services.investigation_service import InvestigationService
 from aioa.application.services.tool_execution_service import ToolExecutionService
-from aioa.domain.investigation import InvestigationStatus
+from aioa.config.settings import get_settings
+from aioa.domain.investigation import InvestigationOutcome, InvestigationStatus
 from aioa.workflow.investigation_runtime_context import InvestigationRuntimeContext
 from aioa.workflow.investigation_state import InvestigationState
 
@@ -29,6 +30,7 @@ class InvestigationExecutionService:
         self._graph = graph
         self._llm = llm
         self._tool_execution_service = tool_execution_service
+        self._settings = get_settings()
 
     def execute_investigation(self, investigation_id: UUID) -> InvestigationState:
 
@@ -65,6 +67,8 @@ class InvestigationExecutionService:
         runtime_context: InvestigationRuntimeContext = {
             "llm": self._llm,
             "tool_execution_service": self._tool_execution_service,
+            "investigation_service": self._investigation_service,
+            "settings": self._settings,
         }
 
         try:
@@ -82,14 +86,72 @@ class InvestigationExecutionService:
                 investigation_id=investigation_id,
                 status=InvestigationStatus.FAILED,
                 failure_reason=str(exc),
+                final_findings=(
+                    "The investigation could not be completed due to an "
+                    "unexpected execution error. Previously persisted "
+                    "evidence and hypotheses have been retained. "
+                    "The investigation outcome is inconclusive."
+                ),
+                outcome=InvestigationOutcome.INCONCLUSIVE,
             )
             raise
 
-        # mark execution as co,pleted successfully
-        completed_investigation = self._investigation_service.update_investigation_status(
-            investigation_id=investigation_id,
-            status=InvestigationStatus.COMPLETED,
-        )
+        # verify graph completion status and update corresponding state info
+
+        # invalid model response or invalid tool call
+        if result.get("failure_reason") is not None:
+            completed_investigation = self._investigation_service.update_investigation_status(
+                investigation_id=investigation_id,
+                status=InvestigationStatus.FAILED,
+                failure_reason=result["failure_reason"],
+                final_findings=(
+                    "The investigation could not be completed because the model "
+                    "produced an invalid response that could not be processed or "
+                    "executed. Previously persisted evidence and hypotheses have "
+                    "been retained. The investigation outcome is inconclusive."
+                ),
+                outcome=InvestigationOutcome.INCONCLUSIVE,
+            )
+
+        # LLM successfully completed the investigation
+        elif result.get("investigation_outcome") is not None:
+            completed_investigation = self._investigation_service.update_investigation_status(
+                investigation_id=investigation_id,
+                status=InvestigationStatus.COMPLETED,
+                final_findings=result["final_findings"],
+                outcome=result["investigation_outcome"],
+            )
+
+        # maximum investigation iterations reached
+        elif result["iteration_count"] >= self._settings.max_investigation_iterations:
+            completed_investigation = self._investigation_service.update_investigation_status(
+                investigation_id=investigation_id,
+                status=InvestigationStatus.COMPLETED,
+                final_findings=(
+                    "The investigation reached the configured maximum reasoning "
+                    "iterations before establishing a conclusive root cause. "
+                    "Evidence and hypotheses collected during the investigation "
+                    "have been retained. The investigation outcome is inconclusive."
+                ),
+                outcome=InvestigationOutcome.INCONCLUSIVE,
+            )
+
+        else:
+            completed_investigation = self._investigation_service.update_investigation_status(
+                investigation_id=investigation_id,
+                status=InvestigationStatus.FAILED,
+                failure_reason=(
+                    "Investigation graph terminated without a final outcome, "
+                    "failure reason, or iteration limit being reached."
+                ),
+                final_findings=(
+                    "The investigation could not be completed because the "
+                    "workflow terminated unexpectedly. Previously persisted "
+                    "evidence and hypotheses have been retained. "
+                    "The investigation outcome is inconclusive."
+                ),
+                outcome=InvestigationOutcome.INCONCLUSIVE,
+            )
 
         if completed_investigation is None:
             raise ValueError(f"Unable to complete investigation: {investigation_id}")

@@ -8,6 +8,7 @@ from langchain_core.messages import AIMessage
 
 from aioa.domain.hypothesis import Hypothesis, HypothesisEvidenceLink
 from aioa.domain.incident import IncidentContext
+from aioa.domain.investigation import InvestigationOutcome
 from aioa.domain.tool_execution import ToolExecution
 from aioa.llm.reasoning.response_processor import ProcessedModelResponse
 
@@ -54,3 +55,12 @@ class InvestigationState(TypedDict):
 
     # retain processed model response
     processed_model_response: NotRequired[ProcessedModelResponse]
+
+    # place holder for any error information
+    failure_reason: NotRequired[str]
+
+    # final investigation findings
+    final_findings: NotRequired[str]
+
+    # final investigation outcome
+    investigation_outcome: NotRequired[InvestigationOutcome]

@@ -20,10 +20,9 @@ class GetApplicationHealthInput(BaseModel):
         max_length=64,
         pattern=r"^[A-Za-z0-9_-]+$",
         description=(
-            "Identifier of the monitored application or platform instance "
-            "as registered with the monitoring service. Monitored targets "
-            "include API Gateway, Integration Server instances (IS-01, IS-02), "
-            "and backend applications such as OMS, SAP, WMS, and TMS. "
+            "Identifier of the monitored application or platform instance. "
+            "Supported application IDs are apigee-gateway, is-int-01, "
+            "is-int-02, oms, sap, wms, and tms. "
             "Application IDs are case-insensitive and will be normalized "
             "to lowercase before making the request."
         ),
@@ -62,6 +61,7 @@ def get_application_health(
     """
 
     normalized_application_id = application_id.strip().lower()
+    normalized_environment = environment.strip().lower()
 
     endpoint = f"/api/v1/applications/{normalized_application_id}/health"
 
@@ -71,7 +71,7 @@ def get_application_health(
     try:
         monitoring_data = get_monitoring_client().get_json(
             endpoint,
-            params={"environment": environment},
+            params={"environment": normalized_environment},
         )
 
     except MonitoringClientError as exc:

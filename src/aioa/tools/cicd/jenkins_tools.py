@@ -2,7 +2,7 @@ import json
 from datetime import UTC, datetime
 
 from langchain.tools import tool
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
 from aioa.evidence_sources.cicd.jenkins_build_source import (
     search_jenkins_build_evidence as retrieve_jenkins_build_evidence,
@@ -66,21 +66,19 @@ class SearchJenkinsBuildEvidenceInput(BaseModel):
         "Matching is case-insensitive.",
     )
 
-    start_time: datetime | None = Field(
+    start_time: AwareDatetime | None = Field(
         default=None,
         description=(
-            "Return build evidence with matching console events or audit records "
-            "within the requested time range, starting from this timestamp. "
-            "Use an ISO 8601 datetime."
+            "Optional timezone-aware UTC timestamp in ISO-8601 format. "
+            "Example: 2026-12-14T05:00:00Z."
         ),
     )
 
-    end_time: datetime | None = Field(
+    end_time: AwareDatetime | None = Field(
         default=None,
         description=(
-            "Return build evidence with matching console events or audit records "
-            "within the requested time range, ending at this timestamp. "
-            "Use an ISO 8601 datetime."
+            "Optional timezone-aware UTC timestamp in ISO-8601 format. "
+            "Example: 2026-12-14T06:00:00Z."
         ),
     )
 

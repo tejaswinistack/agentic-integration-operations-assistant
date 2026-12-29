@@ -63,6 +63,7 @@ def get_component_health(
     """
 
     normalized_component_id = component_id.strip().lower()
+    normalized_environment = environment.strip().lower()
 
     endpoint = f"/api/v1/components/{normalized_component_id}/status"
 
@@ -72,7 +73,7 @@ def get_component_health(
     try:
         monitoring_data = get_monitoring_client().get_json(
             endpoint,
-            params={"environment": environment},
+            params={"environment": normalized_environment},
         )
 
     except MonitoringClientError as exc:

@@ -2,7 +2,7 @@ import json
 from datetime import UTC, datetime
 
 from langchain.tools import tool
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
 from aioa.evidence_sources.api_gateway.transaction_log_source import (
     search_api_transaction_logs as retrieve_transaction_logs,
@@ -43,14 +43,20 @@ class SearchApiTransactionLogsInput(BaseModel):
         description="HTTP response status code, such as 200, 401, 502 or 504.",
     )
 
-    start_time: datetime | None = Field(
+    start_time: AwareDatetime | None = Field(
         default=None,
-        description="Search start timestamp in ISO-8601 format, including timezone when known.",
+        description=(
+            "Optional timezone-aware UTC timestamp in ISO-8601 format. "
+            "Example: 2026-12-14T05:00:00Z."
+        ),
     )
 
-    end_time: datetime | None = Field(
+    end_time: AwareDatetime | None = Field(
         default=None,
-        description="Search end timestamp in ISO-8601 format, including timezone when known.",
+        description=(
+            "Optional timezone-aware UTC timestamp in ISO-8601 format. "
+            "Example: 2026-12-14T06:00:00Z."
+        ),
     )
 
     limit: int = Field(

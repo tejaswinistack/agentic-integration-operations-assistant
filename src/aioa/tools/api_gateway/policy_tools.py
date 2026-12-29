@@ -2,7 +2,7 @@ import json
 from datetime import UTC, datetime
 
 from langchain.tools import tool
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
 from aioa.evidence_sources.api_gateway.policy_log_source import (
     search_gateway_policy_logs as retrieve_policy_logs,
@@ -53,14 +53,20 @@ class SearchGatewayPolicyLogsInput(BaseModel):
         description="Exact client IP address.",
     )
 
-    start_time: datetime | None = Field(
+    start_time: AwareDatetime | None = Field(
         default=None,
-        description="Search start timestamp in ISO-8601 format.",
+        description=(
+            "Optional timezone-aware UTC timestamp in ISO-8601 format. "
+            "Example: 2026-12-14T05:00:00Z."
+        ),
     )
 
-    end_time: datetime | None = Field(
+    end_time: AwareDatetime | None = Field(
         default=None,
-        description="Search end timestamp in ISO-8601 format.",
+        description=(
+            "Optional timezone-aware UTC timestamp in ISO-8601 format. "
+            "Example: 2026-12-14T06:00:00Z."
+        ),
     )
 
     limit: int = Field(

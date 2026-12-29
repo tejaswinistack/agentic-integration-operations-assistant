@@ -1,11 +1,60 @@
+from datetime import UTC
 from functools import lru_cache
 from types import TracebackType
-from typing import Any
+from typing import Any, Literal
 from urllib.parse import unquote, urlsplit
 
 import httpx
+from pydantic import AwareDatetime, BaseModel, ValidationError, field_validator
 
 from aioa.config.settings import get_settings
+
+HealthStatus = Literal["UP", "DOWN", "DEGRADED", "UNKNOWN"]
+
+
+class HealthCheckResult(BaseModel):
+    status: HealthStatus
+    message: str | None = None
+
+
+class ApplicationHealthResponse(BaseModel):
+    application_id: str
+    application_name: str
+    application_type: Literal[
+        "API_GATEWAY",
+        "INTEGRATION_SERVER",
+        "BACKEND_APPLICATION",
+    ]
+    environment: str
+    status: HealthStatus
+    checks: dict[str, HealthCheckResult]
+    observed_at: AwareDatetime
+
+    @field_validator("observed_at")
+    @classmethod
+    def normalize_observed_at(cls, value: AwareDatetime) -> AwareDatetime:
+        return value.astimezone(UTC)
+
+
+class ComponentHealthResponse(BaseModel):
+    component_id: str
+    component_name: str
+    component_type: Literal[
+        "DATABASE_CONNECTION",
+        "MQ_CONNECTION_ALIAS",
+        "PUBSUB_TRIGGER",
+    ]
+    environment: str
+    application_id: str
+    status: HealthStatus
+    checks: dict[str, HealthCheckResult]
+    details: dict[str, Any]
+    observed_at: AwareDatetime
+
+    @field_validator("observed_at")
+    @classmethod
+    def normalize_observed_at(cls, value: AwareDatetime) -> AwareDatetime:
+        return value.astimezone(UTC)
 
 
 class MonitoringClientError(RuntimeError):
@@ -111,13 +160,30 @@ class MonitoringClient:
                 status_code=response.status_code,
             ) from exc
 
-        # Validate response structure
+        # Validate response structure and schema
         if not isinstance(payload, dict):
             raise MonitoringClientError(
                 retrieval_status="INVALID_RESPONSE",
                 message="Monitoring API response must be a JSON object.",
                 status_code=response.status_code,
             )
+
+        try:
+            if path.startswith("/api/v1/applications/"):
+                ApplicationHealthResponse.model_validate(payload)
+
+            elif path.startswith("/api/v1/components/"):
+                ComponentHealthResponse.model_validate(payload)
+
+            else:
+                raise ValueError("Unsupported monitoring API response path.")
+
+        except ValidationError as exc:
+            raise MonitoringClientError(
+                retrieval_status="INVALID_RESPONSE",
+                message="Monitoring API returned a response that violates its schema.",
+                status_code=response.status_code,
+            ) from exc
 
         return payload
 

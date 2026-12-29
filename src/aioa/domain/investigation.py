@@ -45,6 +45,9 @@ class Investigation(BaseModel):
     # captures the investigation result
     outcome: InvestigationOutcome | None = None
 
+    # final investigation findings
+    final_findings: str | None = None
+
     # captures investigation lifecycle timestamps
     created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
     started_at: datetime | None = None

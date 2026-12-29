@@ -66,6 +66,7 @@ class HypothesisRepository:
         hypothesis_orm.status = hypothesis.status
         hypothesis_orm.assessment = hypothesis.assessment
         hypothesis_orm.confidence = hypothesis.confidence
+        hypothesis_orm.updated_at = datetime.now(UTC)
 
         self._session.flush()
 
@@ -93,6 +94,25 @@ class HypothesisRepository:
         association_rows = self._session.execute(statement).mappings().all()
 
         return [HypothesisEvidenceLink(**dict(row)) for row in association_rows]
+
+    def list_evidence_pairs_by_investigation(
+        self,
+        investigation_id: UUID,
+    ) -> list[tuple[UUID, UUID]]:
+
+        statement = (
+            select(
+                hypothesis_evidence.c.hypothesis_id,
+                hypothesis_evidence.c.evidence_id,
+            )
+            .join(
+                HypothesisORM,
+                hypothesis_evidence.c.hypothesis_id == HypothesisORM.hypothesis_id,
+            )
+            .where(HypothesisORM.investigation_id == investigation_id)
+        )
+
+        return list(self._session.execute(statement).tuples().all())
 
     @staticmethod
     def _to_domain(hypothesis_orm: HypothesisORM) -> HypothesisEntity:

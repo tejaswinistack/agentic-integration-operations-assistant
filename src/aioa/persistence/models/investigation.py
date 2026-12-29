@@ -91,6 +91,13 @@ class Investigation(Base):
         default=None,
     )
 
+    # final investigation findings
+    final_findings: Mapped[str | None] = mapped_column(
+        Text,
+        nullable=True,
+        default=None,
+    )
+
     # define field to investigation record creation time
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),

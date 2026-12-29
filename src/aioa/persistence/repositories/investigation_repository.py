@@ -3,7 +3,7 @@
 from datetime import UTC, datetime
 from uuid import UUID
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from aioa.domain.investigation import Investigation as InvestigationEntity
@@ -24,6 +24,7 @@ class InvestigationRepository:
             display_id=investigation.display_id,
             status=investigation.status,
             outcome=investigation.outcome,
+            final_findings=investigation.final_findings,
             created_at=investigation.created_at,
             started_at=investigation.started_at,
             finished_at=investigation.finished_at,
@@ -48,6 +49,7 @@ class InvestigationRepository:
 
         investigation_orm.status = investigation.status
         investigation_orm.outcome = investigation.outcome
+        investigation_orm.final_findings = investigation.final_findings
         investigation_orm.started_at = investigation.started_at
         investigation_orm.finished_at = investigation.finished_at
         investigation_orm.updated_at = investigation.updated_at
@@ -82,6 +84,37 @@ class InvestigationRepository:
 
         return self._to_domain(investigation_orm)
 
+    # retrieves investigations, ordered by most recently created
+    def list_paginated(
+        self,
+        page: int,
+        page_size: int,
+    ) -> tuple[list[InvestigationEntity], int]:
+
+        offset = (page - 1) * page_size
+
+        # retrieve total investigation count
+        count_statement = select(func.count()).select_from(InvestigationORM)
+        total_count = self._session.scalar(count_statement) or 0
+
+        # retrieve requested page
+        statement = (
+            select(InvestigationORM)
+            .order_by(
+                InvestigationORM.created_at.desc(),
+                InvestigationORM.investigation_id.desc(),
+            )
+            .offset(offset)
+            .limit(page_size)
+        )
+
+        investigations = self._session.scalars(statement).all()
+
+        return (
+            [self._to_domain(item) for item in investigations],
+            total_count,
+        )
+
     # converts an ORM investigation into its domain representation
     @staticmethod
     def _to_domain(investigation_orm: InvestigationORM) -> InvestigationEntity:
@@ -91,6 +124,7 @@ class InvestigationRepository:
             display_id=investigation_orm.display_id,
             status=investigation_orm.status,
             outcome=investigation_orm.outcome,
+            final_findings=investigation_orm.final_findings,
             created_at=InvestigationRepository._normalize_required_timestamp(
                 investigation_orm.created_at
             ),

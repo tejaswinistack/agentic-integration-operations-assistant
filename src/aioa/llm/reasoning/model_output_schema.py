@@ -1,7 +1,7 @@
 from enum import StrEnum
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from aioa.domain.hypothesis import (
     HypothesisAssessment,
@@ -9,6 +9,7 @@ from aioa.domain.hypothesis import (
     HypothesisEvidenceRole,
     HypothesisStatus,
 )
+from aioa.domain.investigation import InvestigationOutcome
 
 
 # LLM's recommended next decision for the current investigation cycle.
@@ -43,11 +44,23 @@ class HypothesisUpdate(BaseModel):
     hypothesis_id: UUID
 
     # Only supplied fields should be updated; omitted fields retain existing values.
-    description: str | None = None
     rationale: str | None = None
     status: HypothesisStatus | None = None
     assessment: HypothesisAssessment | None = None
     confidence: HypothesisConfidence | None = None
+
+    @field_validator("rationale")
+    @classmethod
+    def validate_rationale(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+
+        normalized_value = value.strip()
+
+        if not normalized_value:
+            raise ValueError("Hypothesis update rationale can't be empty")
+
+        return normalized_value
 
 
 # Represents the LLM-proposed relationship between an evidence record and a hypothesis.
@@ -87,3 +100,23 @@ class InvestigationResponse(BaseModel):
     hypothesis_updates: list[HypothesisUpdate] = Field(default_factory=list)
     hypothesis_evidence_links: list[HypothesisEvidenceAssessment] = Field(default_factory=list)
     investigation_gaps: list[str] = Field(default_factory=list)
+    final_findings: str | None = None
+    investigation_outcome: InvestigationOutcome | None = None
+
+    @model_validator(mode="after")
+    def validate_final_findings(self) -> InvestigationResponse:
+        if self.decision == InvestigationDecision.COMPLETE:
+            if not self.final_findings or not self.final_findings.strip():
+                raise ValueError("Final findings are required when investigation is complete.")
+
+            if self.investigation_outcome is None:
+                raise ValueError(
+                    "Investigation outcome is required when investigation is complete."
+                )
+
+        elif self.final_findings is not None or self.investigation_outcome is not None:
+            raise ValueError(
+                "Final findings and outcome are only allowed when investigation is complete."
+            )
+
+        return self

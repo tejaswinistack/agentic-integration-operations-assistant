@@ -44,6 +44,7 @@ def build_investigation_context(state: InvestigationState) -> str:
         "recent_tool_executions": [
             execution.model_dump(mode="json") for execution in state["recent_tool_executions"]
         ],
+        "iteration_count": state["iteration_count"],
     }
 
     return json.dumps(ongoing_llm_context, indent=2)

@@ -17,9 +17,16 @@ def reasoning_node(
     # get all the details needed to make llm call
 
     llm = runtime.context["llm"]
+    iteration_count = state["iteration_count"] + 1
+
+    # state with incremented iteration count
+    state_with_updated_iteration: InvestigationState = {
+        **state,
+        "iteration_count": iteration_count,
+    }
 
     # build the current investigation context
-    investigation_context = build_investigation_context(state)
+    investigation_context = build_investigation_context(state_with_updated_iteration)
 
     # construct the messages for llm
     messages = [
@@ -40,6 +47,7 @@ def reasoning_node(
     processed_response = process_model_response(response)
 
     return {
+        "iteration_count": iteration_count,
         "model_response": response,
         "processed_model_response": processed_response,
     }

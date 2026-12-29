@@ -1,17 +1,17 @@
-from pydantic import BaseModel, ConfigDict, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 class CreateInvestigationCommand(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     # Mandatory field
-    error_details: str
+    error_details: str = Field(max_length=5000)
 
     # Optional fields
-    source_application: str | None = None
-    reference_id: str | None = None
-    api_name: str | None = None
-    api_endpoint: str | None = None
+    source_application: str | None = Field(default=None, max_length=100)
+    reference_id: str | None = Field(default=None, max_length=256)
+    api_name: str | None = Field(default=None, max_length=100)
+    api_endpoint: str | None = Field(default=None, max_length=1000)
 
     # define validator for error_details field | Must not be empty or whitespace-only
     @field_validator("error_details")

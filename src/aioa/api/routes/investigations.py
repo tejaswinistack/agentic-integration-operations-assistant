@@ -1,8 +1,12 @@
 from uuid import UUID
 
-from fastapi import APIRouter, BackgroundTasks, HTTPException, Request, status
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Query, Request, status
 
 from aioa.api.schemas.investigation_acknowledgement import InvestigationAcknowledgement
+from aioa.api.schemas.investigation_list_response import (
+    InvestigationListItem,
+    InvestigationListResponse,
+)
 from aioa.api.schemas.investigation_results_response import (
     EvidenceResult,
     HypothesisEvidenceResult,
@@ -107,8 +111,11 @@ def get_investigation_results(
         investigation=InvestigationResultDetails(
             investigation_id=investigation.investigation_id,
             display_id=investigation.display_id,
+            incident_description=investigation.incident_context["description"],
+            reference_id=investigation.incident_context.get("reference_id"),
             status=investigation.status,
             outcome=investigation.outcome,
+            final_findings=investigation.final_findings,
             created_at=investigation.created_at,
             started_at=investigation.started_at,
             finished_at=investigation.finished_at,
@@ -122,4 +129,46 @@ def get_investigation_results(
         hypothesis_evidence_links=[
             HypothesisEvidenceResult(**link.model_dump()) for link in evidence_links
         ],
+    )
+
+
+# retrieves historical investigations with pagination
+@router.get(
+    "",
+    response_model=InvestigationListResponse,
+)
+def list_investigations(
+    page: int = Query(default=1, ge=1),
+    page_size: int = Query(default=20, ge=1, le=100),
+) -> InvestigationListResponse:
+
+    investigations, total = InvestigationService().list_investigations(
+        page=page,
+        page_size=page_size,
+    )
+
+    items = [
+        InvestigationListItem(
+            investigation_id=investigation.investigation_id,
+            display_id=investigation.display_id,
+            incident_description=investigation.incident_context["description"],
+            reference_id=investigation.incident_context.get("reference_id"),
+            source_application=investigation.incident_context.get("source_application"),
+            status=investigation.status,
+            outcome=investigation.outcome,
+            created_at=investigation.created_at,
+            updated_at=investigation.updated_at,
+            finished_at=investigation.finished_at,
+        )
+        for investigation in investigations
+    ]
+
+    total_pages = (total + page_size - 1) // page_size
+
+    return InvestigationListResponse(
+        items=items,
+        total=total,
+        page=page,
+        page_size=page_size,
+        total_pages=total_pages,
     )

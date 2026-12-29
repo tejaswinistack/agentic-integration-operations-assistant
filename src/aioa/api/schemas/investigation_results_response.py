@@ -18,8 +18,11 @@ class InvestigationResultDetails(BaseModel):
 
     investigation_id: UUID
     display_id: str
+    incident_description: str
+    reference_id: str | None
     status: InvestigationStatus
     outcome: InvestigationOutcome | None
+    final_findings: str | None
     created_at: datetime
     started_at: datetime | None
     finished_at: datetime | None

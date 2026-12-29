@@ -16,7 +16,7 @@ class AIOASettings(BaseSettings):
     database_url: str = "sqlite:///./.runtime/aioa.db"
 
     # config corresponding to monitoring app
-    monitoring_api_base_url: AnyHttpUrl = "http://127.0.0.1:8000"  # type: ignore[assignment]
+    monitoring_api_base_url: AnyHttpUrl = "http://127.0.0.1:8001"  # type: ignore[assignment]
 
     monitoring_timeout_seconds: float = Field(
         default=3.0,
@@ -27,6 +27,12 @@ class AIOASettings(BaseSettings):
     # config corresponding to investigation runtime
     max_recovery_attempts: int = Field(
         default=3, ge=0, description="maximum number of investigation recovery attempts allowed"
+    )
+
+    max_investigation_iterations: int = Field(
+        default=100,
+        ge=1,
+        description="Maximum number of reasoning cycles allowed per investigation",
     )
 
     # LLM configuration

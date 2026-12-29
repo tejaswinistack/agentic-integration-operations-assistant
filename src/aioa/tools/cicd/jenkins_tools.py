@@ -31,8 +31,11 @@ class SearchJenkinsBuildEvidenceInput(BaseModel):
 
     status: str | None = Field(
         default=None,
-        description="Filter builds by their final build or deployment status, "
-        "such as SUCCESS, FAILURE, or UNSTABLE. Matching is case-insensitive.",
+        description=(
+            "Filter builds by their final build or deployment status, "
+            "such as SUCCESS, FAILURE, ABORTED, or UNSTABLE. "
+            "Matching is case-insensitive."
+        ),
     )
 
     environment: str | None = Field(
@@ -115,6 +118,9 @@ def search_jenkins_build_evidence(
     Use this tool when investigating deployment failures, build
     outcomes, deployment environments, target services, or
     correlating build activity using a Jenkins change ID.
+
+    Results indicate whether evidence is available from both
+    sources or only one source through the correlation_status field.
     """
     records = retrieve_jenkins_build_evidence(
         job=job,

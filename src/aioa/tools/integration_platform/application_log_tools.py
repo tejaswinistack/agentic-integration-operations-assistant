@@ -45,12 +45,18 @@ class SearchIntegrationAppLogsInput(BaseModel):
 
     status: str | None = Field(
         default=None,
-        description="Filter logs by the integration status recorded in the log.",
+        description=(
+            "Filter logs by the overall integration transaction status "
+            "recorded in the status field."
+        ),
     )
 
     service_result_status: str | None = Field(
         default=None,
-        description="Filter logs by the result status of the integration service execution.",
+        description=(
+            "Filter logs by the result status or response code recorded "
+            "for the integration service execution."
+        ),
     )
 
     backend_system: str | None = Field(
@@ -60,7 +66,11 @@ class SearchIntegrationAppLogsInput(BaseModel):
 
     backend_status: str | None = Field(
         default=None,
-        description="Filter logs by the status returned or recorded for the backend interaction.",
+        description=(
+            "Filter logs by the status or error code recorded for the "
+            "backend interaction. The value may also indicate that the "
+            "backend was not called."
+        ),
     )
 
     error_code: str | None = Field(

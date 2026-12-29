@@ -15,7 +15,10 @@ class SearchGatewayRuntimeLogsInput(BaseModel):
 
     level: str | None = Field(
         default=None,
-        description="Log severity, such as INFO, WARN or ERROR.",
+        description=(
+            "Filter runtime logs by exact log severity level, "
+            "such as INFO, WARN, or ERROR. Matching is case-sensitive."
+        ),
     )
 
     thread: str | None = Field(
@@ -35,12 +38,20 @@ class SearchGatewayRuntimeLogsInput(BaseModel):
 
     msg_id: str | None = Field(
         default=None,
-        description="Exact message or correlation ID.",
+        description=(
+            "Filter runtime logs by the exact message ID extracted "
+            "from a msg_id= marker in the log message. "
+            "Matching is case-sensitive."
+        ),
     )
 
     business_ref: str | None = Field(
         default=None,
-        description="Exact business transaction reference, such as PAY-109.",
+        description=(
+            "Filter runtime logs by the exact business transaction "
+            "reference extracted from a business_ref= marker in the "
+            "log message. Matching is case-sensitive."
+        ),
     )
 
     start_time: AwareDatetime | None = Field(

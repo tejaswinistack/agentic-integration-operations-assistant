@@ -14,12 +14,17 @@ class SearchIntegrationServerRuntimeLogsInput(BaseModel):
 
     level: str | None = Field(
         default=None,
-        description="Filter runtime logs by log severity level, such as INFO, WARN, or ERROR.",
+        description=(
+            "Filter runtime logs by exact log severity level, "
+            "such as INFO, WARN, or ERROR. Matching is case-sensitive."
+        ),
     )
 
     thread: str | None = Field(
         default=None,
-        description="Filter runtime logs by the execution thread name.",
+        description=(
+            "Filter runtime logs by the exact execution thread name. Matching is case-sensitive."
+        ),
     )
 
     logger_contains: str | None = Field(
@@ -34,14 +39,20 @@ class SearchIntegrationServerRuntimeLogsInput(BaseModel):
 
     msg_id: str | None = Field(
         default=None,
-        description="Filter runtime logs by the correlated integration message ID "
-        "extracted from the log message.",
+        description=(
+            "Filter runtime logs by the exact integration message ID "
+            "extracted from a msg_id= marker in the log message. "
+            "Matching is case-sensitive."
+        ),
     )
 
     business_ref: str | None = Field(
         default=None,
-        description="Filter runtime logs by the correlated business reference "
-        "extracted from the log message.",
+        description=(
+            "Filter runtime logs by the exact business reference "
+            "extracted from a business_ref= marker in the log message. "
+            "Matching is case-sensitive."
+        ),
     )
 
     start_time: AwareDatetime | None = Field(

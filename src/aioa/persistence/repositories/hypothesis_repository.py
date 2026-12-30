@@ -112,7 +112,7 @@ class HypothesisRepository:
             .where(HypothesisORM.investigation_id == investigation_id)
         )
 
-        return list(self._session.execute(statement).tuples().all())
+        return list(self._session.execute(statement).all())
 
     @staticmethod
     def _to_domain(hypothesis_orm: HypothesisORM) -> HypothesisEntity:

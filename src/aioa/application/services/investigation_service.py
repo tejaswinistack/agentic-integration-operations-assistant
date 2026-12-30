@@ -354,11 +354,34 @@ class InvestigationService:
 
             # 3. establish evidence hypothesis link is valid and persist
 
+            # fecth existing links from db corresponding to current investigation
             existing_links = set(
                 hypothesis_repository.list_evidence_pairs_by_investigation(investigation_id)
             )
 
+            # track unique evidence-hypothesis associations from the current LLM response.
+            validated_links: dict[
+                tuple[UUID, UUID],
+                HypothesisEvidenceLink,
+            ] = {}
+
             for link in response.hypothesis_evidence_links:
+                # EVIDENCE CHECKS
+
+                # validate if llm provided evidence in link is available
+                # and part of current investigation
+                evidence = evidence_repository.get_by_id(link.evidence_id)
+
+                if evidence is None:
+                    raise ValueError(f"Evidence not found: {link.evidence_id}")
+
+                if evidence.investigation_id != investigation_id:
+                    raise ValueError(
+                        f"Evidence does not belong to investigation: {link.evidence_id}"
+                    )
+
+                # HYPOTHESIS CHECKS
+
                 # validate if llm provided evidence link corresponds to existing hypothesis
                 if link.hypothesis_id is not None:
                     linked_hypothesis = hypothesis_repository.get_by_id(link.hypothesis_id)
@@ -378,18 +401,6 @@ class InvestigationService:
                     if hypothesis_ref is None or hypothesis_ref not in hypothesis_ref_map:
                         raise ValueError(f"Unknown new hypothesis reference: {hypothesis_ref}")
 
-                # validate if llm provided evidence in link is available
-                # and part of current investigation
-                evidence = evidence_repository.get_by_id(link.evidence_id)
-
-                if evidence is None:
-                    raise ValueError(f"Evidence not found: {link.evidence_id}")
-
-                if evidence.investigation_id != investigation_id:
-                    raise ValueError(
-                        f"Evidence does not belong to investigation: {link.evidence_id}"
-                    )
-
                 # assign id if existing hypothesis, else fetch new id created for new hypothesis ref
                 if link.hypothesis_id is not None:
                     hypothesis_id = link.hypothesis_id
@@ -401,17 +412,10 @@ class InvestigationService:
 
                     hypothesis_id = hypothesis_ref_map[hypothesis_ref]
 
-                # validate if current evidence link is already available in db
-                # for this investigation
-
                 # llm provided evidence link
                 link_pair = (hypothesis_id, link.evidence_id)
 
-                # Skip associations that already exist.
-                if link_pair in existing_links:
-                    continue
-
-                # create object for new link to be inserted to db
+                # CREATE DB OBJECT: for new link to be inserted to db
                 evidence_link = HypothesisEvidenceLink(
                     hypothesis_id=hypothesis_id,
                     evidence_id=link.evidence_id,
@@ -419,9 +423,38 @@ class InvestigationService:
                     rationale=link.rationale,
                 )
 
+                # HYPOTHESIS-EVIDENCE LINK CHECKS - checks before db insert
+
+                # 1. check for duplicate links within the current LLM response.
+                existing_response_link = validated_links.get(link_pair)
+
+                if existing_response_link is not None:
+                    # Compare against the normalized incoming domain object.
+                    if (
+                        existing_response_link.role != evidence_link.role
+                        or existing_response_link.rationale != evidence_link.rationale
+                    ):
+                        raise ValueError(
+                            "Conflicting evidence-hypothesis associations in model response "
+                            f"for hypothesis {hypothesis_id} and evidence {link.evidence_id}."
+                        )
+
+                    # Identical duplicate: ignore the repeated association.
+                    continue
+
+                # updating validated_links(llm response) with new entry
+                validated_links[link_pair] = evidence_link
+
+                # 2. validate if current evidence link is already in db for current investigation
+
+                # Skip associations that already exist.
+                if link_pair in existing_links:
+                    continue
+
                 # update db
                 hypothesis_repository.link_evidence(evidence_link)
 
+                # updating existing_links(db) with new entry
                 existing_links.add(link_pair)
 
             # 4. for final investigation findings and outcome

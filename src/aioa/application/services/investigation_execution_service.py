@@ -115,10 +115,22 @@ class InvestigationExecutionService:
 
         # LLM successfully completed the investigation
         elif result.get("investigation_outcome") is not None:
+            final_findings = result["final_findings"]
+
+            # Add iteration limit notice when final assessment was required
+            if result["iteration_count"] >= self._settings.max_investigation_iterations:
+                final_findings = (
+                    "The investigation reached the configured maximum reasoning "
+                    f"iterations ({self._settings.max_investigation_iterations}). "
+                    "A final assessment was performed using the evidence collected "
+                    "so far.\n\n"
+                    f"{final_findings}"
+                )
+
             completed_investigation = self._investigation_service.update_investigation_status(
                 investigation_id=investigation_id,
                 status=InvestigationStatus.COMPLETED,
-                final_findings=result["final_findings"],
+                final_findings=final_findings,
                 outcome=result["investigation_outcome"],
             )
 

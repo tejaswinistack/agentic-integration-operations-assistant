@@ -354,10 +354,16 @@ class InvestigationService:
 
             # 3. establish evidence hypothesis link is valid and persist
 
-            # fecth existing links from db corresponding to current investigation
-            existing_links = set(
-                hypothesis_repository.list_evidence_pairs_by_investigation(investigation_id)
-            )
+            # fecth existing hypothesis-evidence links from db for current investigation
+            existing_links: dict[
+                tuple[UUID, UUID],
+                HypothesisEvidenceLink,
+            ] = {
+                (link.hypothesis_id, link.evidence_id): link
+                for link in hypothesis_repository.list_evidence_pairs_by_investigation(
+                    investigation_id
+                )
+            }
 
             # track unique evidence-hypothesis associations from the current LLM response.
             validated_links: dict[
@@ -445,17 +451,23 @@ class InvestigationService:
                 # updating validated_links(llm response) with new entry
                 validated_links[link_pair] = evidence_link
 
-                # 2. validate if current evidence link is already in db for current investigation
+                # 2. validate if current evidence link is already in db
+                # for current investigation
+                existing_link = existing_links.get(link_pair)
 
-                # Skip associations that already exist.
-                if link_pair in existing_links:
+                # new link found, insert to db
+                if existing_link is None:
+                    hypothesis_repository.link_evidence(evidence_link)
+                    existing_links[link_pair] = evidence_link
                     continue
 
-                # update db
-                hypothesis_repository.link_evidence(evidence_link)
-
-                # updating existing_links(db) with new entry
-                existing_links.add(link_pair)
+                # existing link in db but different role or rational, update db
+                if (
+                    existing_link.role != evidence_link.role
+                    or existing_link.rationale != evidence_link.rationale
+                ):
+                    hypothesis_repository.update_evidence_link(evidence_link)
+                    existing_links[link_pair] = evidence_link
 
             # 4. for final investigation findings and outcome
             if response.decision == InvestigationDecision.COMPLETE:

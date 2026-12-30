@@ -733,3 +733,151 @@ def test_conflicting_duplicate_rolls_back_earlier_new_associations(
         }
         for item in evidence_links
     )
+
+
+@pytest.mark.parametrize(
+    ("updated_role", "updated_rationale"),
+    [
+        (
+            HypothesisEvidenceRole.CONTRADICTING,
+            "The connection count does not support pool exhaustion.",
+        ),
+        (
+            HypothesisEvidenceRole.SUPPORTING,
+            "The connection count strongly supports pool exhaustion.",
+        ),
+        (
+            HypothesisEvidenceRole.CONTRADICTING,
+            "The connection count strongly contradicts pool exhaustion.",
+        ),
+    ],
+    ids=[
+        "role-only",
+        "rationale-only",
+        "role-and-rationale",
+    ],
+)
+def test_existing_evidence_link_is_updated_when_fields_change(
+    investigation_service: InvestigationService,
+    created_investigation: Investigation,
+    hypothesis_and_evidence: tuple[Hypothesis, EvidenceRecord],
+    updated_role: HypothesisEvidenceRole,
+    updated_rationale: str,
+) -> None:
+    hypothesis, evidence = hypothesis_and_evidence
+
+    original_link = HypothesisEvidenceAssessment(
+        hypothesis_id=hypothesis.hypothesis_id,
+        evidence_id=evidence.evidence_id,
+        role=HypothesisEvidenceRole.SUPPORTING,
+        rationale="The high connection count supports pool exhaustion.",
+    )
+
+    # Persist the original association.
+    investigation_service.process_investigation_findings(
+        created_investigation.investigation_id,
+        InvestigationResponse(
+            decision=InvestigationDecision.CONTINUE_ASSESSMENT,
+            rationale="Initial assessment.",
+            hypothesis_evidence_links=[original_link],
+        ),
+    )
+
+    updated_link = original_link.model_copy(
+        update={
+            "role": updated_role,
+            "rationale": updated_rationale,
+        }
+    )
+
+    # Reassess the existing association with changed fields.
+    investigation_service.process_investigation_findings(
+        created_investigation.investigation_id,
+        InvestigationResponse(
+            decision=InvestigationDecision.CONTINUE_ASSESSMENT,
+            rationale="Updated assessment.",
+            hypothesis_evidence_links=[updated_link],
+        ),
+    )
+
+    results = investigation_service.get_investigation_results(
+        created_investigation.investigation_id
+    )
+
+    assert results is not None
+    _, _, _, evidence_links = results
+
+    matching_links = [
+        item
+        for item in evidence_links
+        if item.hypothesis_id == hypothesis.hypothesis_id
+        and item.evidence_id == evidence.evidence_id
+    ]
+
+    assert len(matching_links) == 1
+    assert matching_links[0].role == updated_role
+    assert matching_links[0].rationale == updated_rationale
+
+
+def test_existing_evidence_link_is_not_updated_when_fields_are_unchanged(
+    investigation_service: InvestigationService,
+    created_investigation: Investigation,
+    hypothesis_and_evidence: tuple[Hypothesis, EvidenceRecord],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    hypothesis, evidence = hypothesis_and_evidence
+
+    link = HypothesisEvidenceAssessment(
+        hypothesis_id=hypothesis.hypothesis_id,
+        evidence_id=evidence.evidence_id,
+        role=HypothesisEvidenceRole.SUPPORTING,
+        rationale="The high connection count supports pool exhaustion.",
+    )
+
+    # Persist the original association.
+    investigation_service.process_investigation_findings(
+        created_investigation.investigation_id,
+        InvestigationResponse(
+            decision=InvestigationDecision.CONTINUE_ASSESSMENT,
+            rationale="Initial assessment.",
+            hypothesis_evidence_links=[link],
+        ),
+    )
+
+    # Fail the test if the repository attempts an unnecessary update.
+    def unexpected_update(*args: object, **kwargs: object) -> None:
+        raise AssertionError("update_evidence_link should not be called for unchanged fields.")
+
+    monkeypatch.setattr(
+        service_module.HypothesisRepository,
+        "update_evidence_link",
+        unexpected_update,
+    )
+
+    # Reprocess the same association.
+    investigation_service.process_investigation_findings(
+        created_investigation.investigation_id,
+        InvestigationResponse(
+            decision=InvestigationDecision.CONTINUE_ASSESSMENT,
+            rationale="Repeated assessment.",
+            hypothesis_evidence_links=[link],
+        ),
+    )
+
+    results = investigation_service.get_investigation_results(
+        created_investigation.investigation_id
+    )
+
+    assert results is not None
+    _, _, _, evidence_links = results
+
+    matching_links = [
+        item
+        for item in evidence_links
+        if item.hypothesis_id == hypothesis.hypothesis_id
+        and item.evidence_id == evidence.evidence_id
+    ]
+
+    assert len(matching_links) == 1
+    assert matching_links[0].role == link.role
+    assert matching_links[0].rationale == link.rationale

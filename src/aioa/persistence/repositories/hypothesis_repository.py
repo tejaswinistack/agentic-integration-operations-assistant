@@ -1,7 +1,7 @@
 from datetime import UTC, datetime
 from uuid import UUID
 
-from sqlalchemy import insert, select
+from sqlalchemy import insert, select, update
 from sqlalchemy.orm import Session
 
 from aioa.domain.hypothesis import Hypothesis as HypothesisEntity
@@ -83,6 +83,22 @@ class HypothesisRepository:
         self._session.execute(statement)
         self._session.flush()
 
+    def update_evidence_link(self, evidence_link: HypothesisEvidenceLink) -> None:
+        statement = (
+            update(hypothesis_evidence)
+            .where(
+                hypothesis_evidence.c.hypothesis_id == evidence_link.hypothesis_id,
+                hypothesis_evidence.c.evidence_id == evidence_link.evidence_id,
+            )
+            .values(
+                role=evidence_link.role,
+                rationale=evidence_link.rationale,
+            )
+        )
+
+        self._session.execute(statement)
+        self._session.flush()
+
     def list_evidence_links(self, hypothesis_id: UUID) -> list[HypothesisEvidenceLink]:
 
         statement = (
@@ -98,13 +114,10 @@ class HypothesisRepository:
     def list_evidence_pairs_by_investigation(
         self,
         investigation_id: UUID,
-    ) -> list[tuple[UUID, UUID]]:
+    ) -> list[HypothesisEvidenceLink]:
 
         statement = (
-            select(
-                hypothesis_evidence.c.hypothesis_id,
-                hypothesis_evidence.c.evidence_id,
-            )
+            select(hypothesis_evidence)
             .join(
                 HypothesisORM,
                 hypothesis_evidence.c.hypothesis_id == HypothesisORM.hypothesis_id,
@@ -112,7 +125,9 @@ class HypothesisRepository:
             .where(HypothesisORM.investigation_id == investigation_id)
         )
 
-        return list(self._session.execute(statement).all())
+        association_rows = self._session.execute(statement).mappings().all()
+
+        return [HypothesisEvidenceLink(**dict(row)) for row in association_rows]
 
     @staticmethod
     def _to_domain(hypothesis_orm: HypothesisORM) -> HypothesisEntity:

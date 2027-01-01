@@ -4,6 +4,8 @@ from uuid import uuid4
 import pytest
 from langchain_core.messages import AIMessage
 from langchain_core.messages.tool import ToolCall
+from langchain_core.runnables import RunnableConfig
+from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.runtime import Runtime
 
 from aioa.domain.incident import IncidentContext
@@ -189,10 +191,13 @@ def test_final_tool_execution_invokes_assessment_then_findings(
         mock_invalid_response_node,
     )
 
-    compiled_graph = graph_module.build_graph()
+    compiled_graph = graph_module.build_graph(checkpointer=InMemorySaver())
+
+    config: RunnableConfig = {"configurable": {"thread_id": str(initial_state["investigation_id"])}}
 
     result = compiled_graph.invoke(
         initial_state,
+        config=config,
         context=runtime_context,
     )
 
@@ -275,10 +280,12 @@ def test_invalid_assessment_response_routes_to_invalid_response_node(
         mock_invalid_response_node,
     )
 
-    compiled_graph = graph_module.build_graph()
+    config: RunnableConfig = {"configurable": {"thread_id": str(initial_state["investigation_id"])}}
+    compiled_graph = graph_module.build_graph(checkpointer=InMemorySaver())
 
     result = compiled_graph.invoke(
         initial_state,
+        config=config,
         context=runtime_context,
     )
 
@@ -360,10 +367,13 @@ def test_findings_at_iteration_limit_terminate_without_assessment(
         mock_invalid_response_node,
     )
 
-    compiled_graph = graph_module.build_graph()
+    config: RunnableConfig = {"configurable": {"thread_id": str(initial_state["investigation_id"])}}
+
+    compiled_graph = graph_module.build_graph(checkpointer=InMemorySaver())
 
     compiled_graph.invoke(
         initial_state,
+        config=config,
         context=runtime_context,
     )
 

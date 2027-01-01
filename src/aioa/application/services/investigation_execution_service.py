@@ -1,6 +1,7 @@
 from typing import cast
 from uuid import UUID
 
+from langchain_core.runnables import RunnableConfig
 from langchain_openai.chat_models import ChatOpenAI
 from langgraph.graph.state import CompiledStateGraph
 
@@ -71,12 +72,16 @@ class InvestigationExecutionService:
             "settings": self._settings,
         }
 
+        # set thread_id as config item | will be used during checkpointing
+        config: RunnableConfig = {"configurable": {"thread_id": investigation.thread_id}}
+
         try:
             # invloke the compiled graph
             result = cast(
                 InvestigationState,
                 self._graph.invoke(
                     input=initial_state,
+                    config=config,
                     context=runtime_context,
                 ),
             )

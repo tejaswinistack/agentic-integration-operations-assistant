@@ -1,5 +1,5 @@
 from collections.abc import AsyncGenerator
-from contextlib import asynccontextmanager
+from contextlib import ExitStack, asynccontextmanager
 
 from fastapi import FastAPI
 
@@ -7,7 +7,9 @@ from aioa.api.routes.investigations import router
 from aioa.application.services.investigation_execution_service import InvestigationExecutionService
 from aioa.application.services.investigation_service import InvestigationService
 from aioa.application.services.tool_execution_service import ToolExecutionService
+from aioa.config.settings import get_settings
 from aioa.llm.model_factory import create_llm
+from aioa.persistence.checkpointer import open_checkpointer
 from aioa.persistence.database import initialize_database
 from aioa.workflow.graph import build_graph
 
@@ -19,24 +21,35 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
     # database initialization | creates the DB, tables if not present
     initialize_database()
 
-    # graph initialization
-    app.state.graph = build_graph()
+    # read config from config settings
+    settings = get_settings()
 
-    # llm model initialization with configured model parameters
-    app.state.llm = create_llm()
+    # manage infrastructure resources for the application lifetime.
+    with ExitStack() as stack:
+        # open persistent LangGraph checkpoint storage.
+        checkpointer = stack.enter_context(open_checkpointer(settings.checkpoint_database_path))
 
-    # tool execution instance object initialzed for reuse
-    app.state.tool_execution_service = ToolExecutionService()
+        # checkpointer initialization
+        app.state.checkpointer = checkpointer
 
-    # actual investigation ececution initialization
-    app.state.investigation_execution_service = InvestigationExecutionService(
-        investigation_service=InvestigationService(),
-        graph=app.state.graph,
-        llm=app.state.llm,
-        tool_execution_service=app.state.tool_execution_service,
-    )
+        # compile graph with persistent checkpoint support.
+        app.state.graph = build_graph(checkpointer=checkpointer)
 
-    yield
+        # llm model initialization with configured model parameters
+        app.state.llm = create_llm()
+
+        # tool execution instance object initialzed for reuse
+        app.state.tool_execution_service = ToolExecutionService()
+
+        # actual investigation ececution initialization
+        app.state.investigation_execution_service = InvestigationExecutionService(
+            investigation_service=InvestigationService(),
+            graph=app.state.graph,
+            llm=app.state.llm,
+            tool_execution_service=app.state.tool_execution_service,
+        )
+
+        yield
 
 
 # define the application

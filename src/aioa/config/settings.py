@@ -12,8 +12,11 @@ class AIOASettings(BaseSettings):
         extra="ignore",
     )
 
-    # config corresponding to sqlLite DB
+    # config corresponding to sqlLite DB for AIOA business data persistance
     database_url: str = "sqlite:///./.runtime/aioa.db"
+
+    # config corresponding to sqlLite DB for langgraph workflow data persistance
+    checkpoint_database_path: str = "./.runtime/aioa_checkpoints.db"
 
     # config corresponding to monitoring app
     monitoring_api_base_url: AnyHttpUrl = "http://127.0.0.1:8001"  # type: ignore[assignment]

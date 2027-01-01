@@ -1,3 +1,4 @@
+from langgraph.checkpoint.base import BaseCheckpointSaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.runtime import Runtime
@@ -13,7 +14,9 @@ from aioa.workflow.nodes.reasoning import reasoning_node
 from aioa.workflow.nodes.tool_execution import tool_execution_node
 
 
-def build_graph() -> CompiledStateGraph[
+def build_graph(
+    checkpointer: BaseCheckpointSaver[str],
+) -> CompiledStateGraph[
     InvestigationState,
     InvestigationRuntimeContext,
     InvestigationState,
@@ -147,6 +150,6 @@ def build_graph() -> CompiledStateGraph[
     graph.add_edge("invalid_response_node", END)
 
     # define graph builder
-    compiled_graph = graph.compile()
+    compiled_graph = graph.compile(checkpointer=checkpointer)
 
     return compiled_graph

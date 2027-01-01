@@ -7,6 +7,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from aioa.domain.investigation import Investigation as InvestigationEntity
+from aioa.domain.investigation import InvestigationStatus
 from aioa.persistence.models.investigation import Investigation as InvestigationORM
 
 
@@ -114,6 +115,30 @@ class InvestigationRepository:
             [self._to_domain(item) for item in investigations],
             total_count,
         )
+
+    def list_recovery_candidates(self) -> list[InvestigationEntity]:
+        """Retrieve investigations eligible for startup recovery."""
+
+        statement = (
+            select(InvestigationORM)
+            .where(
+                InvestigationORM.status.in_(
+                    [
+                        InvestigationStatus.CREATED,
+                        InvestigationStatus.IN_PROGRESS,
+                    ]
+                ),
+                InvestigationORM.recovery_attempt_count < InvestigationORM.max_recovery_attempts,
+            )
+            .order_by(
+                InvestigationORM.created_at.asc(),
+                InvestigationORM.investigation_id.asc(),
+            )
+        )
+
+        investigations = self._session.scalars(statement).all()
+
+        return [self._to_domain(item) for item in investigations]
 
     # converts an ORM investigation into its domain representation
     @staticmethod

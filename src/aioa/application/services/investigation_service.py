@@ -224,6 +224,13 @@ class InvestigationService:
                 page_size=page_size,
             )
 
+    # retrieve investigations eligible for startup recovery
+    def list_recovery_candidates(self) -> list[Investigation]:
+
+        with self._session_factory() as session:
+            repository = InvestigationRepository(session)
+            return repository.list_recovery_candidates()
+
     # this service gets the investigation response from llm
     # vakidates and updates the hypothesis and evidence-hypothesis associations,
     # current investigation gaps and final investigation findings and outcome

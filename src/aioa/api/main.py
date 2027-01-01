@@ -5,6 +5,7 @@ from fastapi import FastAPI
 
 from aioa.api.routes.investigations import router
 from aioa.application.services.investigation_execution_service import InvestigationExecutionService
+from aioa.application.services.investigation_recovery_service import InvestigationRecoveryService
 from aioa.application.services.investigation_service import InvestigationService
 from aioa.application.services.tool_execution_service import ToolExecutionService
 from aioa.config.settings import get_settings
@@ -41,13 +42,26 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
         # tool execution instance object initialzed for reuse
         app.state.tool_execution_service = ToolExecutionService()
 
+        # initialize investigation service
+        investigation_service = InvestigationService()
+
         # actual investigation ececution initialization
-        app.state.investigation_execution_service = InvestigationExecutionService(
-            investigation_service=InvestigationService(),
+        investigation_execution_service = InvestigationExecutionService(
+            investigation_service=investigation_service,
             graph=app.state.graph,
             llm=app.state.llm,
             tool_execution_service=app.state.tool_execution_service,
         )
+
+        app.state.investigation_execution_service = investigation_execution_service
+
+        # initiate investigation recovery service
+        investigation_recovery_service = InvestigationRecoveryService(
+            investigation_service=investigation_service,
+            investigation_execution_service=investigation_execution_service,
+        )
+        # trigger recover service
+        investigation_recovery_service.recover_interrupted_investigations()
 
         yield
 

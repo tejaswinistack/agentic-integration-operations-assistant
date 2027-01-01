@@ -8,7 +8,11 @@ from langgraph.graph.state import CompiledStateGraph
 from aioa.application.services.investigation_service import InvestigationService
 from aioa.application.services.tool_execution_service import ToolExecutionService
 from aioa.config.settings import get_settings
-from aioa.domain.investigation import InvestigationOutcome, InvestigationStatus
+from aioa.domain.investigation import Investigation as InvestigationEntity
+from aioa.domain.investigation import (
+    InvestigationOutcome,
+    InvestigationStatus,
+)
 from aioa.workflow.investigation_runtime_context import InvestigationRuntimeContext
 from aioa.workflow.investigation_state import InvestigationState
 
@@ -64,6 +68,53 @@ class InvestigationExecutionService:
             "iteration_count": 0,
         }
 
+        return self._run_investigation(
+            investigation_id=investigation_id,
+            investigation=investigation,
+            graph_input=initial_state,
+        )
+
+    # this is for recovery attempt
+    def resume_investigation(self, investigation_id: UUID) -> InvestigationState:
+
+        # fetch current investigated id details from persistance
+        investigation = self._investigation_service.get_investigation(
+            investigation_id=investigation_id
+        )
+
+        if investigation is None:
+            raise ValueError(f"Investigation not found: {investigation_id}")
+
+        # for recovery, the status should in In-progress
+        if investigation.status != InvestigationStatus.IN_PROGRESS:
+            raise ValueError(
+                f"Cannot resume investigation {investigation_id} "
+                f"with status {investigation.status}."
+            )
+
+        # resume the graph from its latest checkpoint using the existing thread_id.
+        # dont pass initial state
+        return self._run_investigation(
+            investigation_id=investigation_id,
+            investigation=investigation,
+            graph_input=None,
+        )
+
+    # check whether a LangGraph checkpoint exists for the given thread
+    def has_checkpoint(self, thread_id: str) -> bool:
+
+        config: RunnableConfig = {"configurable": {"thread_id": thread_id}}
+        snapshot = self._graph.get_state(config)
+
+        return snapshot.created_at is not None
+
+    def _run_investigation(
+        self,
+        investigation_id: UUID,
+        investigation: InvestigationEntity,
+        graph_input: InvestigationState | None,
+    ) -> InvestigationState:
+
         # initialize the runctime context for current investigation
         runtime_context: InvestigationRuntimeContext = {
             "llm": self._llm,
@@ -80,7 +131,7 @@ class InvestigationExecutionService:
             result = cast(
                 InvestigationState,
                 self._graph.invoke(
-                    input=initial_state,
+                    input=graph_input,
                     config=config,
                     context=runtime_context,
                 ),

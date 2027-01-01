@@ -231,6 +231,41 @@ class InvestigationService:
             repository = InvestigationRepository(session)
             return repository.list_recovery_candidates()
 
+    # record a recovery attempt for an eligible investigation.
+    def record_recovery_attempt(
+        self,
+        investigation_id: UUID,
+    ) -> Investigation | None:
+
+        with self._session_factory.begin() as session:
+            repository = InvestigationRepository(session)
+
+            investigation = repository.get_by_id(investigation_id)
+
+            if investigation is None:
+                return None
+
+            if investigation.status not in {
+                InvestigationStatus.CREATED,
+                InvestigationStatus.IN_PROGRESS,
+            }:
+                return None
+
+            if investigation.recovery_attempt_count >= investigation.max_recovery_attempts:
+                return None
+
+            current_time = datetime.now(UTC)
+
+            updated_investigation = investigation.model_copy(
+                update={
+                    "recovery_attempt_count": investigation.recovery_attempt_count + 1,
+                    "last_recovery_at": current_time,
+                    "updated_at": current_time,
+                }
+            )
+
+            return repository.update(updated_investigation)
+
     # this service gets the investigation response from llm
     # vakidates and updates the hypothesis and evidence-hypothesis associations,
     # current investigation gaps and final investigation findings and outcome

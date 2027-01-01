@@ -4,7 +4,7 @@ from aioa.application.services.investigation_execution_service import (
     InvestigationExecutionService,
 )
 from aioa.application.services.investigation_service import InvestigationService
-from aioa.domain.investigation import InvestigationStatus
+from aioa.domain.investigation import InvestigationOutcome, InvestigationStatus
 
 logger = logging.getLogger(__name__)
 
@@ -26,6 +26,14 @@ class InvestigationRecoveryService:
 
         for investigation in recovery_candidates:
             try:
+                # Record recovery attempt before dispatching execution.
+                updated_investigation = self._investigation_service.record_recovery_attempt(
+                    investigation_id=investigation.investigation_id
+                )
+
+                if updated_investigation is None:
+                    continue
+
                 # investigations which got interrupted before the investigation loop started
                 if investigation.status == InvestigationStatus.CREATED:
                     self._investigation_execution_service.execute_investigation(
@@ -49,6 +57,13 @@ class InvestigationRecoveryService:
                             investigation_id=investigation.investigation_id
                         )
 
+                else:
+                    logger.warning(
+                        "Skipping recovery for investigation %s with unexpected status %s",
+                        investigation.investigation_id,
+                        investigation.status,
+                    )
+
             # log execption for failed recovery attempt for current investigation id
             # proceed to next investigation
             except Exception:
@@ -56,4 +71,29 @@ class InvestigationRecoveryService:
                     "Failed to recover investigation %s",
                     investigation.investigation_id,
                 )
+                latest_investigation = self._investigation_service.get_investigation(
+                    investigation_id=investigation.investigation_id
+                )
+
+                if (
+                    latest_investigation is not None
+                    and latest_investigation.status
+                    in {
+                        InvestigationStatus.CREATED,
+                        InvestigationStatus.IN_PROGRESS,
+                    }
+                    and latest_investigation.recovery_attempt_count
+                    >= latest_investigation.max_recovery_attempts
+                ):
+                    self._investigation_service.update_investigation_status(
+                        investigation_id=investigation.investigation_id,
+                        status=InvestigationStatus.FAILED,
+                        failure_reason="Maximum recovery attempts exhausted.",
+                        final_findings=(
+                            "The investigation could not be recovered within the "
+                            "configured maximum recovery attempts."
+                        ),
+                        outcome=InvestigationOutcome.INCONCLUSIVE,
+                    )
+
                 continue

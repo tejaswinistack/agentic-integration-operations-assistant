@@ -1,0 +1,120 @@
+openapi: 3.0.3
+info:
+  title: Payments API
+  version: 2.0.0
+  description: Evidence-informed draft contract for gateway proxy payments-v2 (rev6).
+    Route, proxy, Integration Server service and observed outcomes are grounded in
+    repository logs. Payload schemas are proposed design and must be confirmed; they
+    are not claimed to be recovered from logs.
+  x-document-status: Draft — pending formal approval
+  x-knowledge-classification: Observed route and service mappings plus proposed payload
+    contract
+  x-effective-date: Not assigned
+  x-gateway-proxy: payments-v2
+  x-gateway-revision: rev6
+  x-integration-service: payment.flows:capturePayment
+  x-calling-application: ecom-checkout-app
+servers:
+- url: https://{gateway-host}
+  variables:
+    gateway-host:
+      default: api.example.invalid
+      description: Replace with environment-specific gateway host.
+tags:
+- name: Payments
+paths:
+  /v2/payments/capture:
+    post:
+      tags:
+      - Payments
+      operationId: capturePayment
+      summary: Payments capturePayment
+      description: 'Gateway proxy payments-v2 routes to Integration Server service
+        payment.flows:capturePayment. Backend target observed: https://pg-acquirer.internal:8443/v2/capture.'
+      x-integration-service: payment.flows:capturePayment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentCaptureRequest'
+      responses:
+        '200':
+          description: Successful operation outcome observed in transaction logs.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentCaptureResponse'
+        '502':
+          description: Downstream transport or backend failure mapped to gateway HTTP
+            502 in observed transactions.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  schemas:
+    PaymentCaptureRequest:
+      type: object
+      additionalProperties: true
+      description: Proposed request schema. Fields are illustrative and require API-owner
+        confirmation.
+      properties:
+        merchantReference:
+          type: string
+          description: Merchant-side payment reference; proposed contract field.
+        orderId:
+          type: string
+          description: Associated order identifier; proposed contract field.
+        amount:
+          type: number
+          description: Payment amount; proposed contract field.
+        currency:
+          type: string
+          description: ISO currency code; proposed contract field.
+        paymentToken:
+          type: string
+          description: Tokenized payment instrument reference; proposed contract field;
+            never raw card data.
+    PaymentCaptureResponse:
+      type: object
+      additionalProperties: true
+      description: Proposed response schema; confirm fields against implementation.
+      properties:
+        paymentId:
+          type: string
+          description: Provider or internal payment identifier; confirm source.
+        status:
+          type: string
+          description: Payment capture outcome; enum requires owner confirmation.
+        merchantReference:
+          type: string
+          description: Correlation reference; proposed echo field.
+    ErrorResponse:
+      type: object
+      additionalProperties: true
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        correlationId:
+          type: string
+x-observed-operational-evidence:
+  observed-outcomes: 502 TLS handshake failures (PAY-701–704); successful 200 transactions
+    (PAY-705–707, PAY-709–711); PAY-708 returned 502 with backend status 502.
+  failure-details: 'Outbound mTLS client certificate alias is expired: is-pg-mtls-client;
+    notAfter=2026-12-13T23:59:59Z. Error code ERR_OUTBOUND_CERT_EXPIRED; gateway fault
+    messaging.adaptors.http.flow.SslHandshakeFailed.'
+  backend-system: PG_HTTP
+  backend-target: https://pg-acquirer.internal:8443/v2/capture
+  source-files:
+  - data/api_gateway/api_transactions.log
+  - data/integration_platform/integration_app_splunk.log
+  - data/integration_platform/integration_server_runtime.log
+x-open-items:
+- Confirm request and response payload schemas with API owner.
+- Confirm authentication, authorization and gateway policy configuration.
+- Confirm downstream timeout, retry and idempotency behaviour.
+- Confirm response/error mapping and correlation propagation.
+- Confirm environment-specific backend endpoint and ownership.

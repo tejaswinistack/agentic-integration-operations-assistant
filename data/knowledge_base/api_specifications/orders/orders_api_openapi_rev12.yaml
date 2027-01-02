@@ -1,0 +1,331 @@
+openapi: 3.0.3
+info:
+  title: Orders API
+  version: 1.2.1
+  description: |
+    Deployed Orders API contract for gateway proxy orders-v1, revision rev12.
+
+    This specification documents the current rev12 contract. The historical
+    rev11 route inventory is retained as an extension for change-impact and
+    retrieval use cases; the removed routes are not active operations in rev12.
+
+    Evidence boundary:
+    - Transaction logs establish the active checkout and order-status routes,
+      their gateway proxy, and their Integration Server service mappings.
+    - ORD-205/ORD-206 evidence a missing shippingAddress.postalCode validation
+      failure; ORD-207 evidences an invalid SKU format at lineItems[0].
+    - Request/response field definitions and constraints not directly evidenced
+      by logs remain proposed contract design and require owner confirmation.
+    - This specification is not a claim of formal architecture or API-owner approval.
+  x-document-status: Deployed contract description; formal document approval not asserted
+  x-knowledge-classification: Proposed application design baseline with evidence-qualified observed route and service mappings
+  x-effective-date: Not assigned
+  x-gateway-proxy: orders-v1
+  x-gateway-revision: rev12
+  x-deployment-change: CHG-2026-8845
+  x-historical-route-inventory:
+    source-revision: rev11
+    status: Historical Baseline
+    note: |
+      The following route paths were present in the rev11 route inventory and
+      removed in rev12. Their HTTP methods and request/response schemas are
+      not asserted here because the available evidence does not establish them.
+    removed-paths:
+      - /v1/orders/history
+      - /v1/orders/cancel-legacy
+
+servers:
+  - url: https://{gateway-host}
+    description: Orders API gateway endpoint; host is environment-specific.
+    variables:
+      gateway-host:
+        default: api.example.invalid
+        description: Replace with the deployed environment gateway hostname.
+
+security:
+  - RetailBearerToken: []
+
+tags:
+  - name: Orders
+    description: Order checkout and order-status operations.
+
+paths:
+  /v1/orders/checkout:
+    post:
+      tags: [Orders]
+      operationId: processCheckout
+      summary: Submit an order checkout request
+      description: |
+        Gateway proxy orders-v1 routes this operation to
+        order.flows:processCheckout on the Integration Server.
+      x-integration-service: order.flows:processCheckout
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckoutRequest'
+            examples:
+              standardCheckout:
+                value:
+                  customerId: CUST-10025
+                  channel: WEB
+                  currency: INR
+                  lineItems:
+                    - sku: SKU-AB1234
+                      quantity: 2
+                      unitPrice: 1499.00
+                  shippingAddress:
+                    line1: 12 Example Road
+                    city: Bengaluru
+                    state: Karnataka
+                    postalCode: '560001'
+                    country: IN
+      responses:
+        '200':
+          description: Checkout request processed successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckoutResponse'
+        '400':
+          description: Request validation failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Bearer token authentication failed at the gateway.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Request is not authorized by the gateway or backend.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: Gateway quota or rate policy rejected the request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: Downstream service unavailable or timed out.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /v1/orders/status:
+    get:
+      tags: [Orders]
+      operationId: getOrderStatus
+      summary: Retrieve order status
+      description: |
+        Gateway proxy orders-v1 routes this operation to
+        order.flows:getOrderStatus on the Integration Server.
+
+        The orderId query parameter is a proposed contract detail and must be
+        confirmed against the implementation before treating this specification
+        as an approved production contract.
+      x-integration-service: order.flows:getOrderStatus
+      parameters:
+        - name: orderId
+          in: query
+          required: true
+          description: Order identifier. Proposed parameter; confirm implementation.
+          schema:
+            type: string
+            minLength: 1
+      responses:
+        '200':
+          description: Order status retrieved successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderStatusResponse'
+        '401':
+          description: Bearer token authentication failed at the gateway.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Request is not authorized by the gateway or backend.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Order was not found. Proposed response; confirm implementation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: Gateway quota or rate policy rejected the request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: Downstream service unavailable or timed out.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  securitySchemes:
+    RetailBearerToken:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: |
+        Bearer-token validation is associated with the gateway policy
+        Verify-Retail-Client-Token. Confirm the exact token format and policy
+        configuration against the deployed gateway configuration.
+
+  schemas:
+    CheckoutRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - customerId
+        - channel
+        - currency
+        - lineItems
+        - shippingAddress
+      properties:
+        customerId:
+          type: string
+          minLength: 1
+        channel:
+          type: string
+          enum: [WEB, MOBILE, STORE]
+        currency:
+          type: string
+          pattern: '^[A-Z]{3}$'
+          example: INR
+        lineItems:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/CheckoutLineItem'
+        shippingAddress:
+          $ref: '#/components/schemas/ShippingAddress'
+
+    CheckoutLineItem:
+      type: object
+      additionalProperties: false
+      required: [sku, quantity, unitPrice]
+      properties:
+        sku:
+          type: string
+          pattern: '^SKU-[A-Z0-9]+$'
+          description: |
+            SKU format validation is aligned with the invalid SKU evidence
+            observed at lineItems[0]. The exact accepted SKU grammar requires
+            confirmation by the API owner.
+        quantity:
+          type: integer
+          minimum: 1
+        unitPrice:
+          type: number
+          format: double
+          minimum: 0
+
+    ShippingAddress:
+      type: object
+      additionalProperties: false
+      required: [line1, city, state, postalCode, country]
+      properties:
+        line1:
+          type: string
+          minLength: 1
+        city:
+          type: string
+          minLength: 1
+        state:
+          type: string
+          minLength: 1
+        postalCode:
+          type: string
+          minLength: 1
+          description: Required; missing-value validation failures were observed.
+        country:
+          type: string
+          minLength: 2
+          maxLength: 2
+          example: IN
+
+    CheckoutResponse:
+      type: object
+      additionalProperties: false
+      required: [orderId, status, message]
+      properties:
+        orderId:
+          type: string
+        orderReference:
+          type: string
+        status:
+          type: string
+        message:
+          type: string
+
+    OrderStatusResponse:
+      type: object
+      additionalProperties: false
+      required: [orderId, status]
+      properties:
+        orderId:
+          type: string
+        status:
+          type: string
+        lastUpdated:
+          type: string
+          format: date-time
+
+    ErrorResponse:
+      type: object
+      additionalProperties: true
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        correlationId:
+          type: string
+
+x-gateway-policies:
+  authentication:
+    policy: Verify-Retail-Client-Token
+    type: OAuthV2/JWT token validation
+    evidence-note: Policy name and token-validation purpose are based on available gateway log/config references; verify deployed configuration.
+  quota:
+    policy: Enforce-Retail-API-Quota
+    type: Quota
+    evidence-note: Policy name is based on available gateway log/config references; exact limits and attachment scope are not specified here.
+
+x-open-items:
+  - Confirm complete request and response schemas with the Orders API owner.
+  - Confirm whether orderId is the actual query parameter for GET /v1/orders/status.
+  - Confirm exact SKU validation grammar and all checkout validation constraints.
+  - Confirm gateway policy attachment scope, token format, quota values, and enforcement behavior.
+  - Confirm downstream backend protocol, operation, timeout, and error mapping.
+  - Confirm correlation identifier propagation and response-header behavior.
+  - Confirm whether 404 is returned by the deployed order-status implementation.
+
+x-operational-baseline-reference:
+  related-document: LLD-ORD-001
+  note: |
+    Integration Server evidence reports DB_OMS using RetailOMSDBPool with
+    maxConnections=50 and waitTimeout=3000ms, and ServerThreadPool with
+    maxThreads=250. Monitoring health JSON reports a JDBC pool maximum of 20.
+    These are operational configuration observations, not OpenAPI contract
+    properties. Preserve the discrepancy and consult LLD-ORD-001 for evidence
+    qualification. The 3000ms value is a JDBC pool-acquisition wait timeout,
+    not an API/backend response timeout.

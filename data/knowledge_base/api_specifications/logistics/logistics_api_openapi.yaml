@@ -1,0 +1,135 @@
+openapi: 3.0.3
+info:
+  title: Logistics API
+  version: 1.0.0
+  description: Evidence-informed draft contract for gateway proxy logistics-tms-v1
+    (rev4). Route, proxy, Integration Server service and observed outcomes are grounded
+    in repository logs. Payload schemas are proposed design and must be confirmed;
+    they are not claimed to be recovered from logs.
+  x-document-status: Draft — pending formal approval
+  x-knowledge-classification: Observed route and service mappings plus proposed payload
+    contract
+  x-effective-date: Not assigned
+  x-gateway-proxy: logistics-tms-v1
+  x-gateway-revision: rev4
+  x-integration-service: tms.flows:bookCarrier
+  x-calling-application: dispatch-agent
+servers:
+- url: https://{gateway-host}
+  variables:
+    gateway-host:
+      default: api.example.invalid
+      description: Replace with environment-specific gateway host.
+tags:
+- name: Logistics
+paths:
+  /v1/tms/shipment:
+    post:
+      tags:
+      - Logistics
+      operationId: bookCarrier
+      summary: Logistics bookCarrier
+      description: 'Gateway proxy logistics-tms-v1 routes to Integration Server service
+        tms.flows:bookCarrier. Backend target observed: https://tms-carrier-gw.internal:8443/api/v1/shipments.'
+      x-integration-service: tms.flows:bookCarrier
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ShipmentBookingRequest'
+      responses:
+        '200':
+          description: Successful operation outcome observed in transaction logs.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShipmentBookingResponse'
+        '422':
+          description: Backend data-validation outcome observed for an unserviceable
+            destination pincode.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: Gateway Spike Arrest or Quota policy rejection observed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '502':
+          description: Downstream transport or backend failure mapped to gateway HTTP
+            502 in observed transactions.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  schemas:
+    ShipmentBookingRequest:
+      type: object
+      additionalProperties: true
+      description: Proposed request schema. Fields are illustrative and require API-owner
+        confirmation.
+      properties:
+        shipmentReference:
+          type: string
+          description: Caller shipment reference; proposed contract field.
+        origin:
+          type: object
+          additionalProperties: true
+          description: Origin location; field-level schema requires owner confirmation.
+        destination:
+          type: object
+          additionalProperties: true
+          description: Destination location; field-level schema requires owner confirmation.
+        packages:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+          description: Package details; field-level schema requires owner confirmation.
+    ShipmentBookingResponse:
+      type: object
+      additionalProperties: true
+      description: Proposed response schema; confirm fields against implementation.
+      properties:
+        shipmentId:
+          type: string
+          description: Carrier or internal shipment identifier; confirm source.
+        status:
+          type: string
+          description: Booking status; enum requires owner confirmation.
+        carrierReference:
+          type: string
+          description: Carrier reference if returned; confirm contract.
+    ErrorResponse:
+      type: object
+      additionalProperties: true
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        correlationId:
+          type: string
+x-observed-operational-evidence:
+  observed-outcomes: Successful 200 responses across TMS-501–509 and TMS-513–514;
+    TMS-510 returned 422; TMS-511–512 returned 502; TMS-515–517 returned 429.
+  failure-details: 'TMS-510: backend HTTP 422, ERR_TMS_DATA_VALIDATION; destination
+    pincode 560999 outside serviceable carrier hub zone. TMS-511–512: backend HTTP
+    500 mapped to API 502, ERR_BACKEND_HTTP_500. TMS-515: SpikeArrestViolation; TMS-516–517:
+    QuotaViolation.'
+  backend-system: TMS_HTTP
+  backend-target: https://tms-carrier-gw.internal:8443/api/v1/shipments
+  source-files:
+  - data/api_gateway/api_transactions.log
+  - data/integration_platform/integration_app_splunk.log
+  - data/integration_platform/integration_server_runtime.log
+x-open-items:
+- Confirm request and response payload schemas with API owner.
+- Confirm authentication, authorization and gateway policy configuration.
+- Confirm downstream timeout, retry and idempotency behaviour.
+- Confirm response/error mapping and correlation propagation.
+- Confirm environment-specific backend endpoint and ownership.
